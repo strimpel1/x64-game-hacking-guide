@@ -67,9 +67,9 @@
 
     <span class="c">// 2. The hook: a 5-byte jmp to the relay, then one nop.</span>
     VirtualProtect(hook_location, <span class="n">6</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
-    *hook_location = <span class="n">0xE9</span>;
+    hook_location[<span class="n">0</span>] = <span class="n">0xE9</span>;
     *(<span class="k">int</span>*)(hook_location + <span class="n">1</span>) = (<span class="k">int</span>)(relay_location - (hook_location + <span class="n">5</span>));
-    *(hook_location + <span class="n">5</span>) = <span class="n">0x90</span>;
+    hook_location[<span class="n">5</span>] = <span class="n">0x90</span>;
     VirtualProtect(hook_location, <span class="n">6</span>, old_protect, &amp;old_protect);
 
     FlushInstructionCache(GetCurrentProcess(), hook_location, <span class="n">6</span>);

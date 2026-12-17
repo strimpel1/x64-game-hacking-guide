@@ -22,7 +22,7 @@
 <article>
 <p class="crumb">Chapter 3: Programming</p>
 <h1>Printing Text</h1>
-<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>9 min read</span><span>12 pictures</span><span>Wesnoth 1.18.8, 64-bit</span></p>
+<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>10 min read</span><span>12 pictures</span><span>Wesnoth 1.18.8, 64-bit</span></p>
 <h2 id="goal">Goal<a class="anchor" href="#goal" aria-label="Link to this section">#</a></h2>
 <p>Change the text that the game displays.</p>
 <h2 id="the-plan">The plan<a class="anchor" href="#the-plan" aria-label="Link to this section">#</a></h2>
@@ -71,15 +71,33 @@
 <div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">mov</span> <span class="r">rax</span>, qword ptr [<span class="r">rdx</span>]      <span class="c">; rax = address of the text</span>
 <span class="k">mov</span> <span class="r">cl</span>,  byte ptr [<span class="r">rax</span>]       <span class="c">; cl  = its first character</span></code></pre></div>
 <h2 id="changing-the-text">Changing the text<a class="anchor" href="#changing-the-text" aria-label="Link to this section">#</a></h2>
-<p>We add 1 to the first character each time something is printed. A space (<code>0x20</code>) becomes <code>!</code> (<code>0x21</code>), then <code>&quot;</code>, then <code>#</code>, and so on.</p>
+<p>We want to see something change on the screen with as little work as possible. So we add 1 to the first character each time something is printed. A space (<code>0x20</code>) becomes <code>!</code> (<code>0x21</code>), then <code>&quot;</code>, then <code>#</code>, and so on.</p>
 <p>The <code>call</code> at <code>+2BE9B5</code> is exactly 5 bytes, so it is an ideal place for a hook.</p>
+<h3 id="the-skeleton">The skeleton<a class="anchor" href="#the-skeleton" aria-label="Link to this section">#</a></h3>
+<p>As in Lesson 3.4, first write down what the cave has to do. We already know the last two lines: the instruction that we overwrite, and the way back.</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="c">; save what we change</span>
+    <span class="c">; add 1 to the first character</span>
+    <span class="c">; restore it</span>
+    <span class="k">call</span> wesnoth.exe+2BC430        <span class="c">; the original instruction</span>
+    <span class="k">jmp</span>  wesnoth.exe+2BE9BA        <span class="c">; back to the game</span></code></pre></div>
+<p>Now the middle line. If <code>rax</code> held the address of the text, it would be one instruction:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">inc</span>  byte ptr [<span class="r">rax</span>]</code></pre></div>
+<p>So <code>rax</code> is our placeholder. Where does the address come from? We found that out a moment ago: it is the first thing in the object, and <code>rdx</code> points to the object. One line above:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rdx</span>]      <span class="c">; address of the text</span>
+    <span class="k">inc</span>  byte ptr [<span class="r">rax</span>]</code></pre></div>
+<p><code>rdx</code> is there already, as the game has filled it in. Nothing is missing, and we also know what to save: <code>rax</code> is the only register that we change. The first version of the cave:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">push</span> <span class="r">rax</span>
+    <span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rdx</span>]      <span class="c">; address of the text</span>
+    <span class="k">inc</span>  byte ptr [<span class="r">rax</span>]
+    <span class="k">pop</span>  <span class="r">rax</span>
+    <span class="k">call</span> wesnoth.exe+2BC430        <span class="c">; the original instruction</span>
+    <span class="k">jmp</span>  wesnoth.exe+2BE9BA        <span class="c">; back to the game</span></code></pre></div>
 <h3 id="the-trap">The trap<a class="anchor" href="#the-trap" aria-label="Link to this section">#</a></h3>
-<p>You might increase the first byte of every text. <strong>In version 1.18.8, that crashes the game the first time you open the window.</strong> I know, because I tried it.</p>
+<p>It looks right, and <strong>it crashes the game the first time you open the window.</strong> I know, because I tried it.</p>
 <p>Some of the pieces start with a line break (<code>0x0A</code>). Adding 1 twice turns it into <code>0x0C</code>, a control character that cannot be displayed. The game then runs out of stack and closes with error <code>C00000FD</code>, <em>stack overflow</em>. That error almost always means a function keeps calling itself.</p>
-<p>So we only touch characters that are safe:</p>
+<p>So we have the question from the last lessons again: what if it is not what we expect? We only touch characters that are safe:</p>
 <ul><li><code>0x20</code> (space) or higher, which excludes line breaks</li><li>below <code>0x5A</code> (<code>Z</code>), so that we stop there. The character after <code>Z</code> is <code>[</code>, and this window treats text that starts with <code>[</code> as a formatting command.</li></ul>
-<h3 id="the-cave">The cave<a class="anchor" href="#the-cave" aria-label="Link to this section">#</a></h3>
-<p>Restart the game, to get rid of earlier changes. Pause it, and go to the unused space at <code>wesnoth:$11DF900</code>. The cave in words:</p>
+<p>Each rule becomes a <code>cmp</code> and a jump over the <code>inc</code>. <code>jb</code> jumps if the character is below the number, and <code>jae</code> if it is above or equal:</p>
 <div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">push</span> <span class="r">rax</span>
     <span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rdx</span>]      <span class="c">; address of the text</span>
     <span class="k">cmp</span>  byte ptr [<span class="r">rax</span>], <span class="n">0x20</span>
@@ -91,7 +109,9 @@ skip:
     <span class="k">pop</span>  <span class="r">rax</span>
     <span class="k">call</span> wesnoth.exe+2BC430        <span class="c">; the original instruction</span>
     <span class="k">jmp</span>  wesnoth.exe+2BE9BA        <span class="c">; back to the game</span></code></pre></div>
-<p>Only <code>rax</code> is changed, so it is all we save. The bytes of the <code>call</code> are different from the original ones, because they contain a distance, and that depends on where the instruction is.</p>
+<h3 id="entering-the-cave">Entering the cave<a class="anchor" href="#entering-the-cave" aria-label="Link to this section">#</a></h3>
+<p>Restart the game, to get rid of earlier changes. Pause it, and go to the unused space at <code>wesnoth:$11DF900</code>.</p>
+<p>The bytes of the <code>call</code> are different from the original ones, because they contain a distance, and that depends on where the instruction is.</p>
 <p>All the jumps stay inside <code>wesnoth.exe</code>, so the bytes are the same on every run. The easiest way to enter the cave is to select the first 14 lines of zeros (28 bytes, one more than we need), press <code>Ctrl+E</code>, and enter these 27 bytes over the zeros:</p>
 <div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>50 48 8B 02 80 38 20 72 07 80 38 5A 73 02 FE 00 58 E8 1A CB 0D FF E9 9F F0 0D FF</code></pre></div>
 <figure><button type="button" class="zoom" aria-label="Enlarge: The bytes of the cave"><img src="images/3-5-bytes.png" alt="The bytes of the cave" width="695" height="573" loading="lazy"></button><figcaption>The bytes of the cave</figcaption></figure>
@@ -122,7 +142,7 @@ skip:
 <p class="done"><button type="button" id="done" data-lesson="3-05" aria-pressed="false">Mark this lesson as done</button></p>
 <nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="3-04-code-caves-and-dlls.html"><small>Previous</small>3.4 Code Caves &amp; DLLs</a><a class="next" href="4-01-stat-hack.html"><small>Next</small>4.1 Stat Hack</a></nav>
 </main>
-<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#locating-the-text">Locating the text</a></li><li class="h2"><a href="#locating-the-print-function">Locating the print function</a></li><li class="h2"><a href="#reading-a-string-object">Reading a string object</a></li><li class="h2"><a href="#changing-the-text">Changing the text</a></li><li class="h3"><a href="#the-trap">The trap</a></li><li class="h3"><a href="#the-cave">The cave</a></li><li class="h2"><a href="#try-it">Try it</a></li></ul></aside>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#locating-the-text">Locating the text</a></li><li class="h2"><a href="#locating-the-print-function">Locating the print function</a></li><li class="h2"><a href="#reading-a-string-object">Reading a string object</a></li><li class="h2"><a href="#changing-the-text">Changing the text</a></li><li class="h3"><a href="#the-skeleton">The skeleton</a></li><li class="h3"><a href="#the-trap">The trap</a></li><li class="h3"><a href="#entering-the-cave">Entering the cave</a></li><li class="h2"><a href="#try-it">Try it</a></li></ul></aside>
 </div>
 <dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
 <script src="search-index.js"></script>

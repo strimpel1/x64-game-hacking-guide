@@ -22,26 +22,53 @@
 <article>
 <p class="crumb">Chapter 3: Programming</p>
 <h1>Code Caves &amp; DLLs</h1>
-<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>8 min read</span><span>2 pictures</span><span>Wesnoth 1.18.8, 64-bit</span></p>
+<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>14 min read</span><span>2 pictures</span><span>Wesnoth 1.18.8, 64-bit</span></p>
 <h2 id="goal">Goal<a class="anchor" href="#goal" aria-label="Link to this section">#</a></h2>
 <p>Create a DLL with a code cave. Choosing <em>Terrain Description</em> should give us 888 gold and then show the description.</p>
 <h2 id="the-plan">The plan<a class="anchor" href="#the-plan" aria-label="Link to this section">#</a></h2>
-<p>This is the hack from Lesson 2.7, but installed by a program. The DLL needs to contain the cave, and to overwrite the game's code with a jump to it.</p>
+<p>This is the hack from Lesson 2.7, but installed by a program. There, we typed two things into x64dbg: a cave, and a jump to it. Now the DLL has to bring the cave with it, and write the jump into the game.</p>
 <p>If you have seen 32-bit code caves in C++ before, two familiar techniques do not work on x64:</p>
 <div class="table"><table><thead><tr><th>32-bit technique</th><th>Problem on x64</th><th>What we do</th></tr></thead><tbody><tr><td>Inline assembly (<code>__asm</code>) in a <code>naked</code> function</td><td>Visual C++ supports neither for x64</td><td>Put the cave in a separate assembly file</td></tr><tr><td>A 5-byte <code>jmp</code> from the game to the DLL</td><td>It reaches about 2 GB, and the DLL is usually further away</td><td>Jump in two steps</td></tr></tbody></table></div>
-<p>The finished code is in <a href="reference.html#source-code"><code>src/CodeCaveDLL</code></a>.</p>
+<p>We work as in the last two lessons: write down what we want, use a name for everything that is missing, and solve the names one by one.</p>
 <h2 id="setting-up-the-project">Setting up the project<a class="anchor" href="#setting-up-the-project" aria-label="Link to this section">#</a></h2>
 <ol><li>Create an x64 DLL project named <code>CodeCaveDLL</code>, as in Lesson 3.3, with <code>main.cpp</code>.</li><li>Right-click the project, choose <em>Build Dependencies &gt; Build Customizations</em>, and tick <strong>Microsoft Macro Assembler (MASM)</strong>.</li><li>Add a new item and name it <code>codecave.asm</code>.</li></ol>
 <p>Do step 2 before step 3. Otherwise you have to open the file's <em>Properties</em> and set <em>Item Type</em> to <em>Microsoft Macro Assembler</em> yourself.</p>
-<h2 id="the-cave">The cave<a class="anchor" href="#the-cave" aria-label="Link to this section">#</a></h2>
-<p>We write as little as possible in assembly. The cave saves the registers, calls a normal C++ function, restores the registers, and runs the original instructions. <code>codecave.asm</code>:</p>
-<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">EXTERN</span> change_gold:<span class="k">PROC</span>        <span class="c">; C++ function in main.cpp</span>
-<span class="k">EXTERN</span> ret_address:QWORD       <span class="c">; C++ variable in main.cpp</span>
-
-.code
+<h2 id="the-skeleton-of-the-cave">The skeleton of the cave<a class="anchor" href="#the-skeleton-of-the-cave" aria-label="Link to this section">#</a></h2>
+<p>From Lesson 2.7 we know what every cave has to do. Write it down as comments first, in <code>codecave.asm</code>:</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code>.code
 
 codecave <span class="k">PROC</span>
-    <span class="c">; save every register that a C++ function is allowed to overwrite</span>
+    <span class="c">; 1. save the registers</span>
+    <span class="c">; 2. change the gold</span>
+    <span class="c">; 3. restore the registers</span>
+    <span class="c">; 4. run the original instructions</span>
+    <span class="c">; 5. go back to the game</span>
+codecave <span class="k">ENDP</span>
+
+<span class="k">END</span></code></pre></div>
+<p><code>PROC</code> and <code>ENDP</code> are the beginning and the end of a function. In between, the assembler adds nothing of its own. That is why a cave can be made this way: we decide about every single instruction.</p>
+<p>Now replace the comments, beginning with the easy ones.</p>
+<h3 id="4-the-original-instructions">4. The original instructions<a class="anchor" href="#4-the-original-instructions" aria-label="Link to this section">#</a></h3>
+<p>We will overwrite these 6 bytes of the game, at <code>wesnoth.exe+A46ED9</code>:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
+<span class="k">call</span> qword ptr [<span class="r">rax</span>+50]</code></pre></div>
+<p>So they move into the cave. MASM writes hexadecimal numbers with an <code>h</code> at the end:</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
+    <span class="k">call</span> qword ptr [<span class="r">rax</span>+50h]</code></pre></div>
+<h3 id="5-back-to-the-game">5. Back to the game<a class="anchor" href="#5-back-to-the-game" aria-label="Link to this section">#</a></h3>
+<p>In x64dbg we jumped to a fixed address. But ASLR gives the game another place each time, so we do not know it while we write this. A placeholder: <code>ret_address</code>, a variable that will hold the address. The C++ side can fill it in later.</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">jmp</span>  qword ptr [ret_address]</code></pre></div>
+<h3 id="2-changing-the-gold">2. Changing the gold<a class="anchor" href="#2-changing-the-gold" aria-label="Link to this section">#</a></h3>
+<p>In assembly, following the pointers is a lot of work. In C++ we did it in Lesson 3.3, with four lines. So we call a C++ function that does not exist yet:</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">call</span> change_gold</code></pre></div>
+<h3 id="1-and-3-the-registers">1 and 3. The registers<a class="anchor" href="#1-and-3-the-registers" aria-label="Link to this section">#</a></h3>
+<p>This depends on what comes between them. A C++ function may overwrite <code>rax</code>, <code>rcx</code>, <code>rdx</code> and <code>r8</code> to <code>r11</code>, and the game does not expect that here. So we save these seven, and restore them in the opposite order. (It may also use <code>xmm0</code> to <code>xmm5</code>, the registers for decimal numbers. Our function does not calculate with those.)</p>
+<p>There is one more rule, from Lesson 2.7. Before a <code>call</code>, we have to reserve 32 bytes (<code>20h</code>) of shadow space, and <code>rsp</code> must be a multiple of 16. It is one at our hook. Let us count:</p>
+<ul><li>seven <code>push</code> instructions: 56 bytes</li><li>shadow space: 32 bytes. Together 88, which is not a multiple of 16</li><li>8 more: 96, which is</li></ul>
+<p>So we subtract 32 + 8 = 40, and that is <code>28h</code>. All comments are gone now:</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code>.code
+
+codecave <span class="k">PROC</span>
     <span class="k">push</span> <span class="r">rax</span>
     <span class="k">push</span> <span class="r">rcx</span>
     <span class="k">push</span> <span class="r">rdx</span>
@@ -49,7 +76,7 @@ codecave <span class="k">PROC</span>
     <span class="k">push</span> <span class="r">r9</span>
     <span class="k">push</span> <span class="r">r10</span>
     <span class="k">push</span> <span class="r">r11</span>
-    <span class="k">sub</span>  <span class="r">rsp</span>, 28h              <span class="c">; 20h shadow space + 8 to keep rsp 16-byte aligned</span>
+    <span class="k">sub</span>  <span class="r">rsp</span>, 28h
 
     <span class="k">call</span> change_gold
 
@@ -62,78 +89,132 @@ codecave <span class="k">PROC</span>
     <span class="k">pop</span>  <span class="r">rcx</span>
     <span class="k">pop</span>  <span class="r">rax</span>
 
-    <span class="c">; the two original instructions, see below</span>
     <span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
-    <span class="k">push</span> qword ptr [ret_address]
-    <span class="k">jmp</span>  qword ptr [<span class="r">rax</span>+50h]
+    <span class="k">call</span> qword ptr [<span class="r">rax</span>+50h]
+    <span class="k">jmp</span>  qword ptr [ret_address]
 codecave <span class="k">ENDP</span>
 
 <span class="k">END</span></code></pre></div>
-<p><code>EXTERN</code> tells the assembler that something is defined in another file. MASM writes hexadecimal numbers with an <code>h</code> at the end, so <code>28h</code> is <code>0x28</code>.</p>
-<h3 id="why-28h">Why <code>28h</code>?<a class="anchor" href="#why-28h" aria-label="Link to this section">#</a></h3>
-<p>The game's <code>rsp</code> is a multiple of 16 at our hook. Seven pushes move it by 56 bytes. We need at least 32 bytes (<code>20h</code>) of shadow space, and the total must be a multiple of 16. 56 + 32 = 88 is not. 56 + 40 = 96 is, and 40 is <code>28h</code>.</p>
-<h3 id="why-not-call">Why not <code>call</code>?<a class="anchor" href="#why-not-call" aria-label="Link to this section">#</a></h3>
-<p>The instructions we overwrite are:</p>
-<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
-<span class="k">call</span> qword ptr [<span class="r">rax</span>+50]</code></pre></div>
-<p>In Lesson 2.7 we copied both to the cave. That works until you close Wesnoth while the Help window is open. Wesnoth then throws a C++ exception, which travels back through every function that has not finished yet. For each one, Windows looks up a table that says how to undo its stack. Our cave is not in any such table, so the exception cannot get past it and the game aborts. I tested this: the game ended with exit code 3 instead of 0.</p>
-<p>So our cave must not be among the unfinished functions. A <code>call</code> does two things: it pushes a return address, then jumps. We can do the two halves ourselves, and push an address <strong>of our choice</strong>:</p>
-<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">push</span> qword ptr [ret_address]     <span class="c">; return to the game, not to us</span>
-<span class="k">jmp</span>  qword ptr [<span class="r">rax</span>+50h]</code></pre></div>
-<p>When the terrain description is finished, its <code>ret</code> goes straight back to the game. With this version, the game exits normally.</p>
-<h2 id="the-c-side">The C++ side<a class="anchor" href="#the-c-side" aria-label="Link to this section">#</a></h2>
-<p>In <code>main.cpp</code>:</p>
-<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="p">#include</span> &lt;Windows.h&gt;
-<span class="p">#include</span> &lt;cstdint&gt;
-<span class="p">#include</span> &lt;cstring&gt;
-
-<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">void</span> codecave();          <span class="c">// in codecave.asm</span>
-<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">uintptr_t</span> ret_address = <span class="n">0</span>; <span class="c">// used by codecave.asm</span>
-
-<span class="k">static</span> <span class="k">uintptr_t</span> wesnoth_base = <span class="n">0</span>;
-
-<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">void</span> change_gold() {
+<p>Build it, and the assembler gives us the to-do list this time:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>error A2006:undefined symbol : change_gold
+error A2006:undefined symbol : ret_address</code></pre></div>
+<p>Both will be in <code>main.cpp</code>, so we tell the assembler that they are somewhere else. Put this above <code>.code</code>:</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">EXTERN</span> change_gold:<span class="k">PROC</span>        <span class="c">; C++ function in main.cpp</span>
+<span class="k">EXTERN</span> ret_address:QWORD       <span class="c">; C++ variable in main.cpp</span></code></pre></div>
+<h2 id="first-placeholder-change-gold">First placeholder: change_gold<a class="anchor" href="#first-placeholder-change-gold" aria-label="Link to this section">#</a></h2>
+<p>Over to <code>main.cpp</code>. These are the lines from Lesson 3.3, including the checks for 0:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">void</span> change_gold() {
     <span class="k">uintptr_t</span> game_board = *(<span class="k">uintptr_t</span>*)(wesnoth_base + <span class="n">0x172BC40</span>);
     <span class="k">if</span> (game_board == <span class="n">0</span>) <span class="k">return</span>;
     <span class="k">uintptr_t</span> teams = *(<span class="k">uintptr_t</span>*)(game_board + <span class="n">8</span>);
     <span class="k">if</span> (teams == <span class="n">0</span>) <span class="k">return</span>;
     *(<span class="k">int</span>*)(teams + <span class="n">8</span>) = <span class="n">888</span>;
 }</code></pre></div>
-<p>C++ normally changes the names of functions when it compiles them. <code>extern &quot;C&quot;</code> turns that off, so that the assembly file can find them.</p>
-<p>As this code follows the pointers every time, it works in every match, unlike the cave in Lesson 2.7.</p>
-<h2 id="how-a-jump-is-encoded">How a jump is encoded<a class="anchor" href="#how-a-jump-is-encoded" aria-label="Link to this section">#</a></h2>
-<p>A <code>jmp</code> is the byte <code>E9</code> followed by a 4-byte distance, counted from the <strong>end</strong> of the instruction, which is 5 bytes long:</p>
+<p>Because this code follows the pointers every time, it works in every match, unlike the cave in Lesson 2.7.</p>
+<p>It needs <code>wesnoth_base</code>, and the cave needs <code>ret_address</code>. Several functions are going to use them, so they cannot be inside one of them. Put them above, at the top of the file. They are 0 for now:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+<span class="p">#include</span> &lt;cstring&gt;
+
+<span class="k">uintptr_t</span> ret_address = <span class="n">0</span>;
+<span class="k">static</span> <span class="k">uintptr_t</span> wesnoth_base = <span class="n">0</span>;</code></pre></div>
+<p>Build it. Everything seems to be there, and still:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>error LNK2019: unresolved external symbol change_gold referenced in function codecave
+error LNK2019: unresolved external symbol ret_address referenced in function codecave</code></pre></div>
+<p><code>LNK</code> is an error of the linker, which puts the two files together. But look: <code>change_gold</code> <strong>does</strong> exist! The next line of the message has the answer:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>Hint on symbols that are defined and could potentially match:
+  &quot;void __cdecl change_gold(void)&quot; (?change_gold@@YAXXZ)</code></pre></div>
+<p>C++ changes the names of functions when it compiles them, and ours is now called <code>?change_gold@@YAXXZ</code>. The assembly file looks for the normal name. <code>extern &quot;C&quot;</code> turns this off:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">void</span> codecave();           <span class="c">// in codecave.asm</span>
+<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">uintptr_t</span> ret_address = <span class="n">0</span>; <span class="c">// used by codecave.asm</span></code></pre></div>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="k">void</span> change_gold() {</code></pre></div>
+<p>I added <code>codecave</code> here as well, because we need its name in a moment. Now it builds. The cave is ready, but nobody jumps to it yet.</p>
+<h2 id="writing-the-jump">Writing the jump<a class="anchor" href="#writing-the-jump" aria-label="Link to this section">#</a></h2>
+<p>Again we begin at the end. What has to be in the game's code? A jump, in place of the 6 bytes. A <code>jmp</code> is the byte <code>E9</code>, followed by a distance of 4 bytes. That makes 5, and the last one becomes a <code>nop</code> (<code>90</code>):</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>hook_location[<span class="n">0</span>] = <span class="n">0xE9</span>;
+*(<span class="k">int</span>*)(hook_location + <span class="n">1</span>) = distance;
+hook_location[<span class="n">5</span>] = <span class="n">0x90</span>;</code></pre></div>
+<p>The cast in the middle decides how many bytes are written. <code>hook_location[0]</code> writes one byte, and <code>*(int*)(hook_location + 1)</code> writes four.</p>
+<p>Two placeholders: <code>hook_location</code> and <code>distance</code>. The first is easy, because we know the offset. And as we want to change single bytes, it is a pointer to <code>unsigned char</code>, the type of 1 byte:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">unsigned</span> <span class="k">char</span>* hook_location = (<span class="k">unsigned</span> <span class="k">char</span>*)(wesnoth_base + <span class="n">0xA46ED9</span>);</code></pre></div>
+<p>One step up, we need <code>wesnoth_base</code>, and <code>GetModuleHandleW</code> gives it to us. Now <code>ret_address</code> can be filled in too. It is the first instruction after the 6 bytes:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">static</span> <span class="k">void</span> install_hook() {
+    wesnoth_base = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="s">L&quot;wesnoth.exe&quot;</span>);
+    ret_address = wesnoth_base + <span class="n">0xA46EDF</span>;
+    <span class="k">unsigned</span> <span class="k">char</span>* hook_location = (<span class="k">unsigned</span> <span class="k">char</span>*)(wesnoth_base + <span class="n">0xA46ED9</span>);
+
+    hook_location[<span class="n">0</span>] = <span class="n">0xE9</span>;
+    *(<span class="k">int</span>*)(hook_location + <span class="n">1</span>) = distance;    <span class="c">// still to solve</span>
+    hook_location[<span class="n">5</span>] = <span class="n">0x90</span>;
+}</code></pre></div>
+<h3 id="the-distance">The distance<a class="anchor" href="#the-distance" aria-label="Link to this section">#</a></h3>
+<p>The distance is counted from the <strong>end</strong> of the instruction, which is 5 bytes long:</p>
 <div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code>distance = target - (address of the <span class="k">jmp</span> + 5)</code></pre></div>
-<p>Let us check it with the hook from Lesson 2.7, which jumps from <code>+A46ED9</code> to <code>+11DF900</code>:</p>
+<p>Do not just believe this. We have a jump to test it with: the hook from Lesson 2.7, which jumps from <code>+A46ED9</code> to <code>+11DF900</code>:</p>
 <div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>11DF900 - (A46ED9 + 5) = 798A22</code></pre></div>
 <p>The bytes in memory were <code>E9 22 8A 79 00</code>. It matches, with the bytes in reverse: x86 stores the smallest byte first. This is called <strong>little-endian</strong>, and Lesson 3.5 returns to it.</p>
-<h2 id="the-distance-problem">The distance problem<a class="anchor" href="#the-distance-problem" aria-label="Link to this section">#</a></h2>
-<p>Four bytes can express a distance of about 2 GB. In my test, the DLL was loaded more than 11 GB away from <code>wesnoth.exe</code>. A distance that does not fit is cut off, and the game jumps to a wrong address.</p>
-<p>An <strong>absolute jump</strong> can reach any address, but it takes 14 bytes:</p>
+<p>So the line should be:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>*(<span class="k">int</span>*)(hook_location + <span class="n">1</span>) = (<span class="k">int</span>)((<span class="k">unsigned</span> <span class="k">char</span>*)&amp;codecave - (hook_location + <span class="n">5</span>));</code></pre></div>
+<p>It even compiles. <strong>But do not run it.</strong> Think about the sizes first. Four bytes can express a distance of about 2 GB, and in my test, the DLL was loaded more than 11 GB away from <code>wesnoth.exe</code>. The cast to <code>int</code> cuts off what does not fit, and the game would jump to a wrong address.</p>
+<h3 id="a-step-in-between">A step in between<a class="anchor" href="#a-step-in-between" aria-label="Link to this section">#</a></h3>
+<p>There is another jump, an <strong>absolute</strong> one. It can reach any address, because it contains the whole address:</p>
 <div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>FF 25 00 00 00 00          jmp qword ptr [rip+0]
 xx xx xx xx xx xx xx xx    the 8-byte target address</code></pre></div>
-<p>It reads its target from the 8 bytes behind it. Our hook only has room for 6, as the next instruction belongs to the game.</p>
-<p>So we jump twice. The unused space at the end of the game's code, which we know from Lesson 2.7, is within reach of the small jump and has room for the big one:</p>
+<p>But that takes 14 bytes, and our hook only has room for 6. The next instruction belongs to the game.</p>
+<p>So one jump is too short, and the other one is too big. What if we use both? We need a place that is near enough for the small jump and has room for the big one, and we know such a place from Lesson 2.7: the unused space at the end of the game's code.</p>
 <div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="a">wesnoth.exe+A46ED9</span>     <span class="k">jmp</span> wesnoth.exe+11DF900     5 bytes, short distance
 <span class="a">wesnoth.exe+11DF900</span>    <span class="k">jmp</span> [codecave in our DLL]   14 bytes, any distance</code></pre></div>
 <figure class="dia"><div><svg role="img" aria-label="Two jumps: a short one to the relay, and a long one to the DLL" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330"><rect width="760" height="330" style="fill:var(--bg,#ffffff)"/><text x="20" y="29.6" text-anchor="start" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">A 5-byte jump reaches only 2 GB</text><polyline points="40,130 720,130" style="fill:none;stroke:var(--line,#d9e2e3);stroke-width:10;stroke-linejoin:round;stroke-linecap:round"/><rect x="150" y="96" width="150" height="68" rx="8" style="fill:var(--tealbg,#dcf0f3);stroke:var(--k,#0b6473);stroke-width:1.5"/><text x="225" y="125.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">wesnoth.exe</text><text x="225" y="148.9" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">hook     relay</text><rect x="590" y="96" width="120" height="68" rx="8" style="fill:var(--redbg,#fde4e7);stroke:var(--red,#c81f35);stroke-width:1.5"/><text x="650" y="135.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">our DLL</text><polygon points="256,92 260.5,82.0 251.5,82.0" style="fill:var(--k,#0b6473)"/><polyline points="192,92 192,64 256,64 256,85" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/><text x="266" y="64.9" text-anchor="start" xml:space="preserve" style="fill:var(--k,#0b6473);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">E9, 5 bytes: near, fine</text><polygon points="650,168 645.5,178.0 654.5,178.0" style="fill:var(--red,#c81f35)"/><polyline points="256,168 256,206 650,206 650,175" style="fill:none;stroke:var(--red,#c81f35);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/><text x="453" y="194.9" text-anchor="middle" xml:space="preserve" style="fill:var(--red,#c81f35);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;stroke:var(--bg,#ffffff);stroke-width:5px;paint-order:stroke;stroke-linejoin:round">FF 25 + address, 14 bytes: reaches everything</text><polygon points="370,240 360.0,235.5 360.0,244.5" style="fill:var(--dim,#55676b)"/><polygon points="80,240 90.0,244.5 90.0,235.5" style="fill:var(--dim,#55676b)"/><polyline points="87,240 363,240" style="fill:none;stroke:var(--dim,#55676b);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><text x="225" y="262.9" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">2 GB in both directions</text><text x="380" y="304.9" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">The hook has room for 5 bytes only. So it jumps to a place nearby,</text><text x="380" y="323.8" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">and from there a long jump goes to the DLL.</text></svg></div><figcaption>Two jumps: a short one to the relay, and a long one to the DLL</figcaption></figure>
-<p>The middle step is often called a <em>relay</em> or <em>trampoline</em>.</p>
-<h2 id="installing-the-hook">Installing the hook<a class="anchor" href="#installing-the-hook" aria-label="Link to this section">#</a></h2>
+<p>The middle step is often called a <em>relay</em> or <em>trampoline</em>. In our code it gets the name <code>relay_location</code>, and the hook jumps there:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">unsigned</span> <span class="k">char</span>* relay_location = (<span class="k">unsigned</span> <span class="k">char</span>*)(wesnoth_base + <span class="n">0x11DF900</span>);    <span class="c">// new</span>
+
+hook_location[<span class="n">0</span>] = <span class="n">0xE9</span>;
+*(<span class="k">int</span>*)(hook_location + <span class="n">1</span>) = (<span class="k">int</span>)(relay_location - (hook_location + <span class="n">5</span>));
+hook_location[<span class="n">5</span>] = <span class="n">0x90</span>;</code></pre></div>
+<p>Now the relay itself needs its 14 bytes: <code>FF 25</code>, four zeros, and the address of the cave. They have to be there <strong>before</strong> the hook, or the game could jump to a place that is still empty. So once more, the new lines go above:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>relay_location[<span class="n">0</span>] = <span class="n">0xFF</span>;
+relay_location[<span class="n">1</span>] = <span class="n">0x25</span>;
+*(<span class="k">DWORD</span>*)(relay_location + <span class="n">2</span>) = <span class="n">0</span>;
+*(<span class="k">uintptr_t</span>*)(relay_location + <span class="n">6</span>) = (<span class="k">uintptr_t</span>)&amp;codecave;</code></pre></div>
+<p>Again, the casts decide the size: 1, 1, 4 and 8 bytes.</p>
+<h3 id="permission-to-write">Permission to write<a class="anchor" href="#permission-to-write" aria-label="Link to this section">#</a></h3>
+<p>There is one last obstacle. Code in memory is normally read-only, and writing to it crashes the game. x64dbg always solved this for us. In a program, we use <code>VirtualProtect</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">BOOL</span> VirtualProtect(
+  [in]  <span class="k">LPVOID</span> lpAddress,
+  [in]  <span class="k">SIZE_T</span> dwSize,
+  [in]  <span class="k">DWORD</span>  flNewProtect,
+  [out] PDWORD lpflOldProtect
+);</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>What it wants</th><th>Do we have it?</th></tr></thead><tbody><tr><td><code>lpAddress</code></td><td>where</td><td>Yes: <code>hook_location</code>, and then the same for the relay</td></tr><tr><td><code>dwSize</code></td><td>how many bytes</td><td>Yes: 6 for the hook, 14 for the relay</td></tr><tr><td><code>flNewProtect</code></td><td>what should be allowed</td><td>Yes: <code>PAGE_EXECUTE_READWRITE</code>, everything</td></tr><tr><td><code>lpflOldProtect</code></td><td>where to put the old setting</td><td>We make it ourselves: <code>old_protect</code></td></tr></tbody></table></div>
+<p>This gives a pair of calls around each change: one to open it, and one to put the old setting back:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">DWORD</span> old_protect = <span class="n">0</span>;
+
+VirtualProtect(hook_location, <span class="n">6</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
+<span class="c">// write the 6 bytes</span>
+VirtualProtect(hook_location, <span class="n">6</span>, old_protect, &amp;old_protect);</code></pre></div>
+<h3 id="what-if-it-is-not-the-code-we-expect">What if it is not the code we expect?<a class="anchor" href="#what-if-it-is-not-the-code-we-expect" aria-label="Link to this section">#</a></h3>
+<p>With another version of the game, there is something else at <code>+A46ED9</code>, and we would destroy it. So before we write anything, compare the 6 bytes with what should be there. <code>memcmp</code> compares two pieces of memory, and returns 0 if they are the same:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">const</span> <span class="k">unsigned</span> <span class="k">char</span> expected[<span class="n">6</span>] = { <span class="n">0x48</span>, <span class="n">0x8B</span>, <span class="n">0x01</span>, <span class="n">0xFF</span>, <span class="n">0x50</span>, <span class="n">0x50</span> };
+<span class="k">if</span> (memcmp(hook_location, expected, <span class="k">sizeof</span>(expected)) != <span class="n">0</span>) {
+    MessageBoxW(<span class="n">0</span>, <span class="s">L&quot;Unexpected code at the hook location&quot;</span>, <span class="s">L&quot;CodeCaveDLL&quot;</span>, <span class="n">0</span>);
+    <span class="k">return</span>;
+}</code></pre></div>
+<h3 id="the-whole-function">The whole function<a class="anchor" href="#the-whole-function" aria-label="Link to this section">#</a></h3>
+<p>All the pieces in their place:</p>
 <div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">static</span> <span class="k">void</span> install_hook() {
     wesnoth_base = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="s">L&quot;wesnoth.exe&quot;</span>);
 
     <span class="k">unsigned</span> <span class="k">char</span>* hook_location  = (<span class="k">unsigned</span> <span class="k">char</span>*)(wesnoth_base + <span class="n">0xA46ED9</span>);
     <span class="k">unsigned</span> <span class="k">char</span>* relay_location = (<span class="k">unsigned</span> <span class="k">char</span>*)(wesnoth_base + <span class="n">0x11DF900</span>);
-    ret_address = wesnoth_base + <span class="n">0xA46EDF</span>;</code></pre></div>
-<p>The locations are <code>unsigned char*</code>, so that we can change single bytes.</p>
-<p>First make sure we are about to overwrite what we think we are. With another version of the game, this shows a message instead of crashing:</p>
-<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">const</span> <span class="k">unsigned</span> <span class="k">char</span> expected[<span class="n">6</span>] = { <span class="n">0x48</span>, <span class="n">0x8B</span>, <span class="n">0x01</span>, <span class="n">0xFF</span>, <span class="n">0x50</span>, <span class="n">0x50</span> };
+    ret_address = wesnoth_base + <span class="n">0xA46EDF</span>;
+
+    <span class="k">const</span> <span class="k">unsigned</span> <span class="k">char</span> expected[<span class="n">6</span>] = { <span class="n">0x48</span>, <span class="n">0x8B</span>, <span class="n">0x01</span>, <span class="n">0xFF</span>, <span class="n">0x50</span>, <span class="n">0x50</span> };
     <span class="k">if</span> (memcmp(hook_location, expected, <span class="k">sizeof</span>(expected)) != <span class="n">0</span>) {
         MessageBoxW(<span class="n">0</span>, <span class="s">L&quot;Unexpected code at the hook location&quot;</span>, <span class="s">L&quot;CodeCaveDLL&quot;</span>, <span class="n">0</span>);
         <span class="k">return</span>;
-    }</code></pre></div>
-<p>Code is normally read-only. <code>VirtualProtect</code> changes that, and tells us the old setting so that we can restore it. Write the relay first, so that it is ready before anything jumps to it:</p>
-<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">DWORD</span> old_protect = <span class="n">0</span>;
+    }
+
+    <span class="k">DWORD</span> old_protect = <span class="n">0</span>;
 
     <span class="c">// 1. The relay</span>
     VirtualProtect(relay_location, <span class="n">14</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
@@ -141,19 +222,19 @@ xx xx xx xx xx xx xx xx    the 8-byte target address</code></pre></div>
     relay_location[<span class="n">1</span>] = <span class="n">0x25</span>;
     *(<span class="k">DWORD</span>*)(relay_location + <span class="n">2</span>) = <span class="n">0</span>;
     *(<span class="k">uintptr_t</span>*)(relay_location + <span class="n">6</span>) = (<span class="k">uintptr_t</span>)&amp;codecave;
-    VirtualProtect(relay_location, <span class="n">14</span>, old_protect, &amp;old_protect);</code></pre></div>
-<p>Then the hook, using our formula. We overwrite 6 bytes, so the last becomes a <code>nop</code> (<code>0x90</code>):</p>
-<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="c">// 2. The hook</span>
+    VirtualProtect(relay_location, <span class="n">14</span>, old_protect, &amp;old_protect);
+
+    <span class="c">// 2. The hook</span>
     VirtualProtect(hook_location, <span class="n">6</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
-    *hook_location = <span class="n">0xE9</span>;
+    hook_location[<span class="n">0</span>] = <span class="n">0xE9</span>;
     *(<span class="k">int</span>*)(hook_location + <span class="n">1</span>) = (<span class="k">int</span>)(relay_location - (hook_location + <span class="n">5</span>));
-    *(hook_location + <span class="n">5</span>) = <span class="n">0x90</span>;
+    hook_location[<span class="n">5</span>] = <span class="n">0x90</span>;
     VirtualProtect(hook_location, <span class="n">6</span>, old_protect, &amp;old_protect);
 
     FlushInstructionCache(GetCurrentProcess(), hook_location, <span class="n">6</span>);
 }</code></pre></div>
-<p>The casts decide how many bytes are written: <code>*hook_location</code> writes one, and <code>*(int*)(hook_location + 1)</code> writes four.</p>
-<p>Finally, install the hook when the DLL is loaded. No thread is needed this time, as the game itself calls our code:</p>
+<p>The last line is the only one we have not talked about. It tells the CPU to forget any old copy of these instructions.</p>
+<p>Who calls <code>install_hook</code>? <code>DllMain</code>, when the DLL is loaded. No thread is needed this time, as the game itself calls our code:</p>
 <div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
     <span class="k">if</span> (fdwReason == DLL_PROCESS_ATTACH) {
         install_hook();
@@ -163,11 +244,24 @@ xx xx xx xx xx xx xx xx    the 8-byte target address</code></pre></div>
 <h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2>
 <p>Start a <strong>fresh</strong> copy of the game, so that no earlier changes are left. Begin a local game, inject <code>CodeCaveDLL.dll</code>, and choose <em>Terrain Description</em> on any tile. Close the Help window, and your gold is 888:</p>
 <figure><button type="button" class="zoom" aria-label="Enlarge: Gold set to 888 by the DLL"><img src="images/3-4-gold-888.png" alt="Gold set to 888 by the DLL" width="1280" height="720" loading="lazy"></button><figcaption>Gold set to 888 by the DLL</figcaption></figure>
+<h2 id="one-more-surprise">One more surprise<a class="anchor" href="#one-more-surprise" aria-label="Link to this section">#</a></h2>
+<p>I thought I was finished here. Then I closed Wesnoth <strong>while the Help window was open</strong>, and it did not exit normally: the exit code was 3 instead of 0, which means that the program aborted.</p>
+<p>Wesnoth quits by throwing a C++ exception, which travels back through every function that has not finished yet. For each one, Windows looks up a table that says how to undo its stack. While the Help window is open, our cave is one of these unfinished functions: it is waiting for its <code>call</code> to return. But it is not in any such table, so the exception cannot get past it.</p>
+<p>So our cave must not wait. What does a <code>call</code> do? Two things: it pushes a return address, and then it jumps. We can do the two halves ourselves, and push an address <strong>of our choice</strong>. In the cave, these three lines</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
+    <span class="k">call</span> qword ptr [<span class="r">rax</span>+50h]
+    <span class="k">jmp</span>  qword ptr [ret_address]</code></pre></div>
+<p>become:</p>
+<div class="code"><div class="bar"><span>MASM</span><button type="button" class="copy">Copy</button></div><pre><code>    <span class="k">mov</span>  <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
+    <span class="k">push</span> qword ptr [ret_address]     <span class="c">; return to the game, not to us</span>
+    <span class="k">jmp</span>  qword ptr [<span class="r">rax</span>+50h]</code></pre></div>
+<p>When the terrain description is finished, its <code>ret</code> goes straight back to the game, and the cave is long gone. With this version, the game exits normally. Build it again and try it.</p>
+<p>The finished code is in <a href="code-codecavedll-codecave-asm.html">codecave.asm</a> and <a href="code-codecavedll-main-cpp.html">main.cpp</a>.</p>
 </article>
 <p class="done"><button type="button" id="done" data-lesson="3-04" aria-pressed="false">Mark this lesson as done</button></p>
 <nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="3-03-dll-memory-hack.html"><small>Previous</small>3.3 DLL Memory Hack</a><a class="next" href="3-05-printing-text.html"><small>Next</small>3.5 Printing Text</a></nav>
 </main>
-<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#setting-up-the-project">Setting up the project</a></li><li class="h2"><a href="#the-cave">The cave</a></li><li class="h3"><a href="#why-28h">Why <code>28h</code>?</a></li><li class="h3"><a href="#why-not-call">Why not <code>call</code>?</a></li><li class="h2"><a href="#the-c-side">The C++ side</a></li><li class="h2"><a href="#how-a-jump-is-encoded">How a jump is encoded</a></li><li class="h2"><a href="#the-distance-problem">The distance problem</a></li><li class="h2"><a href="#installing-the-hook">Installing the hook</a></li><li class="h2"><a href="#try-it">Try it</a></li></ul></aside>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#setting-up-the-project">Setting up the project</a></li><li class="h2"><a href="#the-skeleton-of-the-cave">The skeleton of the cave</a></li><li class="h3"><a href="#4-the-original-instructions">4. The original instructions</a></li><li class="h3"><a href="#5-back-to-the-game">5. Back to the game</a></li><li class="h3"><a href="#2-changing-the-gold">2. Changing the gold</a></li><li class="h3"><a href="#1-and-3-the-registers">1 and 3. The registers</a></li><li class="h2"><a href="#first-placeholder-change-gold">First placeholder: change_gold</a></li><li class="h2"><a href="#writing-the-jump">Writing the jump</a></li><li class="h3"><a href="#the-distance">The distance</a></li><li class="h3"><a href="#a-step-in-between">A step in between</a></li><li class="h3"><a href="#permission-to-write">Permission to write</a></li><li class="h3"><a href="#what-if-it-is-not-the-code-we-expect">What if it is not the code we expect?</a></li><li class="h3"><a href="#the-whole-function">The whole function</a></li><li class="h2"><a href="#try-it">Try it</a></li><li class="h2"><a href="#one-more-surprise">One more surprise</a></li></ul></aside>
 </div>
 <dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
 <script src="search-index.js"></script>

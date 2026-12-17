@@ -22,75 +22,211 @@
 <article>
 <p class="crumb">Chapter 3: Programming</p>
 <h1>DLL Memory Hack</h1>
-<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>5 min read</span><span>Wesnoth 1.18.8, 64-bit</span></p>
+<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>14 min read</span><span>2 pictures</span><span>Wesnoth 1.18.8, 64-bit</span></p>
 <h2 id="goal">Goal<a class="anchor" href="#goal" aria-label="Link to this section">#</a></h2>
 <p>Create a DLL that runs inside the game and sets our gold to 999 whenever we press <strong>F9</strong>.</p>
 <p>(Why F9? Wesnoth does not use it. A letter such as <code>M</code> is a poor choice, because in 1.18 it opens the chat box.)</p>
 <h2 id="the-plan">The plan<a class="anchor" href="#the-plan" aria-label="Link to this section">#</a></h2>
 <p>A DLL is code that gets loaded into another process. Once inside the game, it shares the game's memory, so ordinary pointers reach everything. It can also start threads and install code caves.</p>
-<p>Two parts are needed: the DLL, and something to load it into the game.</p>
+<p>There are two parts, and each has its own question:</p>
+<ol><li><strong>The injector</strong>: how do we get our DLL into the game?</li><li><strong>The DLL</strong>: what does it do once it is there?</li></ol>
+<p>We build both as in Lesson 3.2: begin with the call that does the real work, put placeholders where something is missing, and move up.</p>
 <h2 id="creating-the-dll-project">Creating the DLL project<a class="anchor" href="#creating-the-dll-project" aria-label="Link to this section">#</a></h2>
 <ol><li>Create an <em>Empty Project</em> named <code>InternalMemoryHack</code> and add <code>main.cpp</code>.</li><li>Select <strong>Release</strong> and <strong>x64</strong> in the toolbar.</li><li>Right-click the project and choose <em>Properties</em>. Set <em>Configuration</em> to <em>All Configurations</em> and <em>Platform</em> to <em>x64</em>.</li><li>Under <em>General</em>, change <em>Configuration Type</em> to <strong>Dynamic Library (.dll)</strong>.</li></ol>
-<h2 id="a-first-dll">A first DLL<a class="anchor" href="#a-first-dll" aria-label="Link to this section">#</a></h2>
-<p>Instead of <code>main</code>, a DLL has <code>DllMain</code>. Windows calls it at several moments, and <code>fdwReason</code> says which one. We only care about <code>DLL_PROCESS_ATTACH</code>: the DLL has just been loaded.</p>
-<p>Start with a DLL that only proves it was loaded:</p>
+<h2 id="a-dll-that-only-says-hello">A DLL that only says hello<a class="anchor" href="#a-dll-that-only-says-hello" aria-label="Link to this section">#</a></h2>
+<p>Before we write a hack, we want to know whether our DLL gets into the game at all. So the first version does only one thing, and it is something you cannot miss: it shows a message.</p>
+<p>A DLL has no <code>main</code>. It has <code>DllMain</code>, and Windows calls it:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(
+  [in] <span class="k">HINSTANCE</span> hinstDLL,
+  [in] <span class="k">DWORD</span>     fdwReason,
+  [in] <span class="k">LPVOID</span>    lpvReserved
+);</code></pre></div>
+<p>This time it is the other way around. We do not call this function, we <strong>write</strong> it, so Windows fills in the parameters and we only read them. The interesting one is <code>fdwReason</code>. Windows calls <code>DllMain</code> at several moments, and this says which one it is. We are waiting for <code>DLL_PROCESS_ATTACH</code>: the DLL has just been loaded.</p>
 <div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="p">#include</span> &lt;Windows.h&gt;
 
 <span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
     <span class="k">if</span> (fdwReason == DLL_PROCESS_ATTACH) {
-        MessageBoxW(<span class="n">0</span>, <span class="s">L&quot;Injected!&quot;</span>, <span class="s">L&quot;InternalMemoryHack&quot;</span>, <span class="n">0</span>);
+        <span class="c">// we are in the game</span>
     }
     <span class="k">return</span> <span class="k">TRUE</span>;
 }</code></pre></div>
-<p>Build it. The DLL ends up in the solution's <code>x64\Release</code> folder.</p>
-<h2 id="injecting-the-dll">Injecting the DLL<a class="anchor" href="#injecting-the-dll" aria-label="Link to this section">#</a></h2>
-<p>Older tutorials often use a registry setting called <code>AppInit_DLLs</code>, which loads a DLL into every program that starts. Do not use it: it needs Secure Boot turned off, it affects your whole system, and it is not an option on your Windows 11. A small <strong>injector</strong> only touches the game:</p>
-<ol><li>Programs load DLLs with <code>LoadLibraryW</code>, which takes one parameter: the path.</li><li><code>CreateRemoteThread</code> starts a thread in another process, at a function you choose, with one parameter.</li><li>So we start a thread <strong>in the game</strong> that runs <code>LoadLibraryW</code> with the path to our DLL. The game loads it for us.</li></ol>
-<p>The path has to be in the game's memory for this, so we copy it there first:</p>
-<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// 1. Copy the path of our DLL into the game.</span>
-<span class="k">SIZE_T</span> size = (wcslen(dll_path) + <span class="n">1</span>) * <span class="k">sizeof</span>(<span class="k">wchar_t</span>);
-<span class="k">void</span>* remote_path = VirtualAllocEx(process, <span class="k">NULL</span>, size, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
-WriteProcessMemory(process, remote_path, dll_path, size, <span class="k">NULL</span>);
+<p>For the message there is <code>MessageBoxW</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">int</span> MessageBoxW(
+  [in, optional] <span class="k">HWND</span>    hWnd,
+  [in, optional] LPCWSTR lpText,
+  [in, optional] LPCWSTR lpCaption,
+  [in]           UINT    uType
+);</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>What it wants</th><th>Do we have it?</th></tr></thead><tbody><tr><td><code>hWnd</code></td><td>the window it belongs to</td><td>Optional, so <code>NULL</code></td></tr><tr><td><code>lpText</code></td><td>the message</td><td>Yes, our own text. <code>LPCWSTR</code> again, so with an <code>L</code></td></tr><tr><td><code>lpCaption</code></td><td>the title</td><td>Yes, the same</td></tr><tr><td><code>uType</code></td><td>which buttons it has</td><td>Yes: <code>MB_OK</code>, only an OK button</td></tr></tbody></table></div>
+<p>Everything is known, so this replaces the comment:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>MessageBoxW(<span class="k">NULL</span>, <span class="s">L&quot;Injected!&quot;</span>, <span class="s">L&quot;InternalMemoryHack&quot;</span>, MB_OK);</code></pre></div>
+<p>Build it. The DLL ends up in the solution's <code>x64\Release</code> folder. You cannot start a DLL by double-clicking it, so now we need the other part.</p>
+<h2 id="the-injector">The injector<a class="anchor" href="#the-injector" aria-label="Link to this section">#</a></h2>
+<p>Older tutorials often use a registry setting called <code>AppInit_DLLs</code>, which loads a DLL into every program that starts. Do not use it: it needs Secure Boot turned off, it affects your whole system, and it is not an option on your Windows 11. We write a small program that only touches the game.</p>
+<p>Create a second <em>Empty Project</em> named <code>Injector</code>, with a <code>main.cpp</code>. This one stays a normal program, so do not change the <em>Configuration Type</em>. Select <strong>x64</strong> again.</p>
+<h3 id="what-do-we-really-want">What do we really want?<a class="anchor" href="#what-do-we-really-want" aria-label="Link to this section">#</a></h3>
+<p>Programs load a DLL with this function:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">HMODULE</span> LoadLibraryW(
+  [in] LPCWSTR lpLibFileName
+);</code></pre></div>
+<p>One parameter: the path of the DLL. If <strong>we</strong> call it, the DLL gets loaded into our own injector, and that is no use. <strong>The game</strong> has to call it.</p>
+<p>So the question becomes: can we make another process call a function? Yes, with <code>CreateRemoteThread</code>. It starts a thread in another process:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">HANDLE</span> CreateRemoteThread(
+  [in]  <span class="k">HANDLE</span>                 hProcess,
+  [in]  LPSECURITY_ATTRIBUTES  lpThreadAttributes,
+  [in]  <span class="k">SIZE_T</span>                 dwStackSize,
+  [in]  <span class="k">LPTHREAD_START_ROUTINE</span> lpStartAddress,
+  [in]  <span class="k">LPVOID</span>                 lpParameter,
+  [in]  <span class="k">DWORD</span>                  dwCreationFlags,
+  [out] LPDWORD                lpThreadId
+);</code></pre></div>
+<p>Seven parameters, but go through them one at a time:</p>
+<div class="table"><table><thead><tr><th>Parameter</th><th>What it wants</th><th>Do we have it?</th></tr></thead><tbody><tr><td><code>hProcess</code></td><td>a handle to the game</td><td>Not here yet, but we know how. Placeholder: <code>process</code></td></tr><tr><td><code>lpThreadAttributes</code></td><td>security settings</td><td>Not needed: <code>NULL</code></td></tr><tr><td><code>dwStackSize</code></td><td>the size of the stack</td><td>0 means the normal size</td></tr><tr><td><code>lpStartAddress</code></td><td>the function that the thread runs</td><td><strong>No.</strong> The address of <code>LoadLibraryW</code>. Placeholder: <code>load_library</code></td></tr><tr><td><code>lpParameter</code></td><td>the one parameter for that function</td><td><strong>No.</strong> The path of our DLL. Placeholder: <code>remote_path</code></td></tr><tr><td><code>dwCreationFlags</code></td><td>special wishes</td><td>0 means: start right away</td></tr><tr><td><code>lpThreadId</code></td><td>where to put the number of the thread</td><td>Not needed: <code>NULL</code></td></tr></tbody></table></div>
+<p>Four of the seven are "nothing special". You will see this often: a long definition, and only a few parameters that matter. And there is a lucky match here: a thread gives <strong>one</strong> parameter to its function, and <code>LoadLibraryW</code> wants exactly one.</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="p">#include</span> &lt;Windows.h&gt;
 
-<span class="c">// 2. Start a thread in the game that runs LoadLibraryW(path).</span>
-<span class="k">LPTHREAD_START_ROUTINE</span> load_library =
-    (<span class="k">LPTHREAD_START_ROUTINE</span>)GetProcAddress(GetModuleHandleW(<span class="s">L&quot;kernel32.dll&quot;</span>), <span class="s">&quot;LoadLibraryW&quot;</span>);
-<span class="k">HANDLE</span> thread = CreateRemoteThread(process, <span class="k">NULL</span>, <span class="n">0</span>, load_library, remote_path, <span class="n">0</span>, <span class="k">NULL</span>);
-WaitForSingleObject(thread, INFINITE);</code></pre></div>
-<p>We look up <code>LoadLibraryW</code> in <em>our</em> process and use the address in the <em>game</em>. That works because Windows loads <code>kernel32.dll</code> at the same address in every 64-bit process. It is also why the injector must be x64.</p>
-<p>The complete program, with error checks, is in <a href="code-injector-main-cpp.html"><code>src/Injector/main.cpp</code></a>. Build it as an x64 console application, or run <a href="code-build-bat.html"><code>src/build.bat</code></a> to build everything from this chapter at once.</p>
-<p>With Wesnoth running, open a terminal and enter:</p>
-<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>Injector.exe C:\path\to\InternalMemoryHack.dll</code></pre></div>
-<p>The message box should appear. The injector waits until you close it, and then prints <code>DLL loaded</code>.</p>
+<span class="k">int</span> main(<span class="k">int</span> argc, <span class="k">char</span>** argv) {
+    CreateRemoteThread(process, <span class="k">NULL</span>, <span class="n">0</span>, load_library, remote_path, <span class="n">0</span>, <span class="k">NULL</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<p>Build it for the to-do list:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>error C2065: &#x27;process&#x27;: undeclared identifier
+error C2065: &#x27;load_library&#x27;: undeclared identifier
+error C2065: &#x27;remote_path&#x27;: undeclared identifier</code></pre></div>
+<figure class="dia"><div><svg role="img" aria-label="What the last call needs, and where each value comes from" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440"><rect width="760" height="440" style="fill:var(--bg,#ffffff)"/><text x="20" y="29.6" text-anchor="start" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">Three placeholders, three short chains</text><rect x="20" y="50" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="130" y="81.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">FindWindowW</text><polygon points="130,127 134.5,117.0 125.5,117.0" style="fill:var(--k,#0b6473)"/><polyline points="130,104 130,120" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="20" y="130" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="130" y="151.125" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">GetWindowThread-</text><text x="130" y="171.375" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">ProcessId</text><polygon points="130,207 134.5,197.0 125.5,197.0" style="fill:var(--k,#0b6473)"/><polyline points="130,184 130,200" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="20" y="210" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="130" y="241.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">OpenProcess</text><polygon points="130,287 134.5,277.0 125.5,277.0" style="fill:var(--k,#0b6473)"/><polyline points="130,264 130,280" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="20" y="290" width="220" height="52" rx="8" style="fill:var(--tealbg,#dcf0f3);stroke:var(--k,#0b6473);stroke-width:1.5"/><text x="130" y="311.8" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">process</text><text x="130" y="330.7" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">which program?</text><polygon points="130,371 134.5,361.0 125.5,361.0" style="fill:var(--k,#0b6473)"/><polyline points="130,344 130,364" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/><rect x="270" y="130" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="380" y="161.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">GetModuleHandleW</text><polygon points="380,207 384.5,197.0 375.5,197.0" style="fill:var(--k,#0b6473)"/><polyline points="380,184 380,200" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="270" y="210" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="380" y="241.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">GetProcAddress</text><polygon points="380,287 384.5,277.0 375.5,277.0" style="fill:var(--k,#0b6473)"/><polyline points="380,264 380,280" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="270" y="290" width="220" height="52" rx="8" style="fill:var(--tealbg,#dcf0f3);stroke:var(--k,#0b6473);stroke-width:1.5"/><text x="380" y="311.8" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">load_library</text><text x="380" y="330.7" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">run which function?</text><polygon points="380,371 384.5,361.0 375.5,361.0" style="fill:var(--k,#0b6473)"/><polyline points="380,344 380,364" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/><rect x="520" y="50" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="630" y="81.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">size of the path</text><polygon points="630,127 634.5,117.0 625.5,117.0" style="fill:var(--k,#0b6473)"/><polyline points="630,104 630,120" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="520" y="130" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="630" y="161.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">VirtualAllocEx</text><polygon points="630,207 634.5,197.0 625.5,197.0" style="fill:var(--k,#0b6473)"/><polyline points="630,184 630,200" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="520" y="210" width="220" height="52" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="630" y="241.25" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">WriteProcessMemory</text><polygon points="630,287 634.5,277.0 625.5,277.0" style="fill:var(--k,#0b6473)"/><polyline points="630,264 630,280" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><rect x="520" y="290" width="220" height="52" rx="8" style="fill:var(--tealbg,#dcf0f3);stroke:var(--k,#0b6473);stroke-width:1.5"/><text x="630" y="311.8" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 15px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">remote_path</text><text x="630" y="330.7" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">with which parameter?</text><polygon points="630,371 634.5,361.0 625.5,361.0" style="fill:var(--k,#0b6473)"/><polyline points="630,344 630,364" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/><rect x="20" y="374" width="720" height="50" rx="8" style="fill:var(--dsea,#123f47);stroke:var(--dsea,#123f47);stroke-width:1.5"/><text x="380" y="404.6" text-anchor="middle" xml:space="preserve" style="fill:#eaf5f5;font:650 16px Consolas,'Cascadia Mono',ui-monospace,Menlo,monospace">CreateRemoteThread</text></svg></div><figcaption>What the last call needs, and where each value comes from</figcaption></figure>
+<h3 id="process">process<a class="anchor" href="#process" aria-label="Link to this section">#</a></h3>
+<p>We solved this one in Lesson 3.2. Window, process ID, handle:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">HWND</span> window = FindWindowW(<span class="k">NULL</span>, <span class="s">L&quot;The Battle for Wesnoth - 1.18.8&quot;</span>);
+<span class="k">DWORD</span> process_id = <span class="n">0</span>;
+GetWindowThreadProcessId(window, &amp;process_id);
+<span class="k">HANDLE</span> process = OpenProcess(PROCESS_ALL_ACCESS, <span class="k">FALSE</span>, process_id);</code></pre></div>
+<h3 id="load-library">load_library<a class="anchor" href="#load-library" aria-label="Link to this section">#</a></h3>
+<p>Which function gives the address of another function? <code>GetProcAddress</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>FARPROC GetProcAddress(
+  [in] <span class="k">HMODULE</span> hModule,
+  [in] LPCSTR  lpProcName
+);</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>What it wants</th><th>Do we have it?</th></tr></thead><tbody><tr><td><code>hModule</code></td><td>the module that contains the function</td><td><strong>No.</strong> Placeholder: <code>kernel32</code></td></tr><tr><td><code>lpProcName</code></td><td>the name of the function</td><td>Yes: <code>&quot;LoadLibraryW&quot;</code></td></tr></tbody></table></div>
+<p>Look at the second type: <code>LPCSTR</code>, without a <code>W</code>. This one wants normal text, so <strong>no</strong> <code>L</code> here.</p>
+<p>The documentation of <code>LoadLibraryW</code> says at the bottom that it lives in <code>kernel32.dll</code>. One step up, <code>GetModuleHandleW</code> takes the name of a module that is already loaded, and returns its handle. We know the name, so the chain ends:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">HMODULE</span> kernel32 = GetModuleHandleW(<span class="s">L&quot;kernel32.dll&quot;</span>);
+<span class="k">LPTHREAD_START_ROUTINE</span> load_library = GetProcAddress(kernel32, <span class="s">&quot;LoadLibraryW&quot;</span>);</code></pre></div>
+<p>But wait: this is the address in <strong>our</strong> process. Is it any good in the game? Normally it would not be, but Windows loads <code>kernel32.dll</code> at the same address in every 64-bit process, until you restart the computer. This is also why the injector must be x64, like the game.</p>
+<h3 id="remote-path">remote_path<a class="anchor" href="#remote-path" aria-label="Link to this section">#</a></h3>
+<p>Now the path of our DLL. First the path itself. For the moment, just write it into the program. In C++ text, each <code>\</code> has to be typed twice:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">const</span> <span class="k">wchar_t</span>* dll_path = <span class="s">L&quot;C:\\hacks\\InternalMemoryHack.dll&quot;</span>;</code></pre></div>
+<p>It is tempting to pass <code>dll_path</code> to the thread and be done. But think about what it is: an address <strong>in our process</strong>. The thread runs in the game, and at that address the game has something else, or nothing. The text itself has to be in the game's memory.</p>
+<p>We can write into the game already, with <code>WriteProcessMemory</code>. Let us fill it in, as far as we can:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>WriteProcessMemory(process, remote_path, dll_path, size, <span class="k">NULL</span>);</code></pre></div>
+<p><code>process</code> and <code>dll_path</code> are there. The last parameter is where it puts the number of bytes, and as we do not need that, it can be <code>NULL</code>. Two are missing:</p>
+<p><strong><code>size</code></strong>: the number of bytes of the text. <code>wcslen</code> counts the characters, and it needs <code>#include &lt;cwchar&gt;</code>. Text in memory ends with a zero, and that has to come along, so add 1. Each character of wide text takes 2 bytes, so multiply by the size of one:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">SIZE_T</span> size = (wcslen(dll_path) + <span class="n">1</span>) * <span class="k">sizeof</span>(<span class="k">wchar_t</span>);</code></pre></div>
+<p><strong><code>remote_path</code></strong>: free memory in the game. We cannot write just anywhere, because the game uses its memory. But we can ask Windows for a new piece, with <code>VirtualAllocEx</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">LPVOID</span> VirtualAllocEx(
+  [in]           <span class="k">HANDLE</span> hProcess,
+  [in, optional] <span class="k">LPVOID</span> lpAddress,
+  [in]           <span class="k">SIZE_T</span> dwSize,
+  [in]           <span class="k">DWORD</span>  flAllocationType,
+  [in]           <span class="k">DWORD</span>  flProtect
+);</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>What it wants</th><th>Do we have it?</th></tr></thead><tbody><tr><td><code>hProcess</code></td><td>which process gets the memory</td><td>Yes: <code>process</code></td></tr><tr><td><code>lpAddress</code></td><td>where we would like it</td><td>Optional. <code>NULL</code>: Windows chooses</td></tr><tr><td><code>dwSize</code></td><td>how many bytes</td><td>Yes: <code>size</code></td></tr><tr><td><code>flAllocationType</code></td><td>reserve the addresses, or also use them</td><td>Yes: <code>MEM_COMMIT | MEM_RESERVE</code>, both</td></tr><tr><td><code>flProtect</code></td><td>what may be done with it</td><td>Yes: <code>PAGE_READWRITE</code>. It is text, not code</td></tr></tbody></table></div>
+<p>It returns the address, and that is our <code>remote_path</code>. The three lines together, from top to bottom:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">SIZE_T</span> size = (wcslen(dll_path) + <span class="n">1</span>) * <span class="k">sizeof</span>(<span class="k">wchar_t</span>);
+<span class="k">void</span>* remote_path = VirtualAllocEx(process, <span class="k">NULL</span>, size, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+WriteProcessMemory(process, remote_path, dll_path, size, <span class="k">NULL</span>);</code></pre></div>
+<h3 id="the-last-error">The last error<a class="anchor" href="#the-last-error" aria-label="Link to this section">#</a></h3>
+<p>All placeholders are solved, and the compiler has one complaint left:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>error C2440: &#x27;initializing&#x27;: cannot convert from &#x27;FARPROC&#x27; to &#x27;LPTHREAD_START_ROUTINE&#x27;</code></pre></div>
+<p>Both types are "the address of a function". <code>GetProcAddress</code> can return any function, so its type is a general one. We know better which kind it is, so we cast it. The finished injector:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;cwchar&gt;
+
+<span class="k">int</span> main(<span class="k">int</span> argc, <span class="k">char</span>** argv) {
+    <span class="k">const</span> <span class="k">wchar_t</span>* dll_path = <span class="s">L&quot;C:\\hacks\\InternalMemoryHack.dll&quot;</span>;    <span class="c">// your path</span>
+
+    <span class="k">HWND</span> window = FindWindowW(<span class="k">NULL</span>, <span class="s">L&quot;The Battle for Wesnoth - 1.18.8&quot;</span>);
+    <span class="k">DWORD</span> process_id = <span class="n">0</span>;
+    GetWindowThreadProcessId(window, &amp;process_id);
+    <span class="k">HANDLE</span> process = OpenProcess(PROCESS_ALL_ACCESS, <span class="k">FALSE</span>, process_id);
+
+    <span class="k">SIZE_T</span> size = (wcslen(dll_path) + <span class="n">1</span>) * <span class="k">sizeof</span>(<span class="k">wchar_t</span>);
+    <span class="k">void</span>* remote_path = VirtualAllocEx(process, <span class="k">NULL</span>, size, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    WriteProcessMemory(process, remote_path, dll_path, size, <span class="k">NULL</span>);
+
+    <span class="k">HMODULE</span> kernel32 = GetModuleHandleW(<span class="s">L&quot;kernel32.dll&quot;</span>);
+    <span class="k">LPTHREAD_START_ROUTINE</span> load_library = (<span class="k">LPTHREAD_START_ROUTINE</span>)GetProcAddress(kernel32, <span class="s">&quot;LoadLibraryW&quot;</span>);
+
+    CreateRemoteThread(process, <span class="k">NULL</span>, <span class="n">0</span>, load_library, remote_path, <span class="n">0</span>, <span class="k">NULL</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<p>Read it once more from the bottom to the top. Every line is there because the line below it needed something.</p>
+<p>Start Wesnoth, put in the path of your DLL, and run it. The message box appears, and it belongs to the game:</p>
+<figure><button type="button" class="zoom" aria-label="Enlarge: The message box of our DLL, inside Wesnoth"><img src="images/3-3-injected.png" alt="The message box of our DLL, inside Wesnoth" width="1094" height="680" loading="lazy"></button><figcaption>The message box of our DLL, inside Wesnoth</figcaption></figure>
 <blockquote><p>Your antivirus may block the injector, because malware uses the same technique. If so, allow that one file. Do not switch the antivirus off.</p></blockquote>
 <blockquote><p><strong>To rebuild the DLL, close Wesnoth first.</strong> While the game has it loaded, the file is locked and the linker cannot replace it.</p></blockquote>
-<h2 id="creating-a-thread">Creating a thread<a class="anchor" href="#creating-a-thread" aria-label="Link to this section">#</a></h2>
-<p>We want to keep checking for a key, but <code>DllMain</code> must return quickly, or the game stops. So we start a thread that runs next to the game:</p>
+<h3 id="a-version-that-you-can-keep">A version that you can keep<a class="anchor" href="#a-version-that-you-can-keep" aria-label="Link to this section">#</a></h3>
+<p>It is annoying to change the program for every new DLL. My version, <a href="code-injector-main-cpp.html"><code>src/Injector/main.cpp</code></a>, has the same calls in the same order, with three additions:</p>
+<ul><li>It takes the path from the command line.</li><li>It asks "what if this fails?" after each call, as in Lesson 3.2.</li><li>It waits for the thread with <code>WaitForSingleObject</code>, and tells you whether the DLL was loaded.</li></ul>
+<p>Build it as an x64 console application, or run <a href="code-build-bat.html"><code>src/build.bat</code></a> to build everything from this chapter at once. Then, in a terminal:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>Injector.exe C:\path\to\InternalMemoryHack.dll</code></pre></div>
+<p>When you close the message box, it prints <code>DLL loaded</code>.</p>
+<h2 id="waiting-for-a-key">Waiting for a key<a class="anchor" href="#waiting-for-a-key" aria-label="Link to this section">#</a></h2>
+<p>Our code runs in the game. Now for the hack. <code>DllMain</code> runs once and must return quickly, or the game stops. But we want to check for a key again and again, so we need something that keeps running next to the game: a thread. For our own process, the function is <code>CreateThread</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">HANDLE</span> CreateThread(
+  [in, optional]  LPSECURITY_ATTRIBUTES  lpThreadAttributes,
+  [in]            <span class="k">SIZE_T</span>                 dwStackSize,
+  [in]            <span class="k">LPTHREAD_START_ROUTINE</span> lpStartAddress,
+  [in, optional]  <span class="k">LPVOID</span>                 lpParameter,
+  [in]            <span class="k">DWORD</span>                  dwCreationFlags,
+  [out, optional] LPDWORD                lpThreadId
+);</code></pre></div>
+<p>It is <code>CreateRemoteThread</code> without the process, so we know these parameters already. Only <code>lpStartAddress</code> matters, and this time it is a function of our own. Placeholder: <code>injected_thread</code>. In <code>DllMain</code>, replace the <code>MessageBoxW</code> line:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>CreateThread(<span class="k">NULL</span>, <span class="n">0</span>, injected_thread, <span class="k">NULL</span>, <span class="n">0</span>, <span class="k">NULL</span>);</code></pre></div>
+<p>The function has to look the way <code>LPTHREAD_START_ROUTINE</code> describes it: it takes one <code>LPVOID</code> and returns a <code>DWORD</code>. Start with an empty one, above <code>DllMain</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">DWORD</span> <span class="k">WINAPI</span> injected_thread(<span class="k">LPVOID</span>) {
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<p>This thread ends immediately. A loop that never stops keeps it alive until the game closes:</p>
 <div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">DWORD</span> <span class="k">WINAPI</span> injected_thread(<span class="k">LPVOID</span>) {
     <span class="k">while</span> (<span class="k">true</span>) {
-        <span class="c">// check for the key</span>
+        <span class="c">// if F9 is pressed: change the gold</span>
         Sleep(<span class="n">10</span>);
     }
     <span class="k">return</span> <span class="n">0</span>;
-}
-
-<span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
-    <span class="k">if</span> (fdwReason == DLL_PROCESS_ATTACH) {
-        <span class="k">HANDLE</span> thread = CreateThread(<span class="k">NULL</span>, <span class="n">0</span>, injected_thread, <span class="k">NULL</span>, <span class="n">0</span>, <span class="k">NULL</span>);
-        <span class="k">if</span> (thread != <span class="k">NULL</span>) CloseHandle(thread);
-    }
-    <span class="k">return</span> <span class="k">TRUE</span>;
 }</code></pre></div>
-<p>The loop runs until the game closes. <code>Sleep(10)</code> pauses it for 10 milliseconds each time, so that it does not use a whole CPU core.</p>
-<h2 id="detecting-the-key">Detecting the key<a class="anchor" href="#detecting-the-key" aria-label="Link to this section">#</a></h2>
+<p><code>Sleep(10)</code> pauses it for 10 milliseconds each time. Without it, the loop would use a whole CPU core.</p>
+<p>Now the comment, which has two halves. For the first, there is <code>GetAsyncKeyState</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>SHORT GetAsyncKeyState(
+  [in] <span class="k">int</span> vKey
+);</code></pre></div>
+<p>It wants the code of a key. Microsoft has a list of them, and F9 is <code>VK_F9</code>. The page also says what comes back: if the key is down, the <strong>highest bit</strong> of the result is set. A <code>SHORT</code> has 16 bits, and the highest one is <code>0x8000</code>. With <code>&amp;</code> we look at only that bit:</p>
 <div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">if</span> (GetAsyncKeyState(VK_F9) &amp; <span class="n">0x8000</span>) {
     <span class="c">// change the gold</span>
 }</code></pre></div>
-<p><code>GetAsyncKeyState</code> returns several flags in one number, and <code>0x8000</code> is the one that means "held down right now". It stays set for as long as you hold the key. That does not matter here, but an on/off switch must also wait for the key to be released.</p>
+<p>It stays set for as long as you hold the key. That does not matter here, but an on/off switch must also wait for the key to be released.</p>
 <h2 id="changing-the-gold">Changing the gold<a class="anchor" href="#changing-the-gold" aria-label="Link to this section">#</a></h2>
-<p>Finding the module base is one line now, because we ask about our own process:</p>
-<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> wesnoth_base = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="s">L&quot;wesnoth.exe&quot;</span>);</code></pre></div>
-<p>Then follow the chain with pointers:</p>
+<p>One comment is left. We are inside the game, so there is no <code>WriteProcessMemory</code> here, only pointers. But we can work in the same way. Begin with the line that does what we want:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code>*gold = <span class="n">999</span>;</code></pre></div>
+<p>This says: put 999 at the address in <code>gold</code>. And <code>gold</code> is our placeholder. From Lesson 3.2 we know that the gold is 8 bytes behind <code>teams</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">int</span>* gold = (<span class="k">int</span>*)(teams + <span class="n">8</span>);          <span class="c">// new</span>
+*gold = <span class="n">999</span>;</code></pre></div>
+<p>The cast says that there is an <code>int</code> at that address. Next, <code>teams</code>. It is the number stored at <code>game_board + 8</code>, and to read an address from memory we write <code>*(uintptr_t*)</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> teams = *(<span class="k">uintptr_t</span>*)(game_board + <span class="n">8</span>);    <span class="c">// new</span>
+<span class="k">int</span>* gold = (<span class="k">int</span>*)(teams + <span class="n">8</span>);
+*gold = <span class="n">999</span>;</code></pre></div>
+<p>One step up, <code>game_board</code> is stored at our fixed offset:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> game_board = *(<span class="k">uintptr_t</span>*)(wesnoth_base + <span class="n">0x172BC40</span>);    <span class="c">// new</span>
+<span class="k">uintptr_t</span> teams = *(<span class="k">uintptr_t</span>*)(game_board + <span class="n">8</span>);
+<span class="k">int</span>* gold = (<span class="k">int</span>*)(teams + <span class="n">8</span>);
+*gold = <span class="n">999</span>;</code></pre></div>
+<p>That leaves <code>wesnoth_base</code>. In Lesson 3.2, we needed a whole function for it. But now we ask about our <strong>own</strong> process, and for that we met a function a moment ago, in the injector:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> wesnoth_base = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="s">L&quot;wesnoth.exe&quot;</span>);    <span class="c">// new</span></code></pre></div>
+<p>This address does not change while the game runs. So put this line at the top of <code>injected_thread</code>, above the loop, and the other four in the <code>if</code>. As before, <code>uintptr_t</code> needs <code>#include &lt;cstdint&gt;</code>.</p>
+<p>Close Wesnoth, build the DLL, start a local game, inject it, and press F9. Move the map a little, and your gold is 999.</p>
+<h2 id="what-if-an-address-is-0">What if an address is 0?<a class="anchor" href="#what-if-an-address-is-0" aria-label="Link to this section">#</a></h2>
+<p>There is one more thing to try. Start Wesnoth again, stay in the <strong>main menu</strong>, inject the DLL and press F9. The game is gone.</p>
+<p>What happened? In the menu, there is no game in progress, so <code>game_board</code> is 0. The next line then reads from address 8, which does not exist.</p>
+<p>In Lesson 3.2, this could not happen. If an external program reads a bad address, <code>ReadProcessMemory</code> returns false, and the game never notices. Now our code is part of the game, so <strong>our mistakes are the game's mistakes</strong>. Before we use an address that we read from memory, we check it:</p>
 <div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> game_board = *(<span class="k">uintptr_t</span>*)(wesnoth_base + <span class="n">0x172BC40</span>);
 <span class="k">if</span> (game_board != <span class="n">0</span>) { <span class="c">// 0 while in the main menu</span>
     <span class="k">uintptr_t</span> teams = *(<span class="k">uintptr_t</span>*)(game_board + <span class="n">8</span>);
@@ -99,15 +235,15 @@ WaitForSingleObject(thread, INFINITE);</code></pre></div>
         *gold = <span class="n">999</span>;
     }
 }</code></pre></div>
-<p><strong>The checks for 0 are important.</strong> When an external program reads a bad address, the read fails and nothing happens. When a DLL does it, the game crashes, because your code is now part of the game. Without the check, pressing F9 in the main menu would close Wesnoth.</p>
-<p>The full code is in <a href="code-internalmemoryhack-main-cpp.html"><code>src/InternalMemoryHack/main.cpp</code></a>.</p>
-<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2>
-<ol><li>Build the DLL.</li><li>Start Wesnoth and begin a local game.</li><li>Run the injector.</li><li>Press F9 and move the map. Your gold is 999.</li></ol>
+<p>Now F9 does nothing in the menu, and gives you gold in a game. Compare your DLL with mine: <a href="code-internalmemoryhack-main-cpp.html"><code>src/InternalMemoryHack/main.cpp</code></a>.</p>
+<h2 id="summary">Summary<a class="anchor" href="#summary" aria-label="Link to this section">#</a></h2>
+<p>You have now solved the same problem twice:</p>
+<div class="table"><table><thead><tr><th></th><th>External program</th><th>DLL</th></tr></thead><tbody><tr><td>Where is <code>wesnoth.exe</code>?</td><td>our function with a list of modules</td><td><code>GetModuleHandleW</code></td></tr><tr><td>Read an address</td><td><code>ReadProcessMemory</code></td><td><code>*(uintptr_t*)address</code></td></tr><tr><td>Change the gold</td><td><code>WriteProcessMemory</code></td><td><code>*gold = 999;</code></td></tr><tr><td>A wrong address</td><td>the call fails</td><td>the game crashes</td></tr></tbody></table></div>
 </article>
 <p class="done"><button type="button" id="done" data-lesson="3-03" aria-pressed="false">Mark this lesson as done</button></p>
 <nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="3-02-external-memory-hack.html"><small>Previous</small>3.2 External Memory Hack</a><a class="next" href="3-04-code-caves-and-dlls.html"><small>Next</small>3.4 Code Caves &amp; DLLs</a></nav>
 </main>
-<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#creating-the-dll-project">Creating the DLL project</a></li><li class="h2"><a href="#a-first-dll">A first DLL</a></li><li class="h2"><a href="#injecting-the-dll">Injecting the DLL</a></li><li class="h2"><a href="#creating-a-thread">Creating a thread</a></li><li class="h2"><a href="#detecting-the-key">Detecting the key</a></li><li class="h2"><a href="#changing-the-gold">Changing the gold</a></li><li class="h2"><a href="#try-it">Try it</a></li></ul></aside>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#creating-the-dll-project">Creating the DLL project</a></li><li class="h2"><a href="#a-dll-that-only-says-hello">A DLL that only says hello</a></li><li class="h2"><a href="#the-injector">The injector</a></li><li class="h3"><a href="#what-do-we-really-want">What do we really want?</a></li><li class="h3"><a href="#process">process</a></li><li class="h3"><a href="#load-library">load_library</a></li><li class="h3"><a href="#remote-path">remote_path</a></li><li class="h3"><a href="#the-last-error">The last error</a></li><li class="h3"><a href="#a-version-that-you-can-keep">A version that you can keep</a></li><li class="h2"><a href="#waiting-for-a-key">Waiting for a key</a></li><li class="h2"><a href="#changing-the-gold">Changing the gold</a></li><li class="h2"><a href="#what-if-an-address-is-0">What if an address is 0?</a></li><li class="h2"><a href="#summary">Summary</a></li></ul></aside>
 </div>
 <dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
 <script src="search-index.js"></script>
