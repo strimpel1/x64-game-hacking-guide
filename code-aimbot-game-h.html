@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aimbot/game.h | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>Aimbot/game.h</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// What we know about Cube 2: Sauerbraten 2020 (64-bit), from the lessons of Chapter 5.</span>
+<span class="p">#pragma</span> once
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;cstddef&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+<span class="p">#include</span> &lt;cstring&gt;
+
+<span class="k">struct</span> Vec { <span class="k">float</span> x, y, z; };
+
+<span class="c">// A player or bot. We only name the parts that we know; &quot;unknown&quot; fills the space between them.</span>
+<span class="k">struct</span> Player {
+    Vec           position;          <span class="c">// 000  at the height of the eyes</span>
+    <span class="k">char</span>          unknown1[<span class="n">0x30</span>];
+    <span class="k">float</span>         yaw;               <span class="c">// 03C</span>
+    <span class="k">float</span>         pitch;             <span class="c">// 040</span>
+    <span class="k">char</span>          unknown2[<span class="n">0x33</span>];
+    <span class="k">unsigned</span> <span class="k">char</span> state;             <span class="c">// 077  0 = alive</span>
+    <span class="k">char</span>          unknown3[<span class="n">0x100</span>];
+    <span class="k">int</span>           health;            <span class="c">// 178</span>
+    <span class="k">char</span>          unknown4[<span class="n">0x80</span>];
+    <span class="k">bool</span>          attacking;         <span class="c">// 1FC  the fire button is held</span>
+    <span class="k">char</span>          unknown5[<span class="n">0x77</span>];
+    <span class="k">char</span>          name[<span class="n">260</span>];         <span class="c">// 274</span>
+    <span class="k">char</span>          team[<span class="n">260</span>];         <span class="c">// 378  &quot;good&quot; or &quot;evil&quot;</span>
+};
+<span class="c">// The compiler checks our counting. If one number is wrong, the project does not build.</span>
+static_assert(offsetof(Player, yaw)       == <span class="n">0x03C</span>, <span class="s">&quot;yaw&quot;</span>);
+static_assert(offsetof(Player, state)     == <span class="n">0x077</span>, <span class="s">&quot;state&quot;</span>);
+static_assert(offsetof(Player, health)    == <span class="n">0x178</span>, <span class="s">&quot;health&quot;</span>);
+static_assert(offsetof(Player, attacking) == <span class="n">0x1FC</span>, <span class="s">&quot;attacking&quot;</span>);
+static_assert(offsetof(Player, name)      == <span class="n">0x274</span>, <span class="s">&quot;name&quot;</span>);
+static_assert(offsetof(Player, team)      == <span class="n">0x378</span>, <span class="s">&quot;team&quot;</span>);
+
+<span class="c">// The list of all players, with ourselves in it.</span>
+<span class="k">struct</span> PlayerList {
+    Player** players;                <span class="c">// a row of pointers</span>
+    <span class="k">int</span>      space;
+    <span class="k">int</span>      count;
+};
+
+inline <span class="k">uintptr_t</span>   game_base()     { <span class="k">static</span> <span class="k">uintptr_t</span> base = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="s">L&quot;sauerbraten.exe&quot;</span>); <span class="k">return</span> base; }
+inline Player*     our_player()    { <span class="k">return</span> *(Player**)(game_base() + <span class="n">0x2A5730</span>); }
+inline PlayerList&amp; player_list()   { <span class="k">return</span> *(PlayerList*)(game_base() + <span class="n">0x346C90</span>); }
+inline <span class="k">int</span>         game_mode()     { <span class="k">return</span> *(<span class="k">int</span>*)(game_base() + <span class="n">0x26F6B0</span>); }
+
+<span class="c">// Alive, not ourselves, and not in our team.</span>
+inline <span class="k">bool</span> is_enemy(<span class="k">const</span> Player* me, <span class="k">const</span> Player* other) {
+    <span class="k">if</span> (other == me || other-&gt;state != <span class="n">0</span>) <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">int</span> mode = game_mode();
+    <span class="k">bool</span> everyone_alone = mode == <span class="n">0</span> || mode == <span class="n">3</span> || mode == <span class="n">5</span> || mode == <span class="n">7</span>;   <span class="c">// ffa, insta, effic, tac</span>
+    <span class="k">return</span> everyone_alone || strcmp(me-&gt;team, other-&gt;team) != <span class="n">0</span>;
+}
+
+<span class="c">// Calls &quot;every_frame&quot; each time before the game shows a finished picture (see Lesson 5.5).</span>
+<span class="k">typedef</span> <span class="k">void</span> (*SwapWindow)(<span class="k">void</span>* window);
+inline SwapWindow original_swap = <span class="k">nullptr</span>;
+
+inline <span class="k">void</span> hook_swap_window(SwapWindow every_frame) {
+    SwapWindow* entry = (SwapWindow*)(game_base() + <span class="n">0x20E6C0</span>);
+    original_swap = *entry;
+    <span class="k">DWORD</span> old_protect = <span class="n">0</span>;
+    VirtualProtect(entry, <span class="k">sizeof</span>(*entry), PAGE_READWRITE, &amp;old_protect);
+    *entry = every_frame;
+    VirtualProtect(entry, <span class="k">sizeof</span>(*entry), old_protect, &amp;old_protect);
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

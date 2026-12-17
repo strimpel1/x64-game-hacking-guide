@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoryScanner/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>MemoryScanner/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Chapter 7.3 - Memory scanner: a tiny Cheat Engine</span>
+<span class="c">// Usage: MemoryScanner.exe wesnoth.exe search 100     first scan</span>
+<span class="c">//        MemoryScanner.exe wesnoth.exe filter 86      next scan</span>
+<span class="c">//        MemoryScanner.exe wesnoth.exe list           show what is left</span>
+<span class="c">//        MemoryScanner.exe wesnoth.exe write 9999     change every address that is left</span>
+<span class="c">// The addresses are kept in results.bin between runs.</span>
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;TlHelp32.h&gt;
+<span class="p">#include</span> &lt;cstdio&gt;
+<span class="p">#include</span> &lt;cstdlib&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+<span class="p">#include</span> &lt;cwchar&gt;
+<span class="p">#include</span> &lt;vector&gt;
+
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* RESULTS = <span class="s">&quot;results.bin&quot;</span>;
+
+<span class="k">static</span> <span class="k">DWORD</span> find_process(<span class="k">const</span> <span class="k">wchar_t</span>* name) {
+    <span class="k">HANDLE</span> snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, <span class="n">0</span>);
+    PROCESSENTRY32W entry = {};
+    entry.dwSize = <span class="k">sizeof</span>(entry);
+    <span class="k">DWORD</span> process_id = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">BOOL</span> ok = Process32FirstW(snapshot, &amp;entry); ok &amp;&amp; process_id == <span class="n">0</span>; ok = Process32NextW(snapshot, &amp;entry)) {
+        <span class="k">if</span> (_wcsicmp(entry.szExeFile, name) == <span class="n">0</span>) process_id = entry.th32ProcessID;
+    }
+    CloseHandle(snapshot);
+    <span class="k">return</span> process_id;
+}
+
+<span class="k">static</span> <span class="k">bool</span> save(<span class="k">const</span> std::vector&lt;<span class="k">uintptr_t</span>&gt;&amp; addresses) {
+    FILE* file = <span class="k">nullptr</span>;
+    <span class="k">if</span> (fopen_s(&amp;file, RESULTS, <span class="s">&quot;wb&quot;</span>) != <span class="n">0</span>) <span class="k">return</span> <span class="k">false</span>;
+    fwrite(addresses.data(), <span class="k">sizeof</span>(<span class="k">uintptr_t</span>), addresses.size(), file);
+    fclose(file);
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="k">static</span> std::vector&lt;<span class="k">uintptr_t</span>&gt; load() {
+    std::vector&lt;<span class="k">uintptr_t</span>&gt; addresses;
+    FILE* file = <span class="k">nullptr</span>;
+    <span class="k">if</span> (fopen_s(&amp;file, RESULTS, <span class="s">&quot;rb&quot;</span>) != <span class="n">0</span>) <span class="k">return</span> addresses;
+    <span class="k">uintptr_t</span> address = <span class="n">0</span>;
+    <span class="k">while</span> (fread(&amp;address, <span class="k">sizeof</span>(address), <span class="n">1</span>, file) == <span class="n">1</span>) addresses.push_back(address);
+    fclose(file);
+    <span class="k">return</span> addresses;
+}
+
+<span class="c">// First scan: look at every 4-byte number in all memory that the game can write to.</span>
+<span class="k">static</span> std::vector&lt;<span class="k">uintptr_t</span>&gt; search(<span class="k">HANDLE</span> process, <span class="k">int</span> value) {
+    std::vector&lt;<span class="k">uintptr_t</span>&gt; addresses;
+    std::vector&lt;<span class="k">unsigned</span> <span class="k">char</span>&gt; buffer;
+    MEMORY_BASIC_INFORMATION region = {};
+    <span class="k">uintptr_t</span> address = <span class="n">0</span>;
+    <span class="k">while</span> (VirtualQueryEx(process, (<span class="k">void</span>*)address, &amp;region, <span class="k">sizeof</span>(region)) != <span class="n">0</span>) {
+        <span class="k">const</span> <span class="k">DWORD</span> writable = PAGE_READWRITE | PAGE_WRITECOPY | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+        <span class="k">bool</span> usable = region.State == MEM_COMMIT &amp;&amp; (region.Protect &amp; writable) &amp;&amp; !(region.Protect &amp; PAGE_GUARD);
+        <span class="k">if</span> (usable) {
+            buffer.resize(region.RegionSize);
+            <span class="k">SIZE_T</span> bytes_read = <span class="n">0</span>;
+            <span class="k">if</span> (ReadProcessMemory(process, region.BaseAddress, buffer.data(), region.RegionSize, &amp;bytes_read)) {
+                <span class="k">for</span> (<span class="k">size_t</span> i = <span class="n">0</span>; i + <span class="k">sizeof</span>(<span class="k">int</span>) &lt;= bytes_read; i += <span class="k">sizeof</span>(<span class="k">int</span>)) {
+                    <span class="k">if</span> (*(<span class="k">int</span>*)&amp;buffer[i] == value) addresses.push_back((<span class="k">uintptr_t</span>)region.BaseAddress + i);
+                }
+            }
+        }
+        address = (<span class="k">uintptr_t</span>)region.BaseAddress + region.RegionSize;
+    }
+    <span class="k">return</span> addresses;
+}
+
+<span class="c">// Next scan: keep only the addresses that hold the new value.</span>
+<span class="k">static</span> std::vector&lt;<span class="k">uintptr_t</span>&gt; filter(<span class="k">HANDLE</span> process, <span class="k">const</span> std::vector&lt;<span class="k">uintptr_t</span>&gt;&amp; old, <span class="k">int</span> value) {
+    std::vector&lt;<span class="k">uintptr_t</span>&gt; addresses;
+    <span class="k">for</span> (<span class="k">uintptr_t</span> address : old) {
+        <span class="k">int</span> now = <span class="n">0</span>;
+        <span class="k">if</span> (ReadProcessMemory(process, (<span class="k">void</span>*)address, &amp;now, <span class="k">sizeof</span>(now), <span class="k">NULL</span>) &amp;&amp; now == value) {
+            addresses.push_back(address);
+        }
+    }
+    <span class="k">return</span> addresses;
+}
+
+<span class="k">static</span> <span class="k">void</span> list(<span class="k">HANDLE</span> process, <span class="k">const</span> std::vector&lt;<span class="k">uintptr_t</span>&gt;&amp; addresses) {
+    <span class="k">for</span> (<span class="k">size_t</span> i = <span class="n">0</span>; i &lt; addresses.size() &amp;&amp; i &lt; <span class="n">20</span>; i++) {
+        <span class="k">int</span> value = <span class="n">0</span>;
+        ReadProcessMemory(process, (<span class="k">void</span>*)addresses[i], &amp;value, <span class="k">sizeof</span>(value), <span class="k">NULL</span>);
+        printf(<span class="s">&quot;%llX = %d\n&quot;</span>, (<span class="k">unsigned</span> long long)addresses[i], value);
+    }
+}
+
+<span class="k">int</span> wmain(<span class="k">int</span> argc, <span class="k">wchar_t</span>** argv) {
+    <span class="k">bool</span> needs_value = argc &gt;= <span class="n">3</span> &amp;&amp; wcscmp(argv[<span class="n">2</span>], <span class="s">L&quot;list&quot;</span>) != <span class="n">0</span>;
+    <span class="k">if</span> (argc &lt; <span class="n">3</span> || (needs_value &amp;&amp; argc != <span class="n">4</span>)) {
+        printf(<span class="s">&quot;usage: MemoryScanner.exe &lt;game.exe&gt; search|filter|write &lt;value&gt;\n&quot;</span>
+               <span class="s">&quot;       MemoryScanner.exe &lt;game.exe&gt; list\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">DWORD</span> process_id = find_process(argv[<span class="n">1</span>]);
+    <span class="k">HANDLE</span> process = process_id ? OpenProcess(PROCESS_ALL_ACCESS, <span class="k">FALSE</span>, process_id) : <span class="k">NULL</span>;
+    <span class="k">if</span> (process == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;%ls is not running\n&quot;</span>, argv[<span class="n">1</span>]);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="k">const</span> <span class="k">wchar_t</span>* operation = argv[<span class="n">2</span>];
+    <span class="k">int</span> value = needs_value ? _wtoi(argv[<span class="n">3</span>]) : <span class="n">0</span>;
+    std::vector&lt;<span class="k">uintptr_t</span>&gt; addresses;
+
+    <span class="k">if</span> (wcscmp(operation, <span class="s">L&quot;search&quot;</span>) == <span class="n">0</span>) {
+        addresses = search(process, value);
+        save(addresses);
+    } <span class="k">else</span> <span class="k">if</span> (wcscmp(operation, <span class="s">L&quot;filter&quot;</span>) == <span class="n">0</span>) {
+        addresses = filter(process, load(), value);
+        save(addresses);
+    } <span class="k">else</span> <span class="k">if</span> (wcscmp(operation, <span class="s">L&quot;write&quot;</span>) == <span class="n">0</span>) {
+        addresses = load();
+        <span class="k">if</span> (addresses.size() &gt; <span class="n">10</span>) {
+            printf(<span class="s">&quot;There are still %zu addresses. Filter first.\n&quot;</span>, addresses.size());
+            <span class="k">return</span> <span class="n">1</span>;
+        }
+        <span class="k">for</span> (<span class="k">uintptr_t</span> address : addresses) {
+            WriteProcessMemory(process, (<span class="k">void</span>*)address, &amp;value, <span class="k">sizeof</span>(value), <span class="k">NULL</span>);
+        }
+    } <span class="k">else</span> <span class="k">if</span> (wcscmp(operation, <span class="s">L&quot;list&quot;</span>) == <span class="n">0</span>) {
+        addresses = load();
+    } <span class="k">else</span> {
+        printf(<span class="s">&quot;Unknown operation\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    printf(<span class="s">&quot;%zu addresses\n&quot;</span>, addresses.size());
+    <span class="k">if</span> (addresses.size() &lt;= <span class="n">20</span> || wcscmp(operation, <span class="s">L&quot;list&quot;</span>) == <span class="n">0</span>) list(process, addresses);
+    CloseHandle(process);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

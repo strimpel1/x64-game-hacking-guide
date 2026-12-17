@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>ESP/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Chapter 5.9 - ESP for Cube 2: Sauerbraten 2020 (64-bit)</span>
+<span class="c">// Build as an x64 DLL. Shows a box, the name, the health and the distance of every player.</span>
+<span class="c">// F5 switches between the three ways to calculate the place on the screen.</span>
+<span class="p">#include</span> <span class="s">&quot;game.h&quot;</span>
+<span class="p">#include</span> <span class="s">&quot;draw.h&quot;</span>
+<span class="p">#include</span> &lt;cmath&gt;
+
+<span class="k">static</span> <span class="k">const</span> <span class="k">float</span> RADIANS = <span class="n">3</span>.14159265f / <span class="n">180</span>.0f;
+
+<span class="k">static</span> <span class="k">const</span> Color RED    = { <span class="n">1</span>.0f, <span class="n">0</span>.25f, <span class="n">0</span>.25f };
+<span class="k">static</span> <span class="k">const</span> Color BLUE   = { <span class="n">0</span>.35f, <span class="n">0</span>.75f, <span class="n">1</span>.0f };
+<span class="k">static</span> <span class="k">const</span> Color GREEN  = { <span class="n">0</span>.3f, <span class="n">1</span>.0f, <span class="n">0</span>.4f };
+<span class="k">static</span> <span class="k">const</span> Color WHITE  = { <span class="n">1</span>.0f, <span class="n">1</span>.0f, <span class="n">1</span>.0f };
+<span class="k">static</span> <span class="k">const</span> Color BLACK  = { <span class="n">0</span>.0f, <span class="n">0</span>.0f, <span class="n">0</span>.0f };
+
+<span class="k">enum</span> Method { MATRIX, ANGLES_STRAIGHT, ANGLES_TAN, METHOD_COUNT };
+<span class="k">static</span> <span class="k">int</span> method = MATRIX;
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* method_names[] = { <span class="s">&quot;matrix&quot;</span>, <span class="s">&quot;angles, straight line&quot;</span>, <span class="s">&quot;angles, with tan&quot;</span> };
+
+<span class="k">static</span> <span class="k">float</span> angle_between(<span class="k">float</span> a, <span class="k">float</span> b) {
+    <span class="k">float</span> difference = fmodf(b - a, <span class="n">360</span>.0f);
+    <span class="k">if</span> (difference &gt;  <span class="n">180</span>.0f) difference -= <span class="n">360</span>.0f;
+    <span class="k">if</span> (difference &lt; -<span class="n">180</span>.0f) difference += <span class="n">360</span>.0f;
+    <span class="k">return</span> difference;
+}
+
+<span class="c">// Way 1 and 2: how far do we have to turn to look at the point, and how many pixels is that?</span>
+<span class="k">static</span> <span class="k">bool</span> screen_from_angles(<span class="k">const</span> Vec&amp; point, <span class="k">int</span> width, <span class="k">int</span> height, <span class="k">float</span>&amp; x, <span class="k">float</span>&amp; y) {
+    Player* me = our_player();
+    <span class="k">float</span> dx = point.x - me-&gt;position.x;
+    <span class="k">float</span> dy = point.y - me-&gt;position.y;
+    <span class="k">float</span> dz = point.z - me-&gt;position.z;
+    <span class="k">float</span> yaw   = -atan2f(dx, dy) / RADIANS;
+    <span class="k">float</span> pitch =  atan2f(dz, sqrtf(dx * dx + dy * dy)) / RADIANS;
+    <span class="k">float</span> turn_right = angle_between(me-&gt;yaw, yaw);
+    <span class="k">float</span> turn_up    = pitch - me-&gt;pitch;
+
+    <span class="k">float</span> half_view = field_of_view() / <span class="n">2</span>;
+    <span class="k">if</span> (fabsf(turn_right) &gt; half_view + <span class="n">5</span> || fabsf(turn_up) &gt; <span class="n">80</span>) <span class="k">return</span> <span class="k">false</span>;
+
+    <span class="k">if</span> (method == ANGLES_STRAIGHT) {
+        <span class="k">float</span> pixels_per_degree = (width / <span class="n">2</span>) / half_view;
+        x = width  / <span class="n">2</span> + turn_right * pixels_per_degree;
+        y = height / <span class="n">2</span> - turn_up    * pixels_per_degree;
+    } <span class="k">else</span> {
+        <span class="k">float</span> window_distance = (width / <span class="n">2</span>) / tanf(half_view * RADIANS);
+        x = width  / <span class="n">2</span> + tanf(turn_right * RADIANS) * window_distance;
+        y = height / <span class="n">2</span> - tanf(turn_up    * RADIANS) * window_distance;
+    }
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="c">// Way 3: the same calculation that the graphics card does.</span>
+<span class="k">static</span> <span class="k">bool</span> screen_from_matrix(<span class="k">const</span> Vec&amp; point, <span class="k">int</span> width, <span class="k">int</span> height, <span class="k">float</span>&amp; x, <span class="k">float</span>&amp; y) {
+    <span class="k">const</span> <span class="k">float</span>* m = view_matrix();
+    <span class="k">float</span> clip_x = point.x * m[<span class="n">0</span>] + point.y * m[<span class="n">4</span>] + point.z * m[<span class="n">8</span>]  + m[<span class="n">12</span>];
+    <span class="k">float</span> clip_y = point.x * m[<span class="n">1</span>] + point.y * m[<span class="n">5</span>] + point.z * m[<span class="n">9</span>]  + m[<span class="n">13</span>];
+    <span class="k">float</span> w      = point.x * m[<span class="n">3</span>] + point.y * m[<span class="n">7</span>] + point.z * m[<span class="n">11</span>] + m[<span class="n">15</span>];
+    <span class="k">if</span> (w &lt; <span class="n">0</span>.5f) <span class="k">return</span> <span class="k">false</span>;                         <span class="c">// behind us</span>
+
+    x = (<span class="n">1</span> + clip_x / w) * width  / <span class="n">2</span>;                  <span class="c">// -1 ... 1 becomes 0 ... width</span>
+    y = (<span class="n">1</span> - clip_y / w) * height / <span class="n">2</span>;                  <span class="c">// y grows downwards on the screen</span>
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="k">static</span> <span class="k">bool</span> world_to_screen(<span class="k">const</span> Vec&amp; point, <span class="k">int</span> width, <span class="k">int</span> height, <span class="k">float</span>&amp; x, <span class="k">float</span>&amp; y) {
+    <span class="k">if</span> (method == MATRIX) <span class="k">return</span> screen_from_matrix(point, width, height, x, y);
+    <span class="k">return</span> screen_from_angles(point, width, height, x, y);
+}
+
+<span class="k">static</span> <span class="k">void</span> draw_player(<span class="k">const</span> Player* me, <span class="k">const</span> Player* other, <span class="k">int</span> width, <span class="k">int</span> height) {
+    Vec head = other-&gt;position, feet = other-&gt;position;
+    head.z += other-&gt;above_eyes;
+    feet.z -= other-&gt;eye_height;
+
+    <span class="k">float</span> head_x, head_y, feet_x, feet_y;
+    <span class="k">if</span> (!world_to_screen(head, width, height, head_x, head_y)) <span class="k">return</span>;
+    <span class="k">if</span> (!world_to_screen(feet, width, height, feet_x, feet_y)) <span class="k">return</span>;
+
+    <span class="k">float</span> tall   = feet_y - head_y;
+    <span class="k">float</span> wide   = fabsf(tall) * <span class="n">0</span>.6f;                  <span class="c">// a player is a bit more than half as wide as tall</span>
+    <span class="k">float</span> middle = (head_x + feet_x) / <span class="n">2</span>;
+    <span class="k">float</span> left   = middle - wide / <span class="n">2</span>, right = middle + wide / <span class="n">2</span>;
+
+    Color color = is_enemy(me, other) ? RED : BLUE;
+    draw_frame(left, head_y, right, feet_y, color, <span class="n">2</span>);
+
+    <span class="c">// The health bar, from the bottom to the top.</span>
+    <span class="k">float</span> health = other-&gt;health / <span class="n">100</span>.0f;
+    <span class="k">if</span> (health &gt; <span class="n">1</span>) health = <span class="n">1</span>;
+    <span class="k">if</span> (health &lt; <span class="n">0</span>) health = <span class="n">0</span>;
+    draw_filled(left - <span class="n">7</span>, head_y, left - <span class="n">3</span>, feet_y, BLACK, <span class="n">0</span>.6f);
+    draw_filled(left - <span class="n">7</span>, feet_y - tall * health, left - <span class="n">3</span>, feet_y, GREEN);
+
+    <span class="k">float</span> dx = other-&gt;position.x - me-&gt;position.x;
+    <span class="k">float</span> dy = other-&gt;position.y - me-&gt;position.y;
+    <span class="k">float</span> dz = other-&gt;position.z - me-&gt;position.z;
+    <span class="k">float</span> distance = sqrtf(dx * dx + dy * dy + dz * dz);
+    draw_text(middle - text_width(other-&gt;name) / <span class="n">2</span>, head_y - <span class="n">6</span>, color, <span class="s">&quot;%s&quot;</span>, other-&gt;name);
+    draw_text(left, feet_y + <span class="n">14</span>, WHITE, <span class="s">&quot;%d hp  %.0f&quot;</span>, other-&gt;health, distance);
+}
+
+<span class="k">static</span> <span class="k">void</span> esp() {
+    <span class="k">if</span> (GetAsyncKeyState(VK_F5) &amp; <span class="n">1</span>) method = (method + <span class="n">1</span>) % METHOD_COUNT;
+
+    Player* me = our_player();
+    <span class="k">if</span> (!me) <span class="k">return</span>;
+    <span class="k">int</span> width, height;
+    <span class="k">if</span> (begin_drawing(width, height)) {
+        PlayerList&amp; list = player_list();
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; list.count; i++) {
+            Player* other = list.players[i];
+            <span class="k">if</span> (other != me &amp;&amp; other-&gt;state == <span class="n">0</span>) draw_player(me, other, width, height);
+        }
+        draw_text(<span class="n">12</span>, (<span class="k">float</span>)height - <span class="n">70</span>, WHITE, <span class="s">&quot;ESP: %s (F5)&quot;</span>, method_names[method]);
+    }
+    end_drawing();
+}
+
+<span class="k">static</span> <span class="k">void</span> every_frame(<span class="k">void</span>* window) {
+    esp();
+    original_swap(window);
+}
+
+<span class="k">static</span> <span class="k">DWORD</span> <span class="k">WINAPI</span> hack_thread(<span class="k">LPVOID</span>) {
+    hook_swap_window(every_frame);
+    <span class="k">return</span> <span class="n">0</span>;
+}
+
+<span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
+    <span class="k">if</span> (fdwReason == DLL_PROCESS_ATTACH) {
+        CreateThread(<span class="k">NULL</span>, <span class="n">0</span>, hack_thread, <span class="k">NULL</span>, <span class="n">0</span>, <span class="k">NULL</span>);
+    }
+    <span class="k">return</span> <span class="k">TRUE</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

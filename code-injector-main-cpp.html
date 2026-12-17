@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injector/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>Injector/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Minimal DLL injector for the Chapter 3 DLLs. Build as x64.</span>
+<span class="c">// Usage: Injector.exe C:\full\path\to\hack.dll</span>
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;cstdio&gt;
+<span class="p">#include</span> &lt;cwchar&gt;
+
+<span class="k">int</span> wmain(<span class="k">int</span> argc, <span class="k">wchar_t</span>** argv) {
+    <span class="k">if</span> (argc != <span class="n">2</span>) {
+        printf(<span class="s">&quot;usage: Injector.exe &lt;path to dll&gt;\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="c">// LoadLibrary runs inside the game, so it needs a full path.</span>
+    <span class="k">wchar_t</span> dll_path[MAX_PATH];
+    <span class="k">DWORD</span> length = GetFullPathNameW(argv[<span class="n">1</span>], MAX_PATH, dll_path, <span class="k">NULL</span>);
+    <span class="k">if</span> (length == <span class="n">0</span> || length &gt;= MAX_PATH || GetFileAttributesW(dll_path) == INVALID_FILE_ATTRIBUTES) {
+        printf(<span class="s">&quot;DLL not found\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="k">HWND</span> window = FindWindowW(<span class="k">NULL</span>, <span class="s">L&quot;The Battle for Wesnoth - 1.18.8&quot;</span>);
+    <span class="k">if</span> (window == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;Wesnoth 1.18.8 is not running\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">DWORD</span> process_id = <span class="n">0</span>;
+    GetWindowThreadProcessId(window, &amp;process_id);
+
+    <span class="k">HANDLE</span> process = OpenProcess(PROCESS_ALL_ACCESS, <span class="k">FALSE</span>, process_id);
+    <span class="k">if</span> (process == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;OpenProcess failed (error %lu)\n&quot;</span>, GetLastError());
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="c">// 1. Copy the path of our DLL into the game.</span>
+    <span class="k">SIZE_T</span> size = (wcslen(dll_path) + <span class="n">1</span>) * <span class="k">sizeof</span>(<span class="k">wchar_t</span>);
+    <span class="k">void</span>* remote_path = VirtualAllocEx(process, <span class="k">NULL</span>, size, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    <span class="k">if</span> (remote_path == <span class="k">NULL</span> || !WriteProcessMemory(process, remote_path, dll_path, size, <span class="k">NULL</span>)) {
+        printf(<span class="s">&quot;Could not write to the game (error %lu)\n&quot;</span>, GetLastError());
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="c">// 2. Start a thread in the game that runs LoadLibraryW(path).</span>
+    <span class="c">//    kernel32.dll sits at the same address in every process.</span>
+    <span class="k">LPTHREAD_START_ROUTINE</span> load_library =
+        (<span class="k">LPTHREAD_START_ROUTINE</span>)GetProcAddress(GetModuleHandleW(<span class="s">L&quot;kernel32.dll&quot;</span>), <span class="s">&quot;LoadLibraryW&quot;</span>);
+    <span class="k">HANDLE</span> thread = CreateRemoteThread(process, <span class="k">NULL</span>, <span class="n">0</span>, load_library, remote_path, <span class="n">0</span>, <span class="k">NULL</span>);
+    <span class="k">if</span> (thread == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;CreateRemoteThread failed (error %lu)\n&quot;</span>, GetLastError());
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    WaitForSingleObject(thread, INFINITE);
+
+    <span class="c">// The exit code is the low half of the module handle; 0 means LoadLibrary failed.</span>
+    <span class="k">DWORD</span> exit_code = <span class="n">0</span>;
+    GetExitCodeThread(thread, &amp;exit_code);
+    printf(exit_code != <span class="n">0</span> ? <span class="s">&quot;DLL loaded\n&quot;</span> : <span class="s">&quot;LoadLibraryW failed inside the game\n&quot;</span>);
+
+    CloseHandle(thread);
+    VirtualFreeEx(process, remote_path, <span class="n">0</span>, MEM_RELEASE);
+    CloseHandle(process);
+    <span class="k">return</span> exit_code != <span class="n">0</span> ? <span class="n">0</span> : <span class="n">1</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

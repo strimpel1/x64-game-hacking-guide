@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmingBot/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>FarmingBot/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Lesson 4.4 - Farming bot for Flare 1.15 (64-bit)</span>
+<span class="c">// Hold the key below: the bot aims the mouse at the nearest living enemy and clicks.</span>
+<span class="c">// The game then walks to the enemy and fights it. Needs the option &quot;mouse movement&quot;.</span>
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+<span class="p">#include</span> &lt;cmath&gt;
+
+<span class="k">const</span> <span class="k">int</span>   BOT_KEY     = <span class="s">&#x27;X&#x27;</span>;
+<span class="k">const</span> <span class="k">float</span> RANGE       = <span class="n">12</span>.0f;      <span class="c">// ignore enemies that are further away (in tiles)</span>
+<span class="k">const</span> <span class="k">int</span>   CLICK_EVERY = <span class="n">30</span>;         <span class="c">// frames from one click to the next</span>
+<span class="k">const</span> <span class="k">int</span>   CLICK_TIME  = <span class="n">4</span>;          <span class="c">// frames the button stays down</span>
+
+<span class="c">// The game draws one tile 192 pixels wide and 96 pixels high.</span>
+<span class="k">const</span> <span class="k">float</span> HALF_TILE_W = <span class="n">96</span>.0f;
+<span class="k">const</span> <span class="k">float</span> HALF_TILE_H = <span class="n">48</span>.0f;
+
+<span class="c">// Offsets in flare.exe</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> PLAYER_LOGIC      = <span class="n">0x0C560</span>;    <span class="c">// void player_logic(player)</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> PLAYER_LOGIC_CALL = <span class="n">0x58169</span>;    <span class="c">// the call to it, once per frame</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> FREE_SPACE        = <span class="n">0x191A00</span>;   <span class="c">// unused bytes behind the game&#x27;s code</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> ENEMIES_PTR       = <span class="n">0x1BD1B8</span>;   <span class="c">// pointer to the object with the enemy list</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> SETTINGS_PTR      = <span class="n">0x1BD1F0</span>;   <span class="c">// pointer to the settings</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> INPUT_PTR         = <span class="n">0x1BD218</span>;   <span class="c">// pointer to the input state</span>
+
+<span class="c">// Offsets in a player or an enemy (they have the same layout)</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> IS_ALLY = <span class="n">0x0DD</span>;                <span class="c">// 1 byte: 1 = a helper of the player</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> HP      = <span class="n">0x278</span>;                <span class="c">// float</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> POS_X   = <span class="n">0x3CC</span>;                <span class="c">// float, in tiles</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> POS_Y   = <span class="n">0x3D0</span>;
+
+<span class="c">// Offsets in the other objects</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> LIST_BEGIN   = <span class="n">0x18</span>;            <span class="c">// first and last of the list of pointers</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> LIST_END     = <span class="n">0x20</span>;
+<span class="k">const</span> <span class="k">uintptr_t</span> VIEW_W_HALF  = <span class="n">0x1D4</span>;           <span class="c">// 2 bytes each: half the size of the picture</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> VIEW_H_HALF  = <span class="n">0x1D6</span>;
+<span class="k">const</span> <span class="k">uintptr_t</span> LEFT_DOWN    = <span class="n">0xB0C</span>;           <span class="c">// 1 byte: the left mouse button is down</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> LEFT_USED    = <span class="n">0xB3A</span>;           <span class="c">// 1 byte: this click was already used</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> MOUSE_X      = <span class="n">0xCF8</span>;           <span class="c">// 4 bytes each</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> MOUSE_Y      = <span class="n">0xCFC</span>;
+
+<span class="k">typedef</span> <span class="k">void</span> (*PlayerLogicFunction)(<span class="k">uintptr_t</span> player);
+
+<span class="k">static</span> <span class="k">uintptr_t</span>           game = <span class="n">0</span>;            <span class="c">// where flare.exe is loaded</span>
+<span class="k">static</span> PlayerLogicFunction player_logic;
+
+<span class="k">template</span> &lt;typename T&gt; <span class="k">static</span> T&amp; at(<span class="k">uintptr_t</span> address) { <span class="k">return</span> *(T*)address; }
+
+<span class="c">// Returns the nearest living enemy, or 0 if there is none in range.</span>
+<span class="k">static</span> <span class="k">uintptr_t</span> find_enemy(<span class="k">uintptr_t</span> player) {
+    <span class="k">uintptr_t</span> list  = at&lt;<span class="k">uintptr_t</span>&gt;(game + ENEMIES_PTR);
+    <span class="k">uintptr_t</span> best  = <span class="n">0</span>;
+    <span class="k">float</span>     best_distance = RANGE;
+
+    <span class="k">for</span> (<span class="k">uintptr_t</span> p = at&lt;<span class="k">uintptr_t</span>&gt;(list + LIST_BEGIN); p != at&lt;<span class="k">uintptr_t</span>&gt;(list + LIST_END); p += <span class="n">8</span>) {
+        <span class="k">uintptr_t</span> enemy = at&lt;<span class="k">uintptr_t</span>&gt;(p);
+        <span class="k">if</span> (at&lt;<span class="k">float</span>&gt;(enemy + HP) &lt;= <span class="n">0</span> || at&lt;<span class="k">uint8_t</span>&gt;(enemy + IS_ALLY)) <span class="k">continue</span>;
+
+        <span class="k">float</span> dx = at&lt;<span class="k">float</span>&gt;(enemy + POS_X) - at&lt;<span class="k">float</span>&gt;(player + POS_X);
+        <span class="k">float</span> dy = at&lt;<span class="k">float</span>&gt;(enemy + POS_Y) - at&lt;<span class="k">float</span>&gt;(player + POS_Y);
+        <span class="k">float</span> distance = sqrtf(dx * dx + dy * dy);
+        <span class="k">if</span> (distance &lt; best_distance) {
+            best_distance = distance;
+            best = enemy;
+        }
+    }
+    <span class="k">return</span> best;
+}
+
+<span class="k">static</span> <span class="k">void</span> aim_at(<span class="k">uintptr_t</span> player, <span class="k">uintptr_t</span> enemy, <span class="k">uintptr_t</span> input, <span class="k">int</span> click) {
+    <span class="c">// from the player to the enemy, in tiles</span>
+    <span class="k">float</span> dx = at&lt;<span class="k">float</span>&gt;(enemy + POS_X) - at&lt;<span class="k">float</span>&gt;(player + POS_X);
+    <span class="k">float</span> dy = at&lt;<span class="k">float</span>&gt;(enemy + POS_Y) - at&lt;<span class="k">float</span>&gt;(player + POS_Y);
+
+    <span class="c">// the same arrow on the screen, in pixels</span>
+    <span class="k">float</span> sx = (dx - dy) * HALF_TILE_W;
+    <span class="k">float</span> sy = (dx + dy) * HALF_TILE_H;
+    sy -= <span class="n">40</span>;                                   <span class="c">// the body, not the feet</span>
+
+    <span class="c">// The player stands in the middle of the picture.</span>
+    <span class="k">uintptr_t</span> settings = at&lt;<span class="k">uintptr_t</span>&gt;(game + SETTINGS_PTR);
+    <span class="k">float</span> half_w = at&lt;<span class="k">uint16_t</span>&gt;(settings + VIEW_W_HALF);
+    <span class="k">float</span> half_h = at&lt;<span class="k">uint16_t</span>&gt;(settings + VIEW_H_HALF);
+
+    <span class="c">// Too far for the screen? Make the arrow shorter, but keep its direction.</span>
+    <span class="c">// This also keeps the mouse away from the buttons at the edges.</span>
+    <span class="k">float</span> scale = <span class="n">1</span>.0f;
+    <span class="k">if</span> (fabsf(sx) * scale &gt; half_w * <span class="n">0</span>.6f) scale = half_w * <span class="n">0</span>.6f / fabsf(sx);
+    <span class="k">if</span> (fabsf(sy) * scale &gt; half_h * <span class="n">0</span>.6f) scale = half_h * <span class="n">0</span>.6f / fabsf(sy);
+
+    <span class="c">// The end of the arrow may be in a river or a wall, where nobody can walk.</span>
+    <span class="c">// So use three different lengths, one after the other.</span>
+    <span class="k">if</span> (scale &lt; <span class="n">1</span>.0f) scale *= <span class="n">1</span>.0f - <span class="n">0</span>.25f * (click % <span class="n">3</span>);
+
+    at&lt;<span class="k">int</span>&gt;(input + MOUSE_X) = (<span class="k">int</span>)(half_w + sx * scale);
+    at&lt;<span class="k">int</span>&gt;(input + MOUSE_Y) = (<span class="k">int</span>)(half_h + sy * scale);
+}
+
+<span class="k">static</span> <span class="k">void</span> bot(<span class="k">uintptr_t</span> player) {
+    <span class="k">static</span> <span class="k">int</span>  frame = <span class="n">0</span>;
+    <span class="k">static</span> <span class="k">bool</span> button_down = <span class="k">false</span>;            <span class="c">// true while the bot holds the button</span>
+
+    <span class="k">uintptr_t</span> input = at&lt;<span class="k">uintptr_t</span>&gt;(game + INPUT_PTR);
+    <span class="k">uintptr_t</span> enemy = <span class="n">0</span>;
+    <span class="k">if</span> ((GetAsyncKeyState(BOT_KEY) &amp; <span class="n">0x8000</span>) &amp;&amp; at&lt;<span class="k">float</span>&gt;(player + HP) &gt; <span class="n">0</span>) {
+        enemy = find_enemy(player);
+    }
+
+    <span class="k">if</span> (enemy != <span class="n">0</span>) {
+        aim_at(player, enemy, input, frame / CLICK_EVERY);
+        frame++;
+    } <span class="k">else</span> {
+        frame = <span class="n">0</span>;
+    }
+
+    <span class="c">// Aim first, click a moment later, then let go of the button.</span>
+    <span class="k">int</span> step = frame % CLICK_EVERY;
+    <span class="k">if</span> (enemy != <span class="n">0</span> &amp;&amp; step &gt;= CLICK_EVERY - CLICK_TIME) {
+        <span class="k">if</span> (!button_down) at&lt;<span class="k">uint8_t</span>&gt;(input + LEFT_USED) = <span class="n">0</span>;    <span class="c">// a new click</span>
+        at&lt;<span class="k">uint8_t</span>&gt;(input + LEFT_DOWN) = <span class="n">1</span>;
+        button_down = <span class="k">true</span>;
+    } <span class="k">else</span> <span class="k">if</span> (button_down) {
+        at&lt;<span class="k">uint8_t</span>&gt;(input + LEFT_DOWN) = <span class="n">0</span>;
+        at&lt;<span class="k">uint8_t</span>&gt;(input + LEFT_USED) = <span class="n">0</span>;
+        button_down = <span class="k">false</span>;
+    }
+}
+
+<span class="c">// Runs instead of player_logic(), once per frame, on the game&#x27;s own thread.</span>
+<span class="k">static</span> <span class="k">void</span> on_player_logic(<span class="k">uintptr_t</span> player) {
+    bot(player);
+    player_logic(player);
+}
+
+<span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
+    <span class="k">if</span> (fdwReason != DLL_PROCESS_ATTACH) <span class="k">return</span> <span class="k">TRUE</span>;
+
+    game         = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="k">nullptr</span>);
+    player_logic = (PlayerLogicFunction)(game + PLAYER_LOGIC);
+
+    <span class="c">// Redirect the call, as in Lesson 4.3.</span>
+    <span class="k">unsigned</span> <span class="k">char</span>* call     = (<span class="k">unsigned</span> <span class="k">char</span>*)(game + PLAYER_LOGIC_CALL);
+    <span class="k">unsigned</span> <span class="k">char</span>* relay    = (<span class="k">unsigned</span> <span class="k">char</span>*)(game + FREE_SPACE);
+    <span class="k">int</span>*           distance = (<span class="k">int</span>*)(call + <span class="n">1</span>);
+
+    <span class="k">if</span> (call[<span class="n">0</span>] != <span class="n">0xE8</span> || (<span class="k">uintptr_t</span>)call + <span class="n">5</span> + *distance != game + PLAYER_LOGIC) {
+        MessageBoxW(<span class="n">0</span>, <span class="s">L&quot;Unexpected code. Is this Flare 1.15?&quot;</span>, <span class="s">L&quot;FarmingBot&quot;</span>, <span class="n">0</span>);
+        <span class="k">return</span> <span class="k">TRUE</span>;
+    }
+
+    <span class="k">DWORD</span> old_protect;
+    VirtualProtect(relay, <span class="n">14</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
+    relay[<span class="n">0</span>] = <span class="n">0xFF</span>;                            <span class="c">// jmp qword ptr [rip+0]</span>
+    relay[<span class="n">1</span>] = <span class="n">0x25</span>;
+    *(<span class="k">int</span>*)(relay + <span class="n">2</span>) = <span class="n">0</span>;
+    *(<span class="k">void</span>**)(relay + <span class="n">6</span>) = (<span class="k">void</span>*)on_player_logic;
+    VirtualProtect(relay, <span class="n">14</span>, old_protect, &amp;old_protect);
+
+    VirtualProtect(distance, <span class="n">4</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
+    *distance = (<span class="k">int</span>)(relay - (call + <span class="n">5</span>));
+    VirtualProtect(distance, <span class="n">4</span>, old_protect, &amp;old_protect);
+    FlushInstructionCache(GetCurrentProcess(), call, <span class="n">5</span>);
+    <span class="k">return</span> <span class="k">TRUE</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

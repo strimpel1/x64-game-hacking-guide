@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallLogger/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>CallLogger/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Chapter 7.6 - Call logger</span>
+<span class="c">// Shows which functions of a 64-bit game run when you do something.</span>
+<span class="c">// Usage: CallLogger.exe wesnoth.exe</span>
+<span class="c">//   1. Leave the game alone for a moment, so that the functions that always run are sorted out.</span>
+<span class="c">//   2. Press Enter, then do the one thing you are interested in.</span>
+<span class="c">//   3. Press Enter again. The functions that ran for the first time are in calls.txt.</span>
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;TlHelp32.h&gt;
+<span class="p">#include</span> &lt;conio.h&gt;
+<span class="p">#include</span> &lt;cstdio&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+<span class="p">#include</span> &lt;algorithm&gt;
+<span class="p">#include</span> &lt;unordered_map&gt;
+<span class="p">#include</span> &lt;vector&gt;
+
+<span class="k">static</span> <span class="k">const</span> <span class="k">unsigned</span> <span class="k">char</span> INT3 = <span class="n">0xCC</span>;
+
+<span class="k">struct</span> Call { <span class="k">uintptr_t</span> function; <span class="k">uintptr_t</span> return_address; <span class="k">DWORD</span> thread; };
+
+<span class="k">static</span> <span class="k">DWORD</span> find_process(<span class="k">const</span> <span class="k">wchar_t</span>* name) {
+    <span class="k">HANDLE</span> snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, <span class="n">0</span>);
+    PROCESSENTRY32W entry = {};
+    entry.dwSize = <span class="k">sizeof</span>(entry);
+    <span class="k">DWORD</span> process_id = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">BOOL</span> ok = Process32FirstW(snapshot, &amp;entry); ok &amp;&amp; process_id == <span class="n">0</span>; ok = Process32NextW(snapshot, &amp;entry)) {
+        <span class="k">if</span> (_wcsicmp(entry.szExeFile, name) == <span class="n">0</span>) process_id = entry.th32ProcessID;
+    }
+    CloseHandle(snapshot);
+    <span class="k">return</span> process_id;
+}
+
+<span class="k">static</span> <span class="k">MODULEENTRY32W</span> find_module(<span class="k">DWORD</span> process_id, <span class="k">const</span> <span class="k">wchar_t</span>* name) {
+    <span class="k">HANDLE</span> snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, process_id);
+    <span class="k">MODULEENTRY32W</span> entry = {};
+    entry.dwSize = <span class="k">sizeof</span>(entry);
+    <span class="k">BOOL</span> ok = Module32FirstW(snapshot, &amp;entry);
+    <span class="k">while</span> (ok &amp;&amp; _wcsicmp(entry.szModule, name) != <span class="n">0</span>) ok = Module32NextW(snapshot, &amp;entry);
+    CloseHandle(snapshot);
+    <span class="k">if</span> (!ok) entry.modBaseAddr = <span class="k">nullptr</span>;
+    <span class="k">return</span> entry;
+}
+
+<span class="c">// Every 64-bit program contains a table of its functions (Windows needs it for exceptions).</span>
+<span class="c">// Returns the offset of the first instruction of each function.</span>
+<span class="k">static</span> std::vector&lt;<span class="k">DWORD</span>&gt; read_function_table(<span class="k">const</span> std::vector&lt;<span class="k">unsigned</span> <span class="k">char</span>&gt;&amp; image) {
+    std::vector&lt;<span class="k">DWORD</span>&gt; starts;
+    IMAGE_DOS_HEADER* dos = (IMAGE_DOS_HEADER*)image.data();
+    IMAGE_NT_HEADERS64* nt = (IMAGE_NT_HEADERS64*)(image.data() + dos-&gt;e_lfanew);
+    IMAGE_DATA_DIRECTORY table = nt-&gt;OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION];
+    <span class="k">const</span> RUNTIME_FUNCTION* entry = (<span class="k">const</span> RUNTIME_FUNCTION*)(image.data() + table.VirtualAddress);
+    <span class="k">for</span> (<span class="k">size_t</span> i = <span class="n">0</span>; i &lt; table.Size / <span class="k">sizeof</span>(RUNTIME_FUNCTION); i++) {
+        <span class="k">if</span> (entry[i].BeginAddress == <span class="n">0</span>) <span class="k">continue</span>;
+        <span class="c">// Long functions can have several entries. The extra ones are marked as &quot;chained&quot;.</span>
+        <span class="k">if</span> (entry[i].UnwindData &gt;= image.size()) <span class="k">continue</span>;
+        <span class="k">unsigned</span> <span class="k">char</span> flags = image[entry[i].UnwindData] &gt;&gt; <span class="n">3</span>;
+        <span class="k">if</span> (flags &amp; UNW_FLAG_CHAININFO) <span class="k">continue</span>;
+        starts.push_back(entry[i].BeginAddress);
+    }
+    <span class="k">return</span> starts;
+}
+
+<span class="k">static</span> <span class="k">void</span> write_memory(<span class="k">HANDLE</span> process, <span class="k">uintptr_t</span> address, <span class="k">const</span> <span class="k">void</span>* bytes, <span class="k">size_t</span> size) {
+    <span class="k">DWORD</span> old_protect = <span class="n">0</span>;
+    VirtualProtectEx(process, (<span class="k">void</span>*)address, size, PAGE_EXECUTE_READWRITE, &amp;old_protect);
+    WriteProcessMemory(process, (<span class="k">void</span>*)address, bytes, size, <span class="k">NULL</span>);
+    VirtualProtectEx(process, (<span class="k">void</span>*)address, size, old_protect, &amp;old_protect);
+    FlushInstructionCache(process, (<span class="k">void</span>*)address, size);
+}
+
+<span class="k">int</span> wmain(<span class="k">int</span> argc, <span class="k">wchar_t</span>** argv) {
+    <span class="k">if</span> (argc != <span class="n">2</span>) {
+        printf(<span class="s">&quot;usage: CallLogger.exe &lt;game.exe&gt;\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">DWORD</span> process_id = find_process(argv[<span class="n">1</span>]);
+    <span class="k">MODULEENTRY32W</span> module = {};
+    <span class="k">if</span> (process_id != <span class="n">0</span>) module = find_module(process_id, argv[<span class="n">1</span>]);
+    <span class="k">uintptr_t</span> base = (<span class="k">uintptr_t</span>)module.modBaseAddr;
+    <span class="k">if</span> (base == <span class="n">0</span>) {
+        printf(<span class="s">&quot;%ls is not running\n&quot;</span>, argv[<span class="n">1</span>]);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="c">// 1. Copy the whole module, and find the start of every function.</span>
+    <span class="k">HANDLE</span> process = OpenProcess(PROCESS_ALL_ACCESS, <span class="k">FALSE</span>, process_id);
+    std::vector&lt;<span class="k">unsigned</span> <span class="k">char</span>&gt; image(module.modBaseSize);
+    <span class="k">for</span> (<span class="k">size_t</span> page = <span class="n">0</span>; page &lt; image.size(); page += <span class="n">0x1000</span>) {
+        <span class="k">size_t</span> size = std::min&lt;<span class="k">size_t</span>&gt;(<span class="n">0x1000</span>, image.size() - page);
+        ReadProcessMemory(process, (<span class="k">void</span>*)(base + page), &amp;image[page], size, <span class="k">NULL</span>);
+    }
+    std::vector&lt;<span class="k">DWORD</span>&gt; starts = read_function_table(image);
+    printf(<span class="s">&quot;%zu functions\n&quot;</span>, starts.size());
+
+    <span class="c">// 2. Attach, and wait until the game is stopped by the first event.</span>
+    <span class="k">if</span> (!DebugActiveProcess(process_id)) {
+        printf(<span class="s">&quot;Could not attach (error %lu)\n&quot;</span>, GetLastError());
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    DebugSetProcessKillOnExit(<span class="k">FALSE</span>);
+
+    <span class="c">// 3. Put int 3 on each function. Writing whole pages is much faster than single bytes.</span>
+    std::unordered_map&lt;<span class="k">uintptr_t</span>, <span class="k">unsigned</span> <span class="k">char</span>&gt; breakpoints;   <span class="c">// address -&gt; original byte</span>
+    std::vector&lt;<span class="k">unsigned</span> <span class="k">char</span>&gt; patched = image;
+    std::vector&lt;<span class="k">bool</span>&gt; page_changed(image.size() / <span class="n">0x1000</span> + <span class="n">1</span>);
+    <span class="k">for</span> (<span class="k">DWORD</span> start : starts) {
+        breakpoints[base + start] = image[start];
+        patched[start] = INT3;
+        page_changed[start / <span class="n">0x1000</span>] = <span class="k">true</span>;
+    }
+    <span class="k">for</span> (<span class="k">size_t</span> page = <span class="n">0</span>; page * <span class="n">0x1000</span> &lt; image.size(); page++) {
+        <span class="k">if</span> (page_changed[page]) write_memory(process, base + page * <span class="n">0x1000</span>, &amp;patched[page * <span class="n">0x1000</span>], <span class="n">0x1000</span>);
+    }
+
+    <span class="c">// 4. The debugger loop. Each breakpoint is used once: log it, remove it, go on.</span>
+    printf(<span class="s">&quot;Leave the game alone until the number stops growing, then press Enter.\n&quot;</span>);
+    std::vector&lt;Call&gt; calls;
+    <span class="k">size_t</span> hits = <span class="n">0</span>;
+    <span class="k">int</span> stage = <span class="n">0</span>;
+    ULONGLONG last_print = <span class="n">0</span>;
+    <span class="k">bool</span> game_closed = <span class="k">false</span>;
+    <span class="k">while</span> (stage &lt; <span class="n">2</span> &amp;&amp; !game_closed) {
+        <span class="k">if</span> (GetTickCount64() - last_print &gt; <span class="n">500</span>) {
+            printf(<span class="s">&quot;\r%s %zu   &quot;</span>, stage == <span class="n">0</span> ? <span class="s">&quot;always running:&quot;</span> : <span class="s">&quot;new:&quot;</span>, stage == <span class="n">0</span> ? hits : calls.size());
+            fflush(stdout);
+            last_print = GetTickCount64();
+        }
+        <span class="k">if</span> (_kbhit() &amp;&amp; _getch() == <span class="s">&#x27;\r&#x27;</span>) {
+            stage++;
+            <span class="k">if</span> (stage == <span class="n">1</span>) printf(<span class="s">&quot;\nNow do it in the game, then press Enter again.\n&quot;</span>);
+        }
+
+        DEBUG_EVENT event = {};
+        <span class="k">if</span> (!WaitForDebugEvent(&amp;event, <span class="n">50</span>)) <span class="k">continue</span>;
+        <span class="k">DWORD</span> answer = DBG_CONTINUE;
+        <span class="k">if</span> (event.dwDebugEventCode == EXIT_PROCESS_DEBUG_EVENT) {
+            game_closed = <span class="k">true</span>;
+        } <span class="k">else</span> <span class="k">if</span> (event.dwDebugEventCode == CREATE_PROCESS_DEBUG_EVENT) {
+            CloseHandle(event.u.CreateProcessInfo.hFile);
+        } <span class="k">else</span> <span class="k">if</span> (event.dwDebugEventCode == LOAD_DLL_DEBUG_EVENT) {
+            CloseHandle(event.u.LoadDll.hFile);
+        } <span class="k">else</span> <span class="k">if</span> (event.dwDebugEventCode == EXCEPTION_DEBUG_EVENT) {
+            <span class="k">const</span> EXCEPTION_RECORD&amp; exception = event.u.Exception.ExceptionRecord;
+            <span class="k">uintptr_t</span> address = (<span class="k">uintptr_t</span>)exception.ExceptionAddress;
+            <span class="k">auto</span> it = breakpoints.find(address);
+            <span class="k">if</span> (exception.ExceptionCode == EXCEPTION_BREAKPOINT &amp;&amp; it != breakpoints.end()) {
+                <span class="k">HANDLE</span> thread = OpenThread(THREAD_GET_CONTEXT | THREAD_SET_CONTEXT, <span class="k">FALSE</span>, event.dwThreadId);
+                alignas(<span class="n">16</span>) CONTEXT context = {};
+                context.ContextFlags = CONTEXT_CONTROL;
+                GetThreadContext(thread, &amp;context);
+
+                <span class="k">unsigned</span> <span class="k">char</span> now = <span class="n">0</span>;
+                ReadProcessMemory(process, (<span class="k">void</span>*)address, &amp;now, <span class="n">1</span>, <span class="k">NULL</span>);
+                <span class="k">if</span> (now == INT3) {      <span class="c">// two threads can hit the same one: log it only once</span>
+                    hits++;
+                    <span class="k">if</span> (stage == <span class="n">1</span>) {
+                        <span class="c">// We are on the first instruction, so the return address is on top of the stack.</span>
+                        Call call = { address, <span class="n">0</span>, event.dwThreadId };
+                        ReadProcessMemory(process, (<span class="k">void</span>*)context.Rsp, &amp;call.return_address, <span class="n">8</span>, <span class="k">NULL</span>);
+                        calls.push_back(call);
+                    }
+                    write_memory(process, address, &amp;it-&gt;second, <span class="n">1</span>);
+                }
+                context.Rip = address;
+                SetThreadContext(thread, &amp;context);
+                CloseHandle(thread);
+            } <span class="k">else</span> <span class="k">if</span> (exception.ExceptionCode != EXCEPTION_BREAKPOINT) {
+                answer = DBG_EXCEPTION_NOT_HANDLED;
+            }
+        }
+        ContinueDebugEvent(event.dwProcessId, event.dwThreadId, answer);
+    }
+
+    <span class="c">// 5. Put all original bytes back, deal with threads that are already in a breakpoint, and detach.</span>
+    <span class="k">if</span> (!game_closed) {
+        <span class="k">for</span> (<span class="k">size_t</span> page = <span class="n">0</span>; page * <span class="n">0x1000</span> &lt; image.size(); page++) {
+            <span class="k">if</span> (page_changed[page]) write_memory(process, base + page * <span class="n">0x1000</span>, &amp;image[page * <span class="n">0x1000</span>], <span class="n">0x1000</span>);
+        }
+        DEBUG_EVENT event = {};
+        <span class="k">while</span> (WaitForDebugEvent(&amp;event, <span class="n">100</span>)) {
+            <span class="k">DWORD</span> answer = DBG_CONTINUE;
+            <span class="k">if</span> (event.dwDebugEventCode == EXCEPTION_DEBUG_EVENT) {
+                <span class="k">uintptr_t</span> address = (<span class="k">uintptr_t</span>)event.u.Exception.ExceptionRecord.ExceptionAddress;
+                <span class="k">if</span> (breakpoints.count(address)) {
+                    <span class="k">HANDLE</span> thread = OpenThread(THREAD_GET_CONTEXT | THREAD_SET_CONTEXT, <span class="k">FALSE</span>, event.dwThreadId);
+                    alignas(<span class="n">16</span>) CONTEXT context = {};
+                    context.ContextFlags = CONTEXT_CONTROL;
+                    GetThreadContext(thread, &amp;context);
+                    context.Rip = address;
+                    SetThreadContext(thread, &amp;context);
+                    CloseHandle(thread);
+                } <span class="k">else</span> <span class="k">if</span> (event.u.Exception.ExceptionRecord.ExceptionCode != EXCEPTION_BREAKPOINT) {
+                    answer = DBG_EXCEPTION_NOT_HANDLED;
+                }
+            }
+            ContinueDebugEvent(event.dwProcessId, event.dwThreadId, answer);
+        }
+        DebugActiveProcessStop(process_id);
+    }
+
+    <span class="c">// 6. Write the log.</span>
+    FILE* file = <span class="k">nullptr</span>;
+    <span class="k">if</span> (fopen_s(&amp;file, <span class="s">&quot;calls.txt&quot;</span>, <span class="s">&quot;w&quot;</span>) == <span class="n">0</span>) {
+        <span class="k">for</span> (<span class="k">const</span> Call&amp; call : calls) {
+            <span class="k">bool</span> inside = call.return_address &gt;= base &amp;&amp; call.return_address &lt; base + image.size();
+            fprintf(file, <span class="s">&quot;%ls+%llX&quot;</span>, argv[<span class="n">1</span>], (<span class="k">unsigned</span> long long)(call.function - base));
+            <span class="k">if</span> (inside) fprintf(file, <span class="s">&quot;   returns to +%llX&quot;</span>, (<span class="k">unsigned</span> long long)(call.return_address - base));
+            fprintf(file, <span class="s">&quot;\n&quot;</span>);
+        }
+        fclose(file);
+    }
+    printf(<span class="s">&quot;\n%zu new functions, written to calls.txt\n&quot;</span>, calls.size());
+    CloseHandle(process);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

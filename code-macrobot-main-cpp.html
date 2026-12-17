@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacroBot/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>MacroBot/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Lesson 4.3 - Macro bot for Warzone 2100 4.7.0 (64-bit)</span>
+<span class="c">// Build one unit by hand. From then on, the bot builds the same unit in the same</span>
+<span class="c">// factory whenever your power is above the limit and the factory has nothing to do.</span>
+<span class="c">// A right-click on the unit&#x27;s button switches the bot off again.</span>
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+
+<span class="c">// How much power to keep.</span>
+<span class="k">const</span> int64_t POWER_LIMIT = <span class="n">1500</span>;
+
+<span class="c">// Offsets in warzone2100.exe</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> PRODUCE        = <span class="n">0x4072E0</span>;   <span class="c">// void produce(factory, design, add)</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> PRODUCE_JMP_1  = <span class="n">0x14A2C1</span>;   <span class="c">// the two places that jump to it</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> PRODUCE_JMP_2  = <span class="n">0x15094A</span>;
+<span class="k">const</span> <span class="k">uintptr_t</span> CURRENT_DESIGN = <span class="n">0x1B7130</span>;   <span class="c">// design current_design(factory data)</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> MAIN_LOOP      = <span class="n">0x1E4DC0</span>;   <span class="c">// void main_loop()</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> MAIN_LOOP_CALL = <span class="n">0x6FBCDC</span>;   <span class="c">// the call to it</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> FREE_SPACE     = <span class="n">0xBE1400</span>;   <span class="c">// unused bytes behind the game&#x27;s code</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> POWER          = <span class="n">0x1510C60</span>;  <span class="c">// 8 bytes, 32.32 fixed point</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> BUILDINGS      = <span class="n">0x1510808</span>;  <span class="c">// list of pointers to your buildings</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> DESIGNS        = <span class="n">0x1107EF8</span>;  <span class="c">// list of your unit designs</span>
+
+<span class="c">// Offsets in a building</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> BUILDING_ID    = <span class="n">0x0C</span>;       <span class="c">// 4 bytes, different for every building</span>
+<span class="k">const</span> <span class="k">uintptr_t</span> FACTORY_DATA   = <span class="n">0x138</span>;      <span class="c">// pointer to what only factories have</span>
+
+<span class="c">// The game&#x27;s functions, described so that C++ can call them.</span>
+<span class="k">typedef</span> <span class="k">void</span>      (*ProduceFunction)(<span class="k">uintptr_t</span> factory, <span class="k">uintptr_t</span> design, <span class="k">bool</span> add);
+<span class="k">typedef</span> <span class="k">uintptr_t</span> (*CurrentDesignFunction)(<span class="k">uintptr_t</span> factory_data);
+<span class="k">typedef</span> <span class="k">void</span>      (*MainLoopFunction)();
+
+<span class="k">static</span> <span class="k">uintptr_t</span>             game = <span class="n">0</span>;       <span class="c">// where warzone2100.exe is loaded</span>
+<span class="k">static</span> ProduceFunction       produce;
+<span class="k">static</span> CurrentDesignFunction current_design;
+<span class="k">static</span> MainLoopFunction      main_loop;
+
+<span class="c">// What the player built last.</span>
+<span class="k">static</span> <span class="k">uintptr_t</span> saved_factory = <span class="n">0</span>;
+<span class="k">static</span> <span class="k">uint32_t</span>  saved_id      = <span class="n">0</span>;
+<span class="k">static</span> <span class="k">uintptr_t</span> saved_design  = <span class="n">0</span>;
+
+<span class="c">// Runs instead of produce() when the player clicks on a unit.</span>
+<span class="k">static</span> <span class="k">void</span> on_click(<span class="k">uintptr_t</span> factory, <span class="k">uintptr_t</span> design, <span class="k">bool</span> add) {
+    saved_factory = add ? factory : <span class="n">0</span>;       <span class="c">// add is false for a right-click</span>
+    saved_id      = *(<span class="k">uint32_t</span>*)(factory + BUILDING_ID);
+    saved_design  = design;
+    produce(factory, design, add);
+}
+
+<span class="c">// A list is a ring of nodes: +0 previous, +8 next, +10 the contents.</span>
+<span class="c">// The ring starts and ends at the list itself.</span>
+<span class="k">static</span> <span class="k">bool</span> factory_exists() {
+    <span class="k">uintptr_t</span> list = game + BUILDINGS;
+    <span class="k">for</span> (<span class="k">uintptr_t</span> node = *(<span class="k">uintptr_t</span>*)(list + <span class="n">8</span>); node != list; node = *(<span class="k">uintptr_t</span>*)(node + <span class="n">8</span>)) {
+        <span class="k">uintptr_t</span> building = *(<span class="k">uintptr_t</span>*)(node + <span class="n">0x10</span>);          <span class="c">// a pointer to the building</span>
+        <span class="k">if</span> (building == saved_factory) {
+            <span class="k">return</span> *(<span class="k">uint32_t</span>*)(building + BUILDING_ID) == saved_id;
+        }
+    }
+    <span class="k">return</span> <span class="k">false</span>;
+}
+
+<span class="k">static</span> <span class="k">bool</span> design_exists() {
+    <span class="k">uintptr_t</span> list = game + DESIGNS;
+    <span class="k">for</span> (<span class="k">uintptr_t</span> node = *(<span class="k">uintptr_t</span>*)(list + <span class="n">8</span>); node != list; node = *(<span class="k">uintptr_t</span>*)(node + <span class="n">8</span>)) {
+        <span class="k">if</span> (node + <span class="n">0x10</span> == saved_design) <span class="k">return</span> <span class="k">true</span>;             <span class="c">// the design itself</span>
+    }
+    <span class="k">return</span> <span class="k">false</span>;
+}
+
+<span class="k">static</span> <span class="k">void</span> bot() {
+    <span class="k">if</span> (saved_factory == <span class="n">0</span>) <span class="k">return</span>;
+
+    <span class="c">// The factory can be destroyed, the design deleted, or the match over.</span>
+    <span class="k">if</span> (!factory_exists() || !design_exists()) {
+        saved_factory = <span class="n">0</span>;
+        <span class="k">return</span>;
+    }
+
+    int64_t power = *(int64_t*)(game + POWER) &gt;&gt; <span class="n">32</span>;              <span class="c">// the whole part</span>
+    <span class="k">if</span> (power &lt;= POWER_LIMIT) <span class="k">return</span>;
+
+    <span class="k">uintptr_t</span> factory_data = *(<span class="k">uintptr_t</span>*)(saved_factory + FACTORY_DATA);
+    <span class="k">if</span> (current_design(factory_data) != <span class="n">0</span>) <span class="k">return</span>;                <span class="c">// still busy</span>
+
+    produce(saved_factory, saved_design, <span class="k">true</span>);
+}
+
+<span class="c">// Runs instead of main_loop(), once per frame, on the game&#x27;s own thread.</span>
+<span class="k">static</span> <span class="k">void</span> on_main_loop() {
+    bot();
+    main_loop();
+}
+
+<span class="c">// Makes the call or jmp at `site` go to `ours`, by way of a relay in the free space.</span>
+<span class="k">static</span> <span class="k">bool</span> redirect(<span class="k">uintptr_t</span> site, <span class="k">uintptr_t</span> original, <span class="k">void</span>* ours) {
+    <span class="k">static</span> <span class="k">unsigned</span> <span class="k">char</span>* relay = (<span class="k">unsigned</span> <span class="k">char</span>*)(game + FREE_SPACE);
+    <span class="k">unsigned</span> <span class="k">char</span>* code = (<span class="k">unsigned</span> <span class="k">char</span>*)site;
+    <span class="k">int</span>* distance = (<span class="k">int</span>*)(code + <span class="n">1</span>);
+
+    <span class="k">if</span> ((code[<span class="n">0</span>] != <span class="n">0xE8</span> &amp;&amp; code[<span class="n">0</span>] != <span class="n">0xE9</span>) || site + <span class="n">5</span> + *distance != original) {
+        MessageBoxW(<span class="n">0</span>, <span class="s">L&quot;Unexpected code. Is this Warzone 2100 4.7.0?&quot;</span>, <span class="s">L&quot;MacroBot&quot;</span>, <span class="n">0</span>);
+        <span class="k">return</span> <span class="k">false</span>;
+    }
+
+    <span class="k">DWORD</span> old_protect;
+    VirtualProtect(relay, <span class="n">14</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
+    relay[<span class="n">0</span>] = <span class="n">0xFF</span>;                         <span class="c">// jmp qword ptr [rip+0]</span>
+    relay[<span class="n">1</span>] = <span class="n">0x25</span>;
+    *(<span class="k">int</span>*)(relay + <span class="n">2</span>) = <span class="n">0</span>;
+    *(<span class="k">void</span>**)(relay + <span class="n">6</span>) = ours;
+    VirtualProtect(relay, <span class="n">14</span>, old_protect, &amp;old_protect);
+
+    VirtualProtect(distance, <span class="n">4</span>, PAGE_EXECUTE_READWRITE, &amp;old_protect);
+    *distance = (<span class="k">int</span>)((<span class="k">uintptr_t</span>)relay - (site + <span class="n">5</span>));
+    VirtualProtect(distance, <span class="n">4</span>, old_protect, &amp;old_protect);
+    FlushInstructionCache(GetCurrentProcess(), code, <span class="n">5</span>);
+
+    relay += <span class="n">16</span>;                             <span class="c">// the next relay goes behind this one</span>
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="k">static</span> <span class="k">void</span> install() {
+    game           = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="k">nullptr</span>);
+    produce        = (ProduceFunction)(game + PRODUCE);
+    current_design = (CurrentDesignFunction)(game + CURRENT_DESIGN);
+    main_loop      = (MainLoopFunction)(game + MAIN_LOOP);
+
+    <span class="k">if</span> (!redirect(game + PRODUCE_JMP_1, game + PRODUCE, (<span class="k">void</span>*)on_click)) <span class="k">return</span>;
+    <span class="k">if</span> (!redirect(game + PRODUCE_JMP_2, game + PRODUCE, (<span class="k">void</span>*)on_click)) <span class="k">return</span>;
+    redirect(game + MAIN_LOOP_CALL, game + MAIN_LOOP, (<span class="k">void</span>*)on_main_loop);
+}
+
+<span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
+    <span class="k">if</span> (fdwReason == DLL_PROCESS_ATTACH) {
+        install();
+    }
+    <span class="k">return</span> <span class="k">TRUE</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

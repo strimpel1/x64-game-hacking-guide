@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multihack/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>Multihack/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Chapter 5.10 - Multihack for Cube 2: Sauerbraten 2020 (64-bit)</span>
+<span class="c">// Build as an x64 DLL. All hacks of Chapter 5 with a menu. F1 shows and hides the menu.</span>
+<span class="p">#include</span> <span class="s">&quot;hack.h&quot;</span>
+<span class="p">#include</span> <span class="s">&quot;game.h&quot;</span>
+<span class="p">#include</span> <span class="s">&quot;draw.h&quot;</span>
+
+<span class="k">static</span> Hack* <span class="k">const</span> hacks[] = {
+    &amp;wallhack(), &amp;chams(), &amp;triggerbot(), &amp;aimbot(), &amp;no_recoil(), &amp;radar_hack(), &amp;esp()
+};
+<span class="k">static</span> <span class="k">const</span> <span class="k">int</span> FIRST_KEY = VK_F2;              <span class="c">// the first hack gets F2, the next one F3, ...</span>
+<span class="k">static</span> <span class="k">bool</span> menu_visible = <span class="k">true</span>;
+
+<span class="k">static</span> <span class="k">void</span> draw_menu() {
+    <span class="k">const</span> <span class="k">float</span> left = <span class="n">12</span>, top = <span class="n">60</span>, line = <span class="n">20</span>, width = <span class="n">250</span>;
+    <span class="k">const</span> <span class="k">int</span> count = <span class="k">sizeof</span>(hacks) / <span class="k">sizeof</span>(hacks[<span class="n">0</span>]);
+    draw_filled(left, top, left + width, top + line * (count + <span class="n">1</span>) + <span class="n">14</span>, Color{ <span class="n">0</span>.05f, <span class="n">0</span>.08f, <span class="n">0</span>.1f }, <span class="n">0</span>.75f);
+    draw_frame(left, top, left + width, top + line * (count + <span class="n">1</span>) + <span class="n">14</span>, Color{ <span class="n">0</span>.35f, <span class="n">0</span>.75f, <span class="n">1</span>.0f });
+    draw_text(left + <span class="n">10</span>, top + <span class="n">20</span>, Color{ <span class="n">0</span>.35f, <span class="n">0</span>.75f, <span class="n">1</span>.0f }, <span class="s">&quot;MULTIHACK       F1: hide&quot;</span>);
+
+    <span class="k">float</span> y = top + <span class="n">20</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count; i++) {
+        y += line;
+        <span class="k">const</span> <span class="k">char</span>* state = <span class="s">&quot;off&quot;</span>;
+        Color color = { <span class="n">0</span>.75f, <span class="n">0</span>.75f, <span class="n">0</span>.75f };
+        <span class="k">if</span> (hacks[i]-&gt;is_on())           { state = <span class="s">&quot;ON&quot;</span>;  color = { <span class="n">0</span>.3f, <span class="n">1</span>.0f, <span class="n">0</span>.4f }; }
+        <span class="k">else</span> <span class="k">if</span> (!hacks[i]-&gt;available)   { state = <span class="s">&quot;n/a&quot;</span>; color = { <span class="n">1</span>.0f, <span class="n">0</span>.4f, <span class="n">0</span>.4f }; }
+        draw_text(left + <span class="n">10</span>, y, color, <span class="s">&quot;F%d  %-18s %s&quot;</span>, FIRST_KEY - VK_F1 + <span class="n">1</span> + i, hacks[i]-&gt;name, state);
+    }
+}
+
+<span class="c">// The game calls this once per frame. Everything happens here, in the game&#x27;s own thread.</span>
+<span class="k">static</span> <span class="k">void</span> every_frame(<span class="k">void</span>* window) {
+    <span class="k">static</span> <span class="k">bool</span> prepared = <span class="k">false</span>;
+    <span class="k">if</span> (!prepared) {
+        prepared = <span class="k">true</span>;
+        wallhack().rival = &amp;chams();             <span class="c">// both change the same instruction</span>
+        chams().rival = &amp;wallhack();
+        <span class="k">for</span> (Hack* hack : hacks) hack-&gt;available = hack-&gt;prepare();
+    }
+
+    <span class="k">if</span> (GetAsyncKeyState(VK_F1) &amp; <span class="n">1</span>) menu_visible = !menu_visible;
+    <span class="k">int</span> key = FIRST_KEY;
+    <span class="k">for</span> (Hack* hack : hacks) {
+        <span class="k">if</span> (GetAsyncKeyState(key) &amp; <span class="n">1</span>) hack-&gt;set(!hack-&gt;is_on());
+        key++;
+    }
+
+    <span class="k">for</span> (Hack* hack : hacks) <span class="k">if</span> (hack-&gt;is_on()) hack-&gt;every_frame();
+
+    <span class="k">int</span> width, height;
+    <span class="k">if</span> (begin_drawing(width, height)) {
+        <span class="k">for</span> (Hack* hack : hacks) <span class="k">if</span> (hack-&gt;is_on()) hack-&gt;draw(width, height);
+        <span class="k">if</span> (menu_visible) draw_menu();
+    }
+    end_drawing();
+    original_swap(window);
+}
+
+<span class="k">static</span> <span class="k">DWORD</span> <span class="k">WINAPI</span> hack_thread(<span class="k">LPVOID</span>) {
+    hook_swap_window(every_frame);
+    <span class="k">return</span> <span class="n">0</span>;
+}
+
+<span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
+    <span class="k">if</span> (fdwReason == DLL_PROCESS_ATTACH) {
+        CreateThread(<span class="k">NULL</span>, <span class="n">0</span>, hack_thread, <span class="k">NULL</span>, <span class="n">0</span>, <span class="k">NULL</span>);
+    }
+    <span class="k">return</span> <span class="k">TRUE</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

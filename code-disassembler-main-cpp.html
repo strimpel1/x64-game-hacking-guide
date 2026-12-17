@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disassembler/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>Disassembler/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Chapter 7.4 - A small 64-bit disassembler</span>
+<span class="c">// Reads code from a running game and turns the bytes into instructions.</span>
+<span class="c">// It knows the most common instructions. Where it meets another one, it stops and says so.</span>
+<span class="c">// Usage: Disassembler.exe wesnoth.exe 539349 8      (offset in hexadecimal, number of instructions)</span>
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;TlHelp32.h&gt;
+<span class="p">#include</span> &lt;cstdio&gt;
+<span class="p">#include</span> &lt;cstdlib&gt;
+<span class="p">#include</span> &lt;cstdarg&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+<span class="p">#include</span> &lt;cstring&gt;
+<span class="p">#include</span> &lt;string&gt;
+
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* REG64[<span class="n">16</span>] = { <span class="s">&quot;rax&quot;</span>, <span class="s">&quot;rcx&quot;</span>, <span class="s">&quot;rdx&quot;</span>, <span class="s">&quot;rbx&quot;</span>, <span class="s">&quot;rsp&quot;</span>, <span class="s">&quot;rbp&quot;</span>, <span class="s">&quot;rsi&quot;</span>, <span class="s">&quot;rdi&quot;</span>,
+                                 <span class="s">&quot;r8&quot;</span>, <span class="s">&quot;r9&quot;</span>, <span class="s">&quot;r10&quot;</span>, <span class="s">&quot;r11&quot;</span>, <span class="s">&quot;r12&quot;</span>, <span class="s">&quot;r13&quot;</span>, <span class="s">&quot;r14&quot;</span>, <span class="s">&quot;r15&quot;</span> };
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* REG32[<span class="n">16</span>] = { <span class="s">&quot;eax&quot;</span>, <span class="s">&quot;ecx&quot;</span>, <span class="s">&quot;edx&quot;</span>, <span class="s">&quot;ebx&quot;</span>, <span class="s">&quot;esp&quot;</span>, <span class="s">&quot;ebp&quot;</span>, <span class="s">&quot;esi&quot;</span>, <span class="s">&quot;edi&quot;</span>,
+                                 <span class="s">&quot;r8d&quot;</span>, <span class="s">&quot;r9d&quot;</span>, <span class="s">&quot;r10d&quot;</span>, <span class="s">&quot;r11d&quot;</span>, <span class="s">&quot;r12d&quot;</span>, <span class="s">&quot;r13d&quot;</span>, <span class="s">&quot;r14d&quot;</span>, <span class="s">&quot;r15d&quot;</span> };
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* REG8[<span class="n">16</span>]  = { <span class="s">&quot;al&quot;</span>, <span class="s">&quot;cl&quot;</span>, <span class="s">&quot;dl&quot;</span>, <span class="s">&quot;bl&quot;</span>, <span class="s">&quot;spl&quot;</span>, <span class="s">&quot;bpl&quot;</span>, <span class="s">&quot;sil&quot;</span>, <span class="s">&quot;dil&quot;</span>,
+                                 <span class="s">&quot;r8b&quot;</span>, <span class="s">&quot;r9b&quot;</span>, <span class="s">&quot;r10b&quot;</span>, <span class="s">&quot;r11b&quot;</span>, <span class="s">&quot;r12b&quot;</span>, <span class="s">&quot;r13b&quot;</span>, <span class="s">&quot;r14b&quot;</span>, <span class="s">&quot;r15b&quot;</span> };
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* OLD8[<span class="n">4</span>]   = { <span class="s">&quot;ah&quot;</span>, <span class="s">&quot;ch&quot;</span>, <span class="s">&quot;dh&quot;</span>, <span class="s">&quot;bh&quot;</span> };      <span class="c">// numbers 4 to 7 without a REX prefix</span>
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* CONDITION[<span class="n">16</span>] = { <span class="s">&quot;o&quot;</span>, <span class="s">&quot;no&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;ae&quot;</span>, <span class="s">&quot;e&quot;</span>, <span class="s">&quot;ne&quot;</span>, <span class="s">&quot;be&quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;s&quot;</span>, <span class="s">&quot;ns&quot;</span>, <span class="s">&quot;p&quot;</span>, <span class="s">&quot;np&quot;</span>, <span class="s">&quot;l&quot;</span>, <span class="s">&quot;ge&quot;</span>, <span class="s">&quot;le&quot;</span>, <span class="s">&quot;g&quot;</span> };
+<span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* MATH[<span class="n">8</span>] = { <span class="s">&quot;add&quot;</span>, <span class="s">&quot;or&quot;</span>, <span class="s">&quot;adc&quot;</span>, <span class="s">&quot;sbb&quot;</span>, <span class="s">&quot;and&quot;</span>, <span class="s">&quot;sub&quot;</span>, <span class="s">&quot;xor&quot;</span>, <span class="s">&quot;cmp&quot;</span> };
+
+<span class="c">// Everything we learn about one instruction while we read it.</span>
+<span class="k">struct</span> Decoder {
+    <span class="k">const</span> <span class="k">unsigned</span> <span class="k">char</span>* code;      <span class="c">// the bytes of the instruction</span>
+    <span class="k">uint64_t</span> offset;                <span class="c">// where the instruction is, counted from the start of the module</span>
+    <span class="k">int</span> length = <span class="n">0</span>;                 <span class="c">// how many bytes we have used so far</span>
+
+    <span class="k">bool</span> has_rex = <span class="k">false</span>;
+    <span class="k">bool</span> w = <span class="k">false</span>;                 <span class="c">// REX.W: 64-bit operands</span>
+    <span class="k">int</span> r = <span class="n">0</span>, x = <span class="n">0</span>, b = <span class="n">0</span>;        <span class="c">// REX.R, REX.X, REX.B: the fourth bit of a register number</span>
+
+    <span class="k">int</span> mod = <span class="n">0</span>, reg = <span class="n">0</span>, rm = <span class="n">0</span>;   <span class="c">// the three fields of ModRM</span>
+
+    <span class="k">unsigned</span> <span class="k">char</span> next8() { <span class="k">return</span> code[length++]; }
+    <span class="k">int8_t</span>  signed8()  { <span class="k">return</span> (<span class="k">int8_t</span>)next8(); }
+    <span class="k">int32_t</span> signed32() { <span class="k">int32_t</span> v; memcpy(&amp;v, code + length, <span class="n">4</span>); length += <span class="n">4</span>; <span class="k">return</span> v; }
+};
+
+<span class="k">static</span> std::string format(<span class="k">const</span> <span class="k">char</span>* text, ...) {
+    <span class="k">char</span> buffer[<span class="n">128</span>];
+    va_list args;
+    va_start(args, text);
+    vsprintf_s(buffer, text, args);
+    va_end(args);
+    <span class="k">return</span> buffer;
+}
+
+<span class="k">static</span> std::string signed_hex(int64_t value) {
+    <span class="k">return</span> value &lt; <span class="n">0</span> ? format(<span class="s">&quot;-%llX&quot;</span>, -value) : format(<span class="s">&quot;+%llX&quot;</span>, value);
+}
+
+<span class="k">static</span> std::string register_name(<span class="k">const</span> Decoder&amp; d, <span class="k">int</span> number, <span class="k">int</span> size) {
+    <span class="k">if</span> (size == <span class="n">8</span>) <span class="k">return</span> REG64[number];
+    <span class="k">if</span> (size == <span class="n">4</span>) <span class="k">return</span> REG32[number];
+    <span class="k">if</span> (!d.has_rex &amp;&amp; number &gt;= <span class="n">4</span> &amp;&amp; number &lt; <span class="n">8</span>) <span class="k">return</span> OLD8[number - <span class="n">4</span>];
+    <span class="k">return</span> REG8[number];
+}
+
+<span class="k">static</span> <span class="k">void</span> read_modrm(Decoder&amp; d) {
+    <span class="k">unsigned</span> <span class="k">char</span> modrm = d.next8();
+    d.mod = modrm &gt;&gt; <span class="n">6</span>;             <span class="c">// the top 2 bits</span>
+    d.reg = (modrm &gt;&gt; <span class="n">3</span>) &amp; <span class="n">7</span>;       <span class="c">// the middle 3 bits</span>
+    d.rm  = modrm &amp; <span class="n">7</span>;              <span class="c">// the low 3 bits</span>
+}
+
+<span class="c">// The operand described by mod and rm: a register, or a place in memory.</span>
+<span class="c">// after = the number of bytes that still follow (needed for addresses relative to rip).</span>
+<span class="k">static</span> std::string rm_operand(Decoder&amp; d, <span class="k">int</span> size, <span class="k">int</span> after = <span class="n">0</span>) {
+    <span class="k">if</span> (d.mod == <span class="n">3</span>) <span class="k">return</span> register_name(d, d.rm + d.b * <span class="n">8</span>, size);
+
+    std::string address;
+    <span class="k">if</span> (d.rm == <span class="n">4</span>) {                            <span class="c">// a SIB byte follows: base + index * scale</span>
+        <span class="k">unsigned</span> <span class="k">char</span> sib = d.next8();
+        <span class="k">int</span> scale = <span class="n">1</span> &lt;&lt; (sib &gt;&gt; <span class="n">6</span>);
+        <span class="k">int</span> index = ((sib &gt;&gt; <span class="n">3</span>) &amp; <span class="n">7</span>) + d.x * <span class="n">8</span>;
+        <span class="k">int</span> base  = sib &amp; <span class="n">7</span>;
+        <span class="k">if</span> (base == <span class="n">5</span> &amp;&amp; d.mod == <span class="n">0</span>) {
+            address = signed_hex(d.signed32()).substr(<span class="n">1</span>);
+        } <span class="k">else</span> {
+            address = REG64[base + d.b * <span class="n">8</span>];
+        }
+        <span class="k">if</span> (index != <span class="n">4</span>) {
+            address += format(<span class="s">&quot;+%s&quot;</span>, REG64[index]);
+            <span class="k">if</span> (scale &gt; <span class="n">1</span>) address += format(<span class="s">&quot;*%d&quot;</span>, scale);
+        }
+    } <span class="k">else</span> <span class="k">if</span> (d.rm == <span class="n">5</span> &amp;&amp; d.mod == <span class="n">0</span>) {       <span class="c">// relative to the next instruction</span>
+        <span class="k">int32_t</span> distance = d.signed32();
+        <span class="k">uint64_t</span> target = d.offset + d.length + after + distance;
+        <span class="k">return</span> format(<span class="s">&quot;%s ptr [+%llX]&quot;</span>, size == <span class="n">8</span> ? <span class="s">&quot;qword&quot;</span> : size == <span class="n">4</span> ? <span class="s">&quot;dword&quot;</span> : <span class="s">&quot;byte&quot;</span>, target);
+    } <span class="k">else</span> {
+        address = REG64[d.rm + d.b * <span class="n">8</span>];
+    }
+
+    <span class="k">if</span> (d.mod == <span class="n">1</span>) address += signed_hex(d.signed8());
+    <span class="k">if</span> (d.mod == <span class="n">2</span>) address += signed_hex(d.signed32());
+    <span class="k">return</span> format(<span class="s">&quot;%s ptr [%s]&quot;</span>, size == <span class="n">8</span> ? <span class="s">&quot;qword&quot;</span> : size == <span class="n">4</span> ? <span class="s">&quot;dword&quot;</span> : <span class="s">&quot;byte&quot;</span>, address.c_str());
+}
+
+<span class="c">// Returns the text of one instruction, or an empty string if we do not know it.</span>
+<span class="k">static</span> std::string decode(Decoder&amp; d) {
+    <span class="k">unsigned</span> <span class="k">char</span> op = d.next8();
+
+    <span class="c">// The optional REX prefix: 0100WRXB</span>
+    <span class="k">if</span> (op &gt;= <span class="n">0x40</span> &amp;&amp; op &lt;= <span class="n">0x4F</span>) {
+        d.has_rex = <span class="k">true</span>;
+        d.w = op &amp; <span class="n">8</span>;
+        d.r = (op &gt;&gt; <span class="n">2</span>) &amp; <span class="n">1</span>;
+        d.x = (op &gt;&gt; <span class="n">1</span>) &amp; <span class="n">1</span>;
+        d.b = op &amp; <span class="n">1</span>;
+        op = d.next8();
+    }
+    <span class="k">int</span> size = d.w ? <span class="n">8</span> : <span class="n">4</span>;
+
+    <span class="c">// The eight math instructions share one layout: add, or, adc, sbb, and, sub, xor, cmp</span>
+    <span class="k">if</span> (op &lt; <span class="n">0x40</span> &amp;&amp; (op &amp; <span class="n">7</span>) &lt; <span class="n">4</span>) {
+        <span class="k">const</span> <span class="k">char</span>* name = MATH[op &gt;&gt; <span class="n">3</span>];
+        <span class="k">int</span> operand_size = (op &amp; <span class="n">1</span>) ? size : <span class="n">1</span>;
+        read_modrm(d);
+        std::string rm = rm_operand(d, operand_size);
+        std::string reg = register_name(d, d.reg + d.r * <span class="n">8</span>, operand_size);
+        <span class="k">return</span> (op &amp; <span class="n">2</span>) ? format(<span class="s">&quot;%s %s, %s&quot;</span>, name, reg.c_str(), rm.c_str())
+                        : format(<span class="s">&quot;%s %s, %s&quot;</span>, name, rm.c_str(), reg.c_str());
+    }
+    <span class="k">if</span> (op &gt;= <span class="n">0x50</span> &amp;&amp; op &lt;= <span class="n">0x57</span>) <span class="k">return</span> format(<span class="s">&quot;push %s&quot;</span>, REG64[op - <span class="n">0x50</span> + d.b * <span class="n">8</span>]);
+    <span class="k">if</span> (op &gt;= <span class="n">0x58</span> &amp;&amp; op &lt;= <span class="n">0x5F</span>) <span class="k">return</span> format(<span class="s">&quot;pop %s&quot;</span>, REG64[op - <span class="n">0x58</span> + d.b * <span class="n">8</span>]);
+    <span class="k">if</span> (op &gt;= <span class="n">0x70</span> &amp;&amp; op &lt;= <span class="n">0x7F</span>) {
+        <span class="k">int8_t</span> distance = d.signed8();
+        <span class="k">return</span> format(<span class="s">&quot;j%s +%llX&quot;</span>, CONDITION[op &amp; <span class="n">15</span>], d.offset + d.length + distance);
+    }
+    <span class="k">if</span> (op &gt;= <span class="n">0xB8</span> &amp;&amp; op &lt;= <span class="n">0xBF</span> &amp;&amp; !d.w) {
+        <span class="k">uint32_t</span> value = (<span class="k">uint32_t</span>)d.signed32();
+        <span class="k">return</span> format(<span class="s">&quot;mov %s, %X&quot;</span>, REG32[op - <span class="n">0xB8</span> + d.b * <span class="n">8</span>], value);
+    }
+
+    <span class="k">switch</span> (op) {
+    <span class="k">case</span> <span class="n">0x69</span>: {                                <span class="c">// imul register, r/m, number</span>
+        read_modrm(d);
+        std::string rm = rm_operand(d, size, <span class="n">4</span>);
+        <span class="k">return</span> format(<span class="s">&quot;imul %s, %s, %X&quot;</span>, register_name(d, d.reg + d.r * <span class="n">8</span>, size).c_str(), rm.c_str(), d.signed32());
+    }
+    <span class="k">case</span> <span class="n">0x80</span>: <span class="k">case</span> <span class="n">0x81</span>: <span class="k">case</span> <span class="n">0x83</span>: {          <span class="c">// math with a number; reg says which one</span>
+        read_modrm(d);
+        <span class="k">int</span> operand_size = op == <span class="n">0x80</span> ? <span class="n">1</span> : size;
+        std::string rm = rm_operand(d, operand_size, op == <span class="n">0x81</span> ? <span class="n">4</span> : <span class="n">1</span>);
+        <span class="k">int</span> value = op == <span class="n">0x81</span> ? d.signed32() : d.signed8();
+        std::string number = value &lt; <span class="n">0</span> ? format(<span class="s">&quot;-%X&quot;</span>, -value) : format(<span class="s">&quot;%X&quot;</span>, value);
+        <span class="k">return</span> format(<span class="s">&quot;%s %s, %s&quot;</span>, MATH[d.reg], rm.c_str(), number.c_str());
+    }
+    <span class="k">case</span> <span class="n">0x84</span>: <span class="k">case</span> <span class="n">0x85</span>: <span class="k">case</span> <span class="n">0x88</span>: <span class="k">case</span> <span class="n">0x89</span>: <span class="k">case</span> <span class="n">0x8A</span>: <span class="k">case</span> <span class="n">0x8B</span>: {
+        <span class="k">int</span> operand_size = (op &amp; <span class="n">1</span>) ? size : <span class="n">1</span>;
+        read_modrm(d);
+        std::string rm = rm_operand(d, operand_size);
+        std::string reg = register_name(d, d.reg + d.r * <span class="n">8</span>, operand_size);
+        <span class="k">if</span> (op &lt;= <span class="n">0x85</span>) <span class="k">return</span> format(<span class="s">&quot;test %s, %s&quot;</span>, rm.c_str(), reg.c_str());
+        <span class="k">if</span> (op &lt;= <span class="n">0x89</span>) <span class="k">return</span> format(<span class="s">&quot;mov %s, %s&quot;</span>, rm.c_str(), reg.c_str());
+        <span class="k">return</span> format(<span class="s">&quot;mov %s, %s&quot;</span>, reg.c_str(), rm.c_str());
+    }
+    <span class="k">case</span> <span class="n">0x8D</span>: {
+        read_modrm(d);
+        std::string rm = rm_operand(d, <span class="n">8</span>);
+        <span class="k">return</span> format(<span class="s">&quot;lea %s, %s&quot;</span>, register_name(d, d.reg + d.r * <span class="n">8</span>, size).c_str(), rm.c_str() + strlen(<span class="s">&quot;qword ptr &quot;</span>));
+    }
+    <span class="k">case</span> <span class="n">0x90</span>: <span class="k">return</span> <span class="s">&quot;nop&quot;</span>;
+    <span class="k">case</span> <span class="n">0xC3</span>: <span class="k">return</span> <span class="s">&quot;ret&quot;</span>;
+    <span class="k">case</span> <span class="n">0xC6</span>: <span class="k">case</span> <span class="n">0xC7</span>: {                     <span class="c">// mov r/m, number</span>
+        read_modrm(d);
+        std::string rm = rm_operand(d, op == <span class="n">0xC6</span> ? <span class="n">1</span> : size, op == <span class="n">0xC6</span> ? <span class="n">1</span> : <span class="n">4</span>);
+        <span class="k">if</span> (op == <span class="n">0xC6</span>) <span class="k">return</span> format(<span class="s">&quot;mov %s, %X&quot;</span>, rm.c_str(), d.next8());
+        <span class="k">int32_t</span> value = d.signed32();
+        <span class="k">if</span> (d.w &amp;&amp; value &lt; <span class="n">0</span>) <span class="k">return</span> format(<span class="s">&quot;mov %s, -%X&quot;</span>, rm.c_str(), -value);     <span class="c">// extended to 64 bits</span>
+        <span class="k">return</span> format(<span class="s">&quot;mov %s, %X&quot;</span>, rm.c_str(), value);
+    }
+    <span class="k">case</span> <span class="n">0xCC</span>: <span class="k">return</span> <span class="s">&quot;int3&quot;</span>;
+    <span class="k">case</span> <span class="n">0xE8</span>: <span class="k">case</span> <span class="n">0xE9</span>: {
+        <span class="k">int32_t</span> distance = d.signed32();
+        <span class="k">return</span> format(<span class="s">&quot;%s +%llX&quot;</span>, op == <span class="n">0xE8</span> ? <span class="s">&quot;call&quot;</span> : <span class="s">&quot;jmp&quot;</span>, d.offset + d.length + distance);
+    }
+    <span class="k">case</span> <span class="n">0xEB</span>: {
+        <span class="k">int8_t</span> distance = d.signed8();
+        <span class="k">return</span> format(<span class="s">&quot;jmp +%llX&quot;</span>, d.offset + d.length + distance);
+    }
+    <span class="k">case</span> <span class="n">0xFF</span>: {
+        read_modrm(d);
+        <span class="k">static</span> <span class="k">const</span> <span class="k">char</span>* NAMES[<span class="n">8</span>] = { <span class="s">&quot;inc&quot;</span>, <span class="s">&quot;dec&quot;</span>, <span class="s">&quot;call&quot;</span>, <span class="k">nullptr</span>, <span class="s">&quot;jmp&quot;</span>, <span class="k">nullptr</span>, <span class="s">&quot;push&quot;</span>, <span class="k">nullptr</span> };
+        <span class="k">if</span> (NAMES[d.reg] == <span class="k">nullptr</span>) <span class="k">return</span> <span class="s">&quot;&quot;</span>;
+        <span class="k">int</span> operand_size = d.reg &gt;= <span class="n">2</span> ? <span class="n">8</span> : size;       <span class="c">// calls, jumps and pushes are always 64-bit</span>
+        <span class="k">return</span> format(<span class="s">&quot;%s %s&quot;</span>, NAMES[d.reg], rm_operand(d, operand_size).c_str());
+    }
+    <span class="k">case</span> <span class="n">0x0F</span>: {                                <span class="c">// a second table of instructions</span>
+        op = d.next8();
+        <span class="k">if</span> (op &gt;= <span class="n">0x80</span> &amp;&amp; op &lt;= <span class="n">0x8F</span>) {
+            <span class="k">int32_t</span> distance = d.signed32();
+            <span class="k">return</span> format(<span class="s">&quot;j%s +%llX&quot;</span>, CONDITION[op &amp; <span class="n">15</span>], d.offset + d.length + distance);
+        }
+        <span class="k">if</span> (op == <span class="n">0xB6</span>) {
+            read_modrm(d);
+            std::string rm = rm_operand(d, <span class="n">1</span>);
+            <span class="k">return</span> format(<span class="s">&quot;movzx %s, %s&quot;</span>, register_name(d, d.reg + d.r * <span class="n">8</span>, size).c_str(), rm.c_str());
+        }
+        <span class="k">return</span> <span class="s">&quot;&quot;</span>;
+    }
+    }
+    <span class="k">return</span> <span class="s">&quot;&quot;</span>;
+}
+
+<span class="k">static</span> <span class="k">DWORD</span> find_process(<span class="k">const</span> <span class="k">wchar_t</span>* name) {
+    <span class="k">HANDLE</span> snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, <span class="n">0</span>);
+    PROCESSENTRY32W entry = {};
+    entry.dwSize = <span class="k">sizeof</span>(entry);
+    <span class="k">DWORD</span> process_id = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">BOOL</span> ok = Process32FirstW(snapshot, &amp;entry); ok &amp;&amp; process_id == <span class="n">0</span>; ok = Process32NextW(snapshot, &amp;entry)) {
+        <span class="k">if</span> (_wcsicmp(entry.szExeFile, name) == <span class="n">0</span>) process_id = entry.th32ProcessID;
+    }
+    CloseHandle(snapshot);
+    <span class="k">return</span> process_id;
+}
+
+<span class="k">static</span> <span class="k">uintptr_t</span> find_module(<span class="k">DWORD</span> process_id, <span class="k">const</span> <span class="k">wchar_t</span>* name) {
+    <span class="k">HANDLE</span> snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, process_id);
+    <span class="k">MODULEENTRY32W</span> entry = {};
+    entry.dwSize = <span class="k">sizeof</span>(entry);
+    <span class="k">uintptr_t</span> base = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">BOOL</span> ok = Module32FirstW(snapshot, &amp;entry); ok &amp;&amp; base == <span class="n">0</span>; ok = Module32NextW(snapshot, &amp;entry)) {
+        <span class="k">if</span> (_wcsicmp(entry.szModule, name) == <span class="n">0</span>) base = (<span class="k">uintptr_t</span>)entry.modBaseAddr;
+    }
+    CloseHandle(snapshot);
+    <span class="k">return</span> base;
+}
+
+<span class="k">int</span> wmain(<span class="k">int</span> argc, <span class="k">wchar_t</span>** argv) {
+    <span class="k">if</span> (argc != <span class="n">4</span>) {
+        printf(<span class="s">&quot;usage: Disassembler.exe &lt;game.exe&gt; &lt;offset&gt; &lt;count&gt;\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">DWORD</span> process_id = find_process(argv[<span class="n">1</span>]);
+    <span class="k">uintptr_t</span> base = process_id ? find_module(process_id, argv[<span class="n">1</span>]) : <span class="n">0</span>;
+    <span class="k">HANDLE</span> process = base ? OpenProcess(PROCESS_VM_READ, <span class="k">FALSE</span>, process_id) : <span class="k">NULL</span>;
+    <span class="k">if</span> (process == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;%ls is not running\n&quot;</span>, argv[<span class="n">1</span>]);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="k">uint64_t</span> offset = wcstoull(argv[<span class="n">2</span>], <span class="k">nullptr</span>, <span class="n">16</span>);
+    <span class="k">int</span> count = _wtoi(argv[<span class="n">3</span>]);
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count; i++) {
+        <span class="k">unsigned</span> <span class="k">char</span> code[<span class="n">32</span>] = {};            <span class="c">// an instruction has at most 15 bytes</span>
+        <span class="k">if</span> (!ReadProcessMemory(process, (<span class="k">void</span>*)(base + offset), code, <span class="n">16</span>, <span class="k">NULL</span>)) {
+            printf(<span class="s">&quot;There is no memory at +%llX\n&quot;</span>, offset);
+            <span class="k">return</span> <span class="n">1</span>;
+        }
+        Decoder d = {};
+        d.code = code;
+        d.offset = offset;
+        std::string text = decode(d);
+        <span class="k">if</span> (text.empty()) {
+            printf(<span class="s">&quot;%-10llX %02X ...  not supported, stopping\n&quot;</span>, offset, code[<span class="n">0</span>]);
+            <span class="k">return</span> <span class="n">2</span>;
+        }
+        std::string bytes;
+        <span class="k">for</span> (<span class="k">int</span> j = <span class="n">0</span>; j &lt; d.length; j++) bytes += format(<span class="s">&quot;%02X &quot;</span>, code[j]);
+        printf(<span class="s">&quot;%-10llX %-34s %s\n&quot;</span>, offset, bytes.c_str(), text.c_str());
+        offset += d.length;
+    }
+    CloseHandle(process);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 External Memory Hack | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details open><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02" aria-current="page"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article>
+<p class="crumb">Chapter 3: Programming</p>
+<h1>External Memory Hack</h1>
+<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>5 min read</span><span>1 picture</span><span>Wesnoth 1.18.8, 64-bit</span></p>
+<h2 id="goal">Goal<a class="anchor" href="#goal" aria-label="Link to this section">#</a></h2>
+<p>Write a program that sets our gold to 555.</p>
+<h2 id="the-plan">The plan<a class="anchor" href="#the-plan" aria-label="Link to this section">#</a></h2>
+<p>In Lesson 2.9 we found:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>gold = [[wesnoth.exe + 172BC40] + 8] + 8</code></pre></div>
+<p>An external program follows this chain with the Windows API. It cannot use the addresses directly, because every process has its own memory. (The right half of the picture is the method of the next lesson.)</p>
+<figure class="dia"><div><svg role="img" aria-label="Two ways to reach the gold: from outside and from inside" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330"><rect width="760" height="330" style="fill:var(--bg,#ffffff)"/><text x="20" y="29.6" text-anchor="start" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">External: a separate program</text><rect x="20" y="50" width="130" height="190" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="85" y="76.9" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">our .exe</text><rect x="32" y="110" width="106" height="60" rx="8" style="fill:var(--tealbg,#dcf0f3);stroke:var(--k,#0b6473);stroke-width:1.5"/><text x="85" y="145.6" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">hack</text><rect x="230" y="50" width="130" height="190" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="295" y="76.9" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">the game</text><rect x="242" y="110" width="106" height="60" rx="8" style="fill:var(--redbg,#fde4e7);stroke:var(--red,#c81f35);stroke-width:1.5"/><text x="295" y="145.6" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">gold</text><polygon points="238,128 228.0,123.5 228.0,132.5" style="fill:var(--k,#0b6473)"/><polyline points="142,128 231,128" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><polygon points="142,152 152.0,156.5 152.0,147.5" style="fill:var(--k,#0b6473)"/><polyline points="238,152 149,152" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><text x="190" y="92.9" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;stroke:var(--bg,#ffffff);stroke-width:5px;paint-order:stroke;stroke-linejoin:round">Windows</text><polyline points="190,100 190,240" style="fill:none;stroke:var(--dim,#55676b);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:4 5"/><text x="190" y="288.9" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">every access is a function call:</text><text x="190" y="307.8" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">ReadProcessMemory, WriteProcessMemory</text><text x="400" y="29.6" text-anchor="start" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">Internal: a DLL in the game</text><rect x="400" y="50" width="340" height="190" rx="8" style="fill:var(--soft,#eff4f4);stroke:var(--line,#d9e2e3);stroke-width:1.5"/><text x="570" y="76.9" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">the game</text><rect x="424" y="110" width="120" height="60" rx="8" style="fill:var(--tealbg,#dcf0f3);stroke:var(--k,#0b6473);stroke-width:1.5"/><text x="484" y="145.6" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">our DLL</text><rect x="604" y="110" width="112" height="60" rx="8" style="fill:var(--redbg,#fde4e7);stroke:var(--red,#c81f35);stroke-width:1.5"/><text x="660" y="145.6" text-anchor="middle" xml:space="preserve" style="fill:var(--ink,#152326);font:650 16px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">gold</text><polygon points="600,140 590.0,135.5 590.0,144.5" style="fill:var(--k,#0b6473)"/><polygon points="548,140 558.0,144.5 558.0,135.5" style="fill:var(--k,#0b6473)"/><polyline points="555,140 593,140" style="fill:none;stroke:var(--k,#0b6473);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><text x="570" y="288.9" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">a normal C++ pointer is enough:</text><text x="570" y="307.8" text-anchor="middle" xml:space="preserve" style="fill:var(--dim,#55676b);font:400 14px 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif">*gold = 999;</text></svg></div><figcaption>Two ways to reach the gold: from outside and from inside</figcaption></figure>
+<p>Our program has to:</p>
+<ol><li>open the Wesnoth process</li><li>find where <code>wesnoth.exe</code> was loaded, because of ASLR</li><li>read the two pointers</li><li>write the gold</li></ol>
+<p>The finished code is in <a href="code-externalmemoryhack-main-cpp.html"><code>src/ExternalMemoryHack/main.cpp</code></a>.</p>
+<h2 id="creating-the-project">Creating the project<a class="anchor" href="#creating-the-project" aria-label="Link to this section">#</a></h2>
+<p>In Visual Studio:</p>
+<ol><li><em>Create a new project &gt; Empty Project</em> (C++). Name it <code>ExternalMemoryHack</code>.</li><li>In <em>Solution Explorer</em>, right-click <em>Source Files &gt; Add &gt; New Item</em> and add <code>main.cpp</code>.</li><li>In the toolbar, select <strong>Release</strong> and <strong>x64</strong>.</li></ol>
+<p>Start with this:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;TlHelp32.h&gt;    <span class="c">// for finding modules</span>
+<span class="p">#include</span> &lt;cstdint&gt;       <span class="c">// for uintptr_t</span>
+<span class="p">#include</span> &lt;cstdio&gt;        <span class="c">// for printf</span>
+
+<span class="k">int</span> main(<span class="k">int</span> argc, <span class="k">char</span>** argv) {
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<p>The steps below go inside <code>main</code>, above <code>return 0;</code>, unless stated otherwise.</p>
+<h2 id="step-1-opening-the-process">Step 1: Opening the process<a class="anchor" href="#step-1-opening-the-process" aria-label="Link to this section">#</a></h2>
+<p>Windows identifies an open process by a <em>handle</em>. We can get one in three calls: find the window by its title, ask which process owns it, and open that process.</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">HWND</span> wesnoth_window = FindWindowW(<span class="k">NULL</span>, <span class="s">L&quot;The Battle for Wesnoth - 1.18.8&quot;</span>);
+<span class="k">if</span> (wesnoth_window == <span class="k">NULL</span>) {
+    printf(<span class="s">&quot;Wesnoth 1.18.8 is not running\n&quot;</span>);
+    <span class="k">return</span> <span class="n">1</span>;
+}
+
+<span class="k">DWORD</span> process_id = <span class="n">0</span>;
+GetWindowThreadProcessId(wesnoth_window, &amp;process_id);
+
+<span class="k">HANDLE</span> wesnoth_process = OpenProcess(PROCESS_ALL_ACCESS, <span class="k">FALSE</span>, process_id);</code></pre></div>
+<p>The <code>L</code> in front of the text makes it a <em>wide</em> string, which functions ending in <code>W</code> expect. The <code>&amp;</code> passes the address of our variable, so the function can fill it in.</p>
+<h2 id="step-2-finding-the-module-base">Step 2: Finding the module base<a class="anchor" href="#step-2-finding-the-module-base" aria-label="Link to this section">#</a></h2>
+<p>Windows can list the modules in a process. Put this function <strong>above</strong> <code>main</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> get_module_base(<span class="k">DWORD</span> process_id, <span class="k">const</span> <span class="k">wchar_t</span>* module_name) {
+    <span class="k">HANDLE</span> snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, process_id);
+    <span class="k">if</span> (snapshot == INVALID_HANDLE_VALUE) <span class="k">return</span> <span class="n">0</span>;
+
+    <span class="k">uintptr_t</span> base = <span class="n">0</span>;
+    <span class="k">MODULEENTRY32W</span> entry = {};
+    entry.dwSize = <span class="k">sizeof</span>(entry);
+    <span class="k">if</span> (Module32FirstW(snapshot, &amp;entry)) {
+        <span class="k">do</span> {
+            <span class="k">if</span> (_wcsicmp(entry.szModule, module_name) == <span class="n">0</span>) {
+                base = (<span class="k">uintptr_t</span>)entry.modBaseAddr;
+                <span class="k">break</span>;
+            }
+        } <span class="k">while</span> (Module32NextW(snapshot, &amp;entry));
+    }
+    CloseHandle(snapshot);
+    <span class="k">return</span> base;
+}</code></pre></div>
+<p>It goes through the list until a name matches, and returns that module's address. In <code>main</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> wesnoth_base = get_module_base(process_id, <span class="s">L&quot;wesnoth.exe&quot;</span>);
+<span class="k">if</span> (wesnoth_process == <span class="k">NULL</span> || wesnoth_base == <span class="n">0</span>) {
+    printf(<span class="s">&quot;Could not open the process (error %lu)\n&quot;</span>, GetLastError());
+    <span class="k">return</span> <span class="n">1</span>;
+}
+printf(<span class="s">&quot;wesnoth.exe base: %p\n&quot;</span>, (<span class="k">void</span>*)wesnoth_base);</code></pre></div>
+<h2 id="step-3-following-the-pointers">Step 3: Following the pointers<a class="anchor" href="#step-3-following-the-pointers" aria-label="Link to this section">#</a></h2>
+<p><a href="https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-readprocessmemory"><code>ReadProcessMemory</code></a> copies bytes from another process into one of our variables. It takes the process, the address to read, our variable, the number of bytes, and a variable that receives how many bytes were copied.</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">uintptr_t</span> game_board = <span class="n">0</span>;
+<span class="k">uintptr_t</span> teams = <span class="n">0</span>;
+<span class="k">SIZE_T</span> bytes_read = <span class="n">0</span>;
+
+ReadProcessMemory(wesnoth_process, (<span class="k">void</span>*)(wesnoth_base + <span class="n">0x172BC40</span>), &amp;game_board, <span class="k">sizeof</span>(game_board), &amp;bytes_read);
+<span class="k">if</span> (game_board == <span class="n">0</span>) {
+    printf(<span class="s">&quot;No game in progress\n&quot;</span>);
+    <span class="k">return</span> <span class="n">1</span>;
+}
+ReadProcessMemory(wesnoth_process, (<span class="k">void</span>*)(game_board + <span class="n">8</span>), &amp;teams, <span class="k">sizeof</span>(teams), &amp;bytes_read);
+
+<span class="k">uintptr_t</span> gold_address = teams + <span class="n">8</span>;</code></pre></div>
+<p>Three details matter on x64:</p>
+<ul><li>The variables are <code>uintptr_t</code>, as addresses are 8 bytes.</li><li><code>sizeof(game_board)</code> lets the compiler fill in the correct size.</li><li><code>bytes_read</code> must be a <code>SIZE_T</code>, which is also 8 bytes.</li></ul>
+<p>Now read the gold, to check that we are in the right place. Gold is a 4-byte <code>int</code>:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">int</span> gold_value = <span class="n">0</span>;
+<span class="k">if</span> (teams == <span class="n">0</span> || !ReadProcessMemory(wesnoth_process, (<span class="k">void</span>*)gold_address, &amp;gold_value, <span class="k">sizeof</span>(gold_value), &amp;bytes_read)) {
+    printf(<span class="s">&quot;Could not read gold\n&quot;</span>);
+    <span class="k">return</span> <span class="n">1</span>;
+}
+printf(<span class="s">&quot;gold is at %p and holds %d\n&quot;</span>, (<span class="k">void</span>*)gold_address, gold_value);</code></pre></div>
+<h2 id="checking-your-work">Checking your work<a class="anchor" href="#checking-your-work" aria-label="Link to this section">#</a></h2>
+<p>Choose <em>Build &gt; Build Solution</em>, start a local game in Wesnoth, and run the program with <code>Ctrl+F5</code>, which keeps its window open. It should print your current gold.</p>
+<p>If it does not, find out which step fails. Click in the margin to the left of a line to set a breakpoint, and press <code>F5</code>. When it stops, compare <code>wesnoth_base</code>, <code>game_board</code> and <code>teams</code> with what Cheat Engine shows for the same addresses.</p>
+<p>Only continue when the value is right. Writing to a wrong address can crash the game.</p>
+<h2 id="step-4-writing-the-gold">Step 4: Writing the gold<a class="anchor" href="#step-4-writing-the-gold" aria-label="Link to this section">#</a></h2>
+<p><code>WriteProcessMemory</code> copies in the other direction, from our variable into the game:</p>
+<div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">int</span> new_gold_value = <span class="n">555</span>;
+<span class="k">SIZE_T</span> bytes_written = <span class="n">0</span>;
+WriteProcessMemory(wesnoth_process, (<span class="k">void</span>*)gold_address, &amp;new_gold_value, <span class="k">sizeof</span>(new_gold_value), &amp;bytes_written);
+printf(<span class="s">&quot;wrote %zu bytes\n&quot;</span>, bytes_written);
+
+CloseHandle(wesnoth_process);</code></pre></div>
+<p>Build and run it again. This is the output from my test:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code>wesnoth.exe base: 00007FF66BF40000
+gold is at 0000019238D14858 <span class="k">and</span> holds 995
+wrote 4 bytes</code></pre></div>
+<p>The gold is now 555. The number at the top of the game is only redrawn now and then, so move the map if it still shows the old value.</p>
+<h2 id="if-it-does-not-work">If it does not work<a class="anchor" href="#if-it-does-not-work" aria-label="Link to this section">#</a></h2>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Likely cause</th></tr></thead><tbody><tr><td>Wesnoth 1.18.8 is not running</td><td>The window title is different. Check the version.</td></tr><tr><td>Could not open the process (error 5)</td><td>Access denied. The game runs as administrator, so your program must too.</td></tr><tr><td>No game in progress</td><td>You are in the main menu. Start a match.</td></tr><tr><td>The gold is nonsense</td><td>You used a 4-byte type for an address, or the game is another version.</td></tr></tbody></table></div>
+</article>
+<p class="done"><button type="button" id="done" data-lesson="3-02" aria-pressed="false">Mark this lesson as done</button></p>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="3-01-programming-fundamentals.html"><small>Previous</small>3.1 Programming Fundamentals</a><a class="next" href="3-03-dll-memory-hack.html"><small>Next</small>3.3 DLL Memory Hack</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#creating-the-project">Creating the project</a></li><li class="h2"><a href="#step-1-opening-the-process">Step 1: Opening the process</a></li><li class="h2"><a href="#step-2-finding-the-module-base">Step 2: Finding the module base</a></li><li class="h2"><a href="#step-3-following-the-pointers">Step 3: Following the pointers</a></li><li class="h2"><a href="#checking-your-work">Checking your work</a></li><li class="h2"><a href="#step-4-writing-the-gold">Step 4: Writing the gold</a></li><li class="h2"><a href="#if-it-does-not-work">If it does not work</a></li></ul></aside>
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

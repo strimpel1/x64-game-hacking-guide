@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WesnothNet/gzip_read.h | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>WesnothNet/gzip_read.h</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Unpacks gzip data (Lesson 6.4). gzip is a small header, &quot;deflate&quot; data, and a checksum.</span>
+<span class="c">// gzip_read returns false if the data is damaged or incomplete.</span>
+<span class="p">#pragma</span> once
+<span class="p">#include</span> <span class="s">&quot;gzip_write.h&quot;</span>     <span class="c">// for crc32</span>
+<span class="p">#include</span> &lt;vector&gt;
+
+<span class="c">// Reads single bits. Deflate starts with the lowest bit of each byte.</span>
+<span class="k">struct</span> BitReader {
+    <span class="k">const</span> std::string&amp; data;
+    <span class="k">size_t</span> pos;
+    <span class="k">uint32_t</span> bits = <span class="n">0</span>;
+    <span class="k">int</span> count = <span class="n">0</span>;
+    <span class="k">bool</span> ok = <span class="k">true</span>;
+
+    BitReader(<span class="k">const</span> std::string&amp; d, <span class="k">size_t</span> start) : data(d), pos(start) {}
+
+    <span class="k">uint32_t</span> get(<span class="k">int</span> n) {
+        <span class="k">while</span> (count &lt; n) {
+            <span class="k">if</span> (pos &gt;= data.size()) { ok = <span class="k">false</span>; <span class="k">return</span> <span class="n">0</span>; }
+            bits |= (<span class="k">uint32_t</span>)(<span class="k">unsigned</span> <span class="k">char</span>)data[pos++] &lt;&lt; count;
+            count += <span class="n">8</span>;
+        }
+        <span class="k">uint32_t</span> value = bits &amp; ((1u &lt;&lt; n) - <span class="n">1</span>);
+        bits &gt;&gt;= n;
+        count -= n;
+        <span class="k">return</span> value;
+    }
+};
+
+<span class="c">// A Huffman code gives frequent symbols short bit patterns and rare symbols long ones.</span>
+<span class="c">// The file only stores the LENGTH of each pattern. The patterns follow from the lengths.</span>
+<span class="k">struct</span> Huffman {
+    <span class="k">int</span> amount[<span class="n">16</span>] = {};            <span class="c">// how many patterns have this length</span>
+    std::vector&lt;<span class="k">int</span>&gt; symbols;       <span class="c">// all symbols, sorted by the length of their pattern</span>
+
+    explicit Huffman(<span class="k">const</span> std::vector&lt;<span class="k">int</span>&gt;&amp; lengths) {
+        <span class="k">for</span> (<span class="k">int</span> length : lengths) amount[length]++;
+        amount[<span class="n">0</span>] = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> length = <span class="n">1</span>; length &lt; <span class="n">16</span>; length++)
+            <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; (<span class="k">int</span>)lengths.size(); i++)
+                <span class="k">if</span> (lengths[i] == length) symbols.push_back(i);
+    }
+
+    <span class="c">// Read bit by bit until the bits form a known pattern.</span>
+    <span class="k">int</span> read(BitReader&amp; in) <span class="k">const</span> {
+        <span class="k">int</span> code = <span class="n">0</span>, first = <span class="n">0</span>, index = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> length = <span class="n">1</span>; length &lt; <span class="n">16</span> &amp;&amp; in.ok; length++) {
+            code |= (<span class="k">int</span>)in.get(<span class="n">1</span>);
+            <span class="k">if</span> (code - first &lt; amount[length]) <span class="k">return</span> symbols[index + code - first];
+            index += amount[length];
+            first = (first + amount[length]) &lt;&lt; <span class="n">1</span>;
+            code &lt;&lt;= <span class="n">1</span>;
+        }
+        in.ok = <span class="k">false</span>;
+        <span class="k">return</span> <span class="n">0</span>;
+    }
+};
+
+inline <span class="k">bool</span> gzip_read(<span class="k">const</span> std::string&amp; in, std::string&amp; out, <span class="k">size_t</span> limit = <span class="n">40</span><span class="s">&#x27;000&#x27;</span><span class="n">000</span>) {
+    out.clear();
+    <span class="c">// The header: magic bytes, method 8 (deflate), and no optional fields</span>
+    <span class="k">if</span> (in.size() &lt; <span class="n">18</span> || in[<span class="n">0</span>] != <span class="s">&#x27;\x1F&#x27;</span> || in[<span class="n">1</span>] != <span class="s">&#x27;\x8B&#x27;</span> || in[<span class="n">2</span>] != <span class="n">8</span> || in[<span class="n">3</span>] != <span class="n">0</span>) <span class="k">return</span> <span class="k">false</span>;
+    BitReader bits(in, <span class="n">10</span>);
+
+    <span class="k">static</span> <span class="k">const</span> <span class="k">int</span> length_base[<span class="n">29</span>]  = { <span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>,<span class="n">7</span>,<span class="n">8</span>,<span class="n">9</span>,<span class="n">10</span>,<span class="n">11</span>,<span class="n">13</span>,<span class="n">15</span>,<span class="n">17</span>,<span class="n">19</span>,<span class="n">23</span>,<span class="n">27</span>,<span class="n">31</span>,<span class="n">35</span>,<span class="n">43</span>,<span class="n">51</span>,<span class="n">59</span>,<span class="n">67</span>,<span class="n">83</span>,<span class="n">99</span>,<span class="n">115</span>,<span class="n">131</span>,<span class="n">163</span>,<span class="n">195</span>,<span class="n">227</span>,<span class="n">258</span> };
+    <span class="k">static</span> <span class="k">const</span> <span class="k">int</span> length_extra[<span class="n">29</span>] = { <span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">2</span>,<span class="n">2</span>,<span class="n">2</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">3</span>,<span class="n">3</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">4</span>,<span class="n">4</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">5</span>,<span class="n">5</span>,<span class="n">5</span>,<span class="n">0</span> };
+    <span class="k">static</span> <span class="k">const</span> <span class="k">int</span> dist_base[<span class="n">30</span>]  = { <span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">7</span>,<span class="n">9</span>,<span class="n">13</span>,<span class="n">17</span>,<span class="n">25</span>,<span class="n">33</span>,<span class="n">49</span>,<span class="n">65</span>,<span class="n">97</span>,<span class="n">129</span>,<span class="n">193</span>,<span class="n">257</span>,<span class="n">385</span>,<span class="n">513</span>,<span class="n">769</span>,<span class="n">1025</span>,<span class="n">1537</span>,<span class="n">2049</span>,<span class="n">3073</span>,<span class="n">4097</span>,<span class="n">6145</span>,<span class="n">8193</span>,<span class="n">12289</span>,<span class="n">16385</span>,<span class="n">24577</span> };
+    <span class="k">static</span> <span class="k">const</span> <span class="k">int</span> dist_extra[<span class="n">30</span>] = { <span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">2</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">5</span>,<span class="n">6</span>,<span class="n">6</span>,<span class="n">7</span>,<span class="n">7</span>,<span class="n">8</span>,<span class="n">8</span>,<span class="n">9</span>,<span class="n">9</span>,<span class="n">10</span>,<span class="n">10</span>,<span class="n">11</span>,<span class="n">11</span>,<span class="n">12</span>,<span class="n">12</span>,<span class="n">13</span>,<span class="n">13</span> };
+
+    <span class="k">bool</span> last = <span class="k">false</span>;
+    <span class="k">while</span> (!last) {
+        last = bits.get(<span class="n">1</span>) == <span class="n">1</span>;
+        <span class="k">int</span> type = (<span class="k">int</span>)bits.get(<span class="n">2</span>);
+        <span class="k">if</span> (!bits.ok || type == <span class="n">3</span>) <span class="k">return</span> <span class="k">false</span>;
+
+        <span class="k">if</span> (type == <span class="n">0</span>) {                                     <span class="c">// a stored block: copy the bytes</span>
+            bits.bits = <span class="n">0</span>;
+            bits.count = <span class="n">0</span>;                                  <span class="c">// it starts at the next whole byte</span>
+            <span class="k">uint32_t</span> size = bits.get(<span class="n">16</span>), inverted = bits.get(<span class="n">16</span>);
+            <span class="k">if</span> (!bits.ok || (size ^ <span class="n">0xFFFF</span>) != inverted || bits.pos + size &gt; in.size()) <span class="k">return</span> <span class="k">false</span>;
+            out.append(in, bits.pos, size);
+            bits.pos += size;
+            <span class="k">continue</span>;
+        }
+
+        <span class="c">// A compressed block. First we need its two Huffman codes.</span>
+        std::vector&lt;<span class="k">int</span>&gt; lengths;
+        <span class="k">int</span> literals = <span class="n">288</span>;
+        <span class="k">if</span> (type == <span class="n">1</span>) {                                     <span class="c">// fixed codes, the same in every file</span>
+            lengths.resize(<span class="n">288</span> + <span class="n">30</span>, <span class="n">5</span>);
+            <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">288</span>; i++) lengths[i] = i &lt; <span class="n">144</span> ? <span class="n">8</span> : i &lt; <span class="n">256</span> ? <span class="n">9</span> : i &lt; <span class="n">280</span> ? <span class="n">7</span> : <span class="n">8</span>;
+        } <span class="k">else</span> {                                             <span class="c">// codes of its own, stored in the block</span>
+            literals = (<span class="k">int</span>)bits.get(<span class="n">5</span>) + <span class="n">257</span>;
+            <span class="k">int</span> distances = (<span class="k">int</span>)bits.get(<span class="n">5</span>) + <span class="n">1</span>, helpers = (<span class="k">int</span>)bits.get(<span class="n">4</span>) + <span class="n">4</span>;
+            <span class="k">static</span> <span class="k">const</span> <span class="k">int</span> order[<span class="n">19</span>] = { <span class="n">16</span>,<span class="n">17</span>,<span class="n">18</span>,<span class="n">0</span>,<span class="n">8</span>,<span class="n">7</span>,<span class="n">9</span>,<span class="n">6</span>,<span class="n">10</span>,<span class="n">5</span>,<span class="n">11</span>,<span class="n">4</span>,<span class="n">12</span>,<span class="n">3</span>,<span class="n">13</span>,<span class="n">2</span>,<span class="n">14</span>,<span class="n">1</span>,<span class="n">15</span> };
+            std::vector&lt;<span class="k">int</span>&gt; helper_lengths(<span class="n">19</span>, <span class="n">0</span>);
+            <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; helpers; i++) helper_lengths[order[i]] = (<span class="k">int</span>)bits.get(<span class="n">3</span>);
+            Huffman helper(helper_lengths);
+            <span class="k">while</span> (bits.ok &amp;&amp; (<span class="k">int</span>)lengths.size() &lt; literals + distances) {
+                <span class="k">int</span> symbol = helper.read(bits);
+                <span class="k">if</span> (symbol &lt; <span class="n">16</span>) { lengths.push_back(symbol); <span class="k">continue</span>; }
+                <span class="k">if</span> (symbol == <span class="n">16</span> &amp;&amp; lengths.empty()) <span class="k">return</span> <span class="k">false</span>;
+                <span class="k">int</span> value = symbol == <span class="n">16</span> ? lengths.back() : <span class="n">0</span>;
+                <span class="k">int</span> repeat = symbol == <span class="n">16</span> ? <span class="n">3</span> + (<span class="k">int</span>)bits.get(<span class="n">2</span>) : symbol == <span class="n">17</span> ? <span class="n">3</span> + (<span class="k">int</span>)bits.get(<span class="n">3</span>) : <span class="n">11</span> + (<span class="k">int</span>)bits.get(<span class="n">7</span>);
+                lengths.insert(lengths.end(), repeat, value);
+            }
+            <span class="k">if</span> (!bits.ok || (<span class="k">int</span>)lengths.size() != literals + distances) <span class="k">return</span> <span class="k">false</span>;
+        }
+        Huffman literal_code(std::vector&lt;<span class="k">int</span>&gt;(lengths.begin(), lengths.begin() + literals));
+        Huffman distance_code(std::vector&lt;<span class="k">int</span>&gt;(lengths.begin() + literals, lengths.end()));
+
+        <span class="c">// Then the data: normal characters, and &quot;copy N characters from D places back&quot;</span>
+        <span class="k">while</span> (<span class="k">true</span>) {
+            <span class="k">int</span> symbol = literal_code.read(bits);
+            <span class="k">if</span> (!bits.ok || out.size() &gt; limit) <span class="k">return</span> <span class="k">false</span>;
+            <span class="k">if</span> (symbol &lt; <span class="n">256</span>) { out += (<span class="k">char</span>)symbol; <span class="k">continue</span>; }
+            <span class="k">if</span> (symbol == <span class="n">256</span>) <span class="k">break</span>;                        <span class="c">// the end of the block</span>
+            <span class="k">if</span> (symbol &gt; <span class="n">285</span>) <span class="k">return</span> <span class="k">false</span>;
+            <span class="k">int</span> length = length_base[symbol - <span class="n">257</span>] + (<span class="k">int</span>)bits.get(length_extra[symbol - <span class="n">257</span>]);
+            <span class="k">int</span> d = distance_code.read(bits);
+            <span class="k">if</span> (!bits.ok || d &gt; <span class="n">29</span>) <span class="k">return</span> <span class="k">false</span>;
+            <span class="k">size_t</span> distance = dist_base[d] + (<span class="k">size_t</span>)bits.get(dist_extra[d]);
+            <span class="k">if</span> (!bits.ok || distance &gt; out.size()) <span class="k">return</span> <span class="k">false</span>;
+            <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; length; i++) out += out[out.size() - distance];
+        }
+    }
+
+    <span class="c">// The checksum of the unpacked data follows</span>
+    <span class="k">if</span> (in.size() &lt; bits.pos + <span class="n">8</span>) <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">uint32_t</span> expected = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">3</span>; i &gt;= <span class="n">0</span>; i--) expected = expected &lt;&lt; <span class="n">8</span> | (<span class="k">unsigned</span> <span class="k">char</span>)in[bits.pos + i];
+    <span class="k">return</span> crc32(out) == expected;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatHack/main.cpp | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article><p class="crumb"><a href="reference.html#source-code">Source code</a></p><h1>StatHack/main.cpp</h1><div class="code"><div class="bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">// Chapter 4.1 - Stat hack for Wesnoth 1.18.8 (64-bit)</span>
+<span class="c">// Shows the gold of every side at the top of the</span>
+<span class="c">// &quot;Terrain Description&quot; window.</span>
+<span class="p">#include</span> &lt;Windows.h&gt;
+<span class="p">#include</span> &lt;cstdint&gt;
+<span class="p">#include</span> &lt;cstdio&gt;
+<span class="p">#include</span> &lt;cstring&gt;
+
+<span class="k">static</span> <span class="k">uintptr_t</span> wesnoth_base = <span class="n">0</span>;
+
+<span class="c">// What a std::string looks like inside this game (it was built with GCC).</span>
+<span class="k">struct</span> GameString {
+    <span class="k">const</span> <span class="k">char</span>* text;
+    <span class="k">size_t</span>      length;
+    <span class="k">char</span>        buffer[<span class="n">16</span>];
+};
+
+<span class="c">// The game function that prints one piece of text in the Help window.</span>
+<span class="k">typedef</span> <span class="k">void</span> (*add_text_item_t)(<span class="k">void</span>* window, <span class="k">const</span> GameString* text, <span class="k">const</span> GameString* link,
+                                <span class="k">bool</span> broken_link, <span class="k">int</span> font_size, <span class="k">bool</span> bold, <span class="k">bool</span> italic, <span class="k">uint32_t</span> color);
+<span class="k">static</span> add_text_item_t add_text_item = <span class="k">nullptr</span>;
+
+<span class="c">// Writes one line per side into out. Returns the length, or 0 if no game is running.</span>
+<span class="k">static</span> <span class="k">size_t</span> write_stats(<span class="k">char</span>* out, <span class="k">size_t</span> size) {
+    <span class="k">uintptr_t</span> board = *(<span class="k">uintptr_t</span>*)(wesnoth_base + <span class="n">0x172BC40</span>);
+    <span class="k">if</span> (board == <span class="n">0</span>) <span class="k">return</span> <span class="n">0</span>;
+    <span class="k">uintptr_t</span> first = *(<span class="k">uintptr_t</span>*)(board + <span class="n">0x08</span>);      <span class="c">// start of the list of sides</span>
+    <span class="k">uintptr_t</span> last  = *(<span class="k">uintptr_t</span>*)(board + <span class="n">0x10</span>);      <span class="c">// end of the list</span>
+
+    <span class="k">size_t</span> used = <span class="n">0</span>;
+    <span class="k">int</span> number = <span class="n">1</span>;
+    <span class="k">for</span> (<span class="k">uintptr_t</span> side = first; side &lt; last &amp;&amp; used + <span class="n">64</span> &lt; size; side += <span class="n">0x3D0</span>, number++) {
+        <span class="k">int</span> gold = *(<span class="k">int</span>*)(side + <span class="n">0x08</span>);
+        used += sprintf_s(out + used, size - used, <span class="s">&quot;Side %d: %d gold\n&quot;</span>, number, gold);
+    }
+    <span class="k">return</span> used;
+}
+
+<span class="c">// The game calls this instead of add_text_item. Same parameters, so no assembly is needed.</span>
+<span class="k">static</span> <span class="k">void</span> hooked_add_text_item(<span class="k">void</span>* window, <span class="k">const</span> GameString* text, <span class="k">const</span> GameString* link,
+                                 <span class="k">bool</span> broken_link, <span class="k">int</span> font_size, <span class="k">bool</span> bold, <span class="k">bool</span> italic, <span class="k">uint32_t</span> color) {
+    <span class="c">// The text behind the picture of a tile always starts with a space and two line breaks.</span>
+    <span class="k">if</span> (text-&gt;length &gt;= <span class="n">3</span> &amp;&amp; memcmp(text-&gt;text, <span class="s">&quot; \n\n&quot;</span>, <span class="n">3</span>) == <span class="n">0</span>) {
+        <span class="k">static</span> <span class="k">char</span> combined[<span class="n">8192</span>];
+        <span class="k">size_t</span> used = sprintf_s(combined, <span class="s">&quot; \n\n&quot;</span>);
+        used += write_stats(combined + used, <span class="n">1024</span>);
+        used += sprintf_s(combined + used, <span class="n">2</span>, <span class="s">&quot;\n&quot;</span>);
+
+        <span class="k">size_t</span> rest = text-&gt;length - <span class="n">3</span>;
+        <span class="k">if</span> (used + rest &lt; <span class="k">sizeof</span>(combined)) {
+            memcpy(combined + used, text-&gt;text + <span class="n">3</span>, rest);
+            combined[used + rest] = <span class="n">0</span>;
+
+            GameString ours = {};
+            ours.text = combined;
+            ours.length = used + rest;
+            add_text_item(window, &amp;ours, link, broken_link, font_size, bold, italic, color);
+            <span class="k">return</span>;
+        }
+    }
+    add_text_item(window, text, link, broken_link, font_size, bold, italic, color);
+}
+
+<span class="k">static</span> <span class="k">void</span> write_code(<span class="k">unsigned</span> <span class="k">char</span>* location, <span class="k">const</span> <span class="k">void</span>* bytes, <span class="k">size_t</span> size) {
+    <span class="k">DWORD</span> old_protect = <span class="n">0</span>;
+    VirtualProtect(location, size, PAGE_EXECUTE_READWRITE, &amp;old_protect);
+    memcpy(location, bytes, size);
+    VirtualProtect(location, size, old_protect, &amp;old_protect);
+    FlushInstructionCache(GetCurrentProcess(), location, size);
+}
+
+<span class="k">static</span> <span class="k">void</span> install_hook() {
+    wesnoth_base = (<span class="k">uintptr_t</span>)GetModuleHandleW(<span class="s">L&quot;wesnoth.exe&quot;</span>);
+    add_text_item = (add_text_item_t)(wesnoth_base + <span class="n">0x2BC430</span>);
+
+    <span class="k">unsigned</span> <span class="k">char</span>* call_location  = (<span class="k">unsigned</span> <span class="k">char</span>*)(wesnoth_base + <span class="n">0x2BE9B5</span>);
+    <span class="k">unsigned</span> <span class="k">char</span>* relay_location = (<span class="k">unsigned</span> <span class="k">char</span>*)(wesnoth_base + <span class="n">0x11DF900</span>);
+
+    <span class="k">const</span> <span class="k">unsigned</span> <span class="k">char</span> expected[<span class="n">5</span>] = { <span class="n">0xE8</span>, <span class="n">0x76</span>, <span class="n">0xDA</span>, <span class="n">0xFF</span>, <span class="n">0xFF</span> };
+    <span class="k">if</span> (memcmp(call_location, expected, <span class="k">sizeof</span>(expected)) != <span class="n">0</span>) {
+        MessageBoxW(<span class="n">0</span>, <span class="s">L&quot;Unexpected code at the hook location&quot;</span>, <span class="s">L&quot;StatHack&quot;</span>, <span class="n">0</span>);
+        <span class="k">return</span>;
+    }
+
+    <span class="c">// 1. The relay: jmp qword ptr [rip+0] and the 8-byte address of our function.</span>
+    <span class="k">unsigned</span> <span class="k">char</span> relay[<span class="n">14</span>] = { <span class="n">0xFF</span>, <span class="n">0x25</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span> };
+    <span class="k">uintptr_t</span> target = (<span class="k">uintptr_t</span>)&amp;hooked_add_text_item;
+    memcpy(relay + <span class="n">6</span>, &amp;target, <span class="k">sizeof</span>(target));
+    write_code(relay_location, relay, <span class="k">sizeof</span>(relay));
+
+    <span class="c">// 2. The call stays a call (E8). Only its distance changes.</span>
+    <span class="k">int</span> distance = (<span class="k">int</span>)(relay_location - (call_location + <span class="n">5</span>));
+    write_code(call_location + <span class="n">1</span>, &amp;distance, <span class="k">sizeof</span>(distance));
+}
+
+<span class="k">BOOL</span> <span class="k">WINAPI</span> DllMain(<span class="k">HINSTANCE</span> hinstDLL, <span class="k">DWORD</span> fdwReason, <span class="k">LPVOID</span> lpvReserved) {
+    <span class="k">if</span> (fdwReason == DLL_PROCESS_ATTACH) {
+        install_hook();
+    }
+    <span class="k">return</span> <span class="k">TRUE</span>;
+}</code></pre></div></article>
+</main>
+
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

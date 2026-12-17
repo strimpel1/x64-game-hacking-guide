@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.7 Using Code Caves | x64 Game Hacking Field Guide</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header>
+<button type="button" id="menu" aria-label="Chapters" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="index.html">x64 Game Hacking Field Guide</a>
+<div class="find"><label for="q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="vh">Search the guide</span></label><input id="q" type="search" placeholder="Search" autocomplete="off"><div id="hits" hidden></div></div>
+<button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i id="progress"></i>
+</header>
+<nav id="nav" aria-label="Chapters"><details><summary>Chapter 1<span>Getting started</span></summary><ol><li><a href="1-01-computer-fundamentals.html" data-lesson="1-01"><b>1.1</b><span>Computer Fundamentals</span></a></li><li><a href="1-02-game-fundamentals.html" data-lesson="1-02"><b>1.2</b><span>Game Fundamentals</span></a></li><li><a href="1-03-hacking-fundamentals.html" data-lesson="1-03"><b>1.3</b><span>Hacking Fundamentals</span></a></li><li><a href="1-04-setting-up.html" data-lesson="1-04"><b>1.4</b><span>Setting Up</span></a></li><li><a href="1-05-memory-hack.html" data-lesson="1-05"><b>1.5</b><span>Memory Hack</span></a></li></ol></details><details open><summary>Chapter 2<span>Debugging and reversing</span></summary><ol><li><a href="2-01-debugging-fundamentals.html" data-lesson="2-01"><b>2.1</b><span>Debugging Fundamentals</span></a></li><li><a href="2-02-assembly-fundamentals.html" data-lesson="2-02"><b>2.2</b><span>Assembly Fundamentals</span></a></li><li><a href="2-03-using-breakpoints.html" data-lesson="2-03"><b>2.3</b><span>Using Breakpoints</span></a></li><li><a href="2-04-changing-game-code.html" data-lesson="2-04"><b>2.4</b><span>Changing Game Code</span></a></li><li><a href="2-05-reversing-code.html" data-lesson="2-05"><b>2.5</b><span>Reversing Code</span></a></li><li><a href="2-06-code-caves.html" data-lesson="2-06"><b>2.6</b><span>Code Caves</span></a></li><li><a href="2-07-using-code-caves.html" data-lesson="2-07" aria-current="page"><b>2.7</b><span>Using Code Caves</span></a></li><li><a href="2-08-dynamic-memory-allocation.html" data-lesson="2-08"><b>2.8</b><span>Dynamic Memory Allocation</span></a></li><li><a href="2-09-defeating-dma.html" data-lesson="2-09"><b>2.9</b><span>Defeating DMA</span></a></li></ol></details><details><summary>Chapter 3<span>Programming</span></summary><ol><li><a href="3-01-programming-fundamentals.html" data-lesson="3-01"><b>3.1</b><span>Programming Fundamentals</span></a></li><li><a href="3-02-external-memory-hack.html" data-lesson="3-02"><b>3.2</b><span>External Memory Hack</span></a></li><li><a href="3-03-dll-memory-hack.html" data-lesson="3-03"><b>3.3</b><span>DLL Memory Hack</span></a></li><li><a href="3-04-code-caves-and-dlls.html" data-lesson="3-04"><b>3.4</b><span>Code Caves &amp; DLLs</span></a></li><li><a href="3-05-printing-text.html" data-lesson="3-05"><b>3.5</b><span>Printing Text</span></a></li></ol></details><details><summary>Chapter 4<span>Strategy and role-playing games</span></summary><ol><li><a href="4-01-stat-hack.html" data-lesson="4-01"><b>4.1</b><span>Stat Hack</span></a></li><li><a href="4-02-map-hack.html" data-lesson="4-02"><b>4.2</b><span>Map Hack</span></a></li><li><a href="4-03-macro-bot.html" data-lesson="4-03"><b>4.3</b><span>Macro Bot</span></a></li><li><a href="4-04-farming-bot.html" data-lesson="4-04"><b>4.4</b><span>Farming Bot</span></a></li></ol></details><details><summary>Chapter 5<span>First-person shooters</span></summary><ol><li><a href="5-01-3d-fundamentals.html" data-lesson="5-01"><b>5.1</b><span>3D Fundamentals</span></a></li><li><a href="5-02-wallhack-memory.html" data-lesson="5-02"><b>5.2</b><span>Wallhack (Memory)</span></a></li><li><a href="5-03-wallhack-opengl.html" data-lesson="5-03"><b>5.3</b><span>Wallhack (OpenGL)</span></a></li><li><a href="5-04-chams-opengl.html" data-lesson="5-04"><b>5.4</b><span>Chams (OpenGL)</span></a></li><li><a href="5-05-triggerbot.html" data-lesson="5-05"><b>5.5</b><span>Triggerbot</span></a></li><li><a href="5-06-aimbot.html" data-lesson="5-06"><b>5.6</b><span>Aimbot</span></a></li><li><a href="5-07-no-recoil.html" data-lesson="5-07"><b>5.7</b><span>No Recoil</span></a></li><li><a href="5-08-radar-hack.html" data-lesson="5-08"><b>5.8</b><span>Radar Hack</span></a></li><li><a href="5-09-esp.html" data-lesson="5-09"><b>5.9</b><span>ESP</span></a></li><li><a href="5-10-multihack.html" data-lesson="5-10"><b>5.10</b><span>Multihack</span></a></li></ol></details><details><summary>Chapter 6<span>Multiplayer</span></summary><ol><li><a href="6-01-multiplayer-fundamentals.html" data-lesson="6-01"><b>6.1</b><span>Multiplayer Fundamentals</span></a></li><li><a href="6-02-packet-analysis.html" data-lesson="6-02"><b>6.2</b><span>Packet Analysis</span></a></li><li><a href="6-03-reversing-packets.html" data-lesson="6-03"><b>6.3</b><span>Reversing Packets</span></a></li><li><a href="6-04-external-client.html" data-lesson="6-04"><b>6.4</b><span>Creating an External Client</span></a></li><li><a href="6-05-proxying-tcp-traffic.html" data-lesson="6-05"><b>6.5</b><span>Proxying TCP Traffic</span></a></li></ol></details><details><summary>Chapter 7<span>Writing your own tools</span></summary><ol><li><a href="7-01-dll-injector.html" data-lesson="7-01"><b>7.1</b><span>DLL Injector</span></a></li><li><a href="7-02-pattern-scanner.html" data-lesson="7-02"><b>7.2</b><span>Pattern Scanner</span></a></li><li><a href="7-03-memory-scanner.html" data-lesson="7-03"><b>7.3</b><span>Memory Scanner</span></a></li><li><a href="7-04-disassembler.html" data-lesson="7-04"><b>7.4</b><span>Disassembler</span></a></li><li><a href="7-05-debugger.html" data-lesson="7-05"><b>7.5</b><span>Debugger</span></a></li><li><a href="7-06-call-logger.html" data-lesson="7-06"><b>7.6</b><span>Call Logger</span></a></li></ol></details><details><summary>Chapter 8<span>Game resources</span></summary><ol><li><a href="8-01-resource-fundamentals.html" data-lesson="8-01"><b>8.1</b><span>Resource Fundamentals</span></a></li><li><a href="8-02-modifying-save-data.html" data-lesson="8-02"><b>8.2</b><span>Modifying Save Data</span></a></li><li><a href="8-03-modifying-textures.html" data-lesson="8-03"><b>8.3</b><span>Modifying Textures</span></a></li><li><a href="8-04-modifying-units.html" data-lesson="8-04"><b>8.4</b><span>Modifying Units</span></a></li></ol></details><h2>Reference</h2><ol><li><a href="reference.html"><b></b><span>Offsets and source code</span></a></li></ol></nav>
+<div class="page">
+<main id="main">
+<article>
+<p class="crumb">Chapter 2: Debugging and reversing</p>
+<h1>Using Code Caves</h1>
+<p class="meta"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>4 min read</span><span>5 pictures</span><span>Wesnoth 1.18.8, 64-bit</span></p>
+<h2 id="goal">Goal<a class="anchor" href="#goal" aria-label="Link to this section">#</a></h2>
+<p>Choosing <em>Terrain Description</em> should give us 999 gold, and then show the description as usual.</p>
+<h2 id="the-plan">The plan<a class="anchor" href="#the-plan" aria-label="Link to this section">#</a></h2>
+<p>We need two places: one to <strong>hook</strong> (where we redirect the game) and one for the <strong>cave</strong> (where our code goes).</p>
+<h2 id="locating-gold">Locating gold<a class="anchor" href="#locating-gold" aria-label="Link to this section">#</a></h2>
+<p>Start a local game and find your gold address as in Lesson 2.4. This lesson uses <code>0x19238D14858</code>. Replace it with yours everywhere.</p>
+<p>If your changes from earlier lessons are still active, restart the game first.</p>
+<h2 id="locating-the-code-cave">Locating the code cave<a class="anchor" href="#locating-the-code-cave" aria-label="Link to this section">#</a></h2>
+<p>Windows loads code in blocks (<em>pages</em>) of <code>0x1000</code> bytes, so the last page usually has unused space at the end. In Wesnoth:</p>
+<div class="code"><div class="bar"><span></span><button type="button" class="copy">Copy</button></div><pre><code>wesnoth.exe+11DF8D0   the code ends here
+wesnoth.exe+11E0000   the page ends here</code></pre></div>
+<p>That is over 1,800 bytes of zeros, in memory that is already executable. Go to <code>wesnoth:$11DF900</code>. x64dbg shows the zeros as:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="a">wesnoth.exe+11DF900</span>   <span class="b">00 00 </span>             <span class="k">add</span> byte ptr [<span class="r">rax</span>], <span class="r">al</span>
+<span class="a">wesnoth.exe+11DF902</span>   <span class="b">00 00 </span>             <span class="k">add</span> byte ptr [<span class="r">rax</span>], <span class="r">al</span></code></pre></div>
+<p>That is how the bytes <code>00 00</code> disassemble. This is our cave:</p>
+<figure><button type="button" class="zoom" aria-label="Enlarge: The end of the game&#x27;s code, followed by zeros"><img src="images/2-7-empty.png" alt="The end of the game&#x27;s code, followed by zeros" width="900" height="229" loading="lazy"></button><figcaption>The end of the game&#x27;s code, followed by zeros</figcaption></figure>
+<h2 id="hooking-location">Hooking location<a class="anchor" href="#hooking-location" aria-label="Link to this section">#</a></h2>
+<p>We use the block from the last two lessons:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="a">wesnoth.exe+A46ED9</span>   <span class="b">48 8B 01 </span>           <span class="k">mov</span> <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
+<span class="a">wesnoth.exe+A46EDC</span>   <span class="b">FF 50 50 </span>           <span class="k">call</span> qword ptr [<span class="r">rax</span>+50]
+<span class="a">wesnoth.exe+A46EDF</span>   <span class="b">E9 B4F9FFFF </span>        <span class="k">jmp</span> wesnoth.exe+A46898</code></pre></div>
+<h2 id="cave-skeleton">Cave skeleton<a class="anchor" href="#cave-skeleton" aria-label="Link to this section">#</a></h2>
+<p><strong>Pause the game</strong> with the <em>Pause</em> button before editing. Otherwise it could jump to a cave that is only half written.</p>
+<p>Write the cave first and the hook last, for the same reason. You need three real addresses, so go to each offset and copy its address. With my base address they are:</p>
+<div class="table"><table><thead><tr><th>Offset</th><th>Address</th></tr></thead><tbody><tr><td><code>wesnoth.exe+11DF900</code> (cave)</td><td><code>0x00007FF66D11F900</code></td></tr><tr><td><code>wesnoth.exe+A46ED9</code> (hook)</td><td><code>0x00007FF66C986ED9</code></td></tr><tr><td><code>wesnoth.exe+A46EDF</code> (return)</td><td><code>0x00007FF66C986EDF</code></td></tr></tbody></table></div>
+<p>At the cave, press <code>Space</code> and enter these lines one after another. The window moves to the next line by itself. Press <em>Cancel</em> after the last one.</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">push</span> <span class="r">rax</span>
+<span class="k">pop</span> <span class="r">rax</span>
+<span class="k">mov</span> <span class="r">rax</span>, qword ptr ds:[<span class="r">rcx</span>]
+<span class="k">call</span> qword ptr ds:[<span class="r">rax</span>+<span class="n">0x50</span>]
+<span class="k">jmp</span> <span class="n">0x00007FF66C986EDF</span></code></pre></div>
+<p>Then go to the hook and enter this, with <em>Fill with NOP's</em> ticked:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">jmp</span> <span class="n">0x00007FF66D11F900</span></code></pre></div>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="a">wesnoth.exe+A46ED9</span>   <span class="b">E9 228A7900 </span>        <span class="k">jmp</span> wesnoth.exe+11DF900
+<span class="a">wesnoth.exe+A46EDE</span>   <span class="b">90 </span>                 <span class="k">nop</span>
+<span class="a">wesnoth.exe+A46EDF</span>   <span class="b">E9 B4F9FFFF </span>        <span class="k">jmp</span> wesnoth.exe+A46898</code></pre></div>
+<figure><button type="button" class="zoom" aria-label="Enlarge: The hook in x64dbg"><img src="images/2-7-hook.png" alt="The hook in x64dbg" width="900" height="202" loading="lazy"></button><figcaption>The hook in x64dbg</figcaption></figure>
+<p>To test it, put a breakpoint (<code>F2</code>) on the first line of the cave, run the game, and choose <em>Terrain Description</em>. It should pop. Remove the breakpoint and run: the description should appear normally.</p>
+<h2 id="change">Change<a class="anchor" href="#change" aria-label="Link to this section">#</a></h2>
+<p>Now add the gold. In the 32-bit version this is one instruction, with the address inside it. In 64-bit code the address is too long for that, so load it into a register first. That is why the skeleton saves <code>rax</code>.</p>
+<p>Pause the game and write the whole cave again from the start:</p>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">push</span> <span class="r">rax</span>
+<span class="k">mov</span> <span class="r">rax</span>, <span class="n">0x19238D14858</span>
+<span class="k">mov</span> dword ptr ds:[<span class="r">rax</span>], <span class="n">0x3E7</span>
+<span class="k">pop</span> <span class="r">rax</span>
+<span class="k">mov</span> <span class="r">rax</span>, qword ptr ds:[<span class="r">rcx</span>]
+<span class="k">call</span> qword ptr ds:[<span class="r">rax</span>+<span class="n">0x50</span>]
+<span class="k">jmp</span> <span class="n">0x00007FF66C986EDF</span></code></pre></div>
+<p>The second line looks like this. My gold was at <code>0x2128F91A7A8</code> when I took these pictures:</p>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Entering the address of the gold"><img src="images/2-7-assemble.png" alt="Entering the address of the gold" width="524" height="131" loading="lazy"></button><figcaption>Entering the address of the gold</figcaption></figure>
+<p><code>0x3E7</code> is 999. The finished cave:</p>
+<figure><button type="button" class="zoom" aria-label="Enlarge: The finished cave"><img src="images/2-7-cave.png" alt="The finished cave" width="900" height="152" loading="lazy"></button><figcaption>The finished cave</figcaption></figure>
+<div class="code"><div class="bar"><span>Assembly</span><button type="button" class="copy">Copy</button></div><pre><code><span class="a">wesnoth.exe+11DF900</span>   <span class="b">50 </span>                        <span class="k">push</span> <span class="r">rax</span>
+<span class="a">wesnoth.exe+11DF901</span>   <span class="b">48 B8 5848D13892010000 </span>    <span class="k">mov</span> <span class="r">rax</span>, 19238D14858
+<span class="a">wesnoth.exe+11DF90B</span>   <span class="b">C7 00 E7030000 </span>            <span class="k">mov</span> dword ptr [<span class="r">rax</span>], 3E7
+<span class="a">wesnoth.exe+11DF911</span>   <span class="b">58 </span>                        <span class="k">pop</span> <span class="r">rax</span>
+<span class="a">wesnoth.exe+11DF912</span>   <span class="b">48 8B 01 </span>                  <span class="k">mov</span> <span class="r">rax</span>, qword ptr [<span class="r">rcx</span>]
+<span class="a">wesnoth.exe+11DF915</span>   <span class="b">FF 50 50 </span>                  <span class="k">call</span> qword ptr [<span class="r">rax</span>+50]
+<span class="a">wesnoth.exe+11DF918</span>   <span class="b">E9 C27586FF </span>               <span class="k">jmp</span> wesnoth.exe+A46EDF</code></pre></div>
+<blockquote><p><strong>Check the <code>mov rax</code> line.</strong> It must be 10 bytes and start with <code>48 B8</code>. If yours is shorter, the assembler cut your address, and the game will crash.</p></blockquote>
+<p>Run the game, choose <em>Terrain Description</em> on any tile, and close the window. The gold counter at the top is redrawn when the window closes:</p>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Gold is now 999"><img src="images/2-7-gold-999.png" alt="Gold is now 999" width="1280" height="720" loading="lazy"></button><figcaption>Gold is now 999</figcaption></figure>
+<h2 id="two-limits-of-this-cave">Two limits of this cave<a class="anchor" href="#two-limits-of-this-cave" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>The gold address is fixed inside it.</strong> Start a new game and gold moves, so the cave writes to memory that now belongs to something else. The next two lessons solve that.</li><li><strong>Do not close Wesnoth while the Help window is open</strong> with this hook active. The game will crash instead of exiting cleanly. Wesnoth quits by throwing a C++ exception, and a 64-bit program cannot pass one through a hand-written cave. Nothing is lost, as you were quitting anyway, and Lesson 3.4 shows how to avoid it.</li></ul>
+</article>
+<p class="done"><button type="button" id="done" data-lesson="2-07" aria-pressed="false">Mark this lesson as done</button></p>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="2-06-code-caves.html"><small>Previous</small>2.6 Code Caves</a><a class="next" href="2-08-dynamic-memory-allocation.html"><small>Next</small>2.8 Dynamic Memory Allocation</a></nav>
+</main>
+<aside aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#goal">Goal</a></li><li class="h2"><a href="#the-plan">The plan</a></li><li class="h2"><a href="#locating-gold">Locating gold</a></li><li class="h2"><a href="#locating-the-code-cave">Locating the code cave</a></li><li class="h2"><a href="#hooking-location">Hooking location</a></li><li class="h2"><a href="#cave-skeleton">Cave skeleton</a></li><li class="h2"><a href="#change">Change</a></li><li class="h2"><a href="#two-limits-of-this-cave">Two limits of this cave</a></li></ul></aside>
+</div>
+<dialog id="box"><button type="button" aria-label="Close picture"><img alt=""></button></dialog>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
